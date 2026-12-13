@@ -18,7 +18,7 @@ static void Shot_One(void)
 		block[bullet] &= (~bitman[site]);//消除被射击块
 		bullet=1;
 		scores++;
-//		Sound_Tone(1,site+1,5);
+		Sound_Tone(sound_ON, 12, 5);
 	}
 	else
 	{

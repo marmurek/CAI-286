@@ -112,6 +112,19 @@ Port SDCC domyślnie używa P3.4 (`-DBEEP_P55` przełącza na P5.5).
   7 Flappy (tryb poziomy, konsola obrócona w lewo), 8 Pong z komputerem, 9 Simon, 10 Tron z komputerem,
   11 Refleks, 12 Space Invaders, 13 Frogger, 14 Sokoban (10 poziomów z `tools/sokoban_levels.py`),
   15 Pac-Man lite. 2048 i Lunar Lander były, ale zostały odrzucone po testach.
+- **Zapis w EEPROM** (`Eeprom.c`, `Save.c`): jasność, dźwięk i rekordy 24 gier w 1 KB danych EEPROM
+  (2 sektory po 512 B). Zapisy krążą po 16 slotach po 64 B: kolejny zapis idzie do następnego slotu,
+  a sektor jest kasowany dopiero przy wejściu do niego, więc drugi sektor zawsze trzyma poprzedni zapis.
+  Bajt „magic” jest zapisywany na końcu, każdy rekord ma sumę kontrolną i numer kolejny, a przy starcie
+  wygrywa najnowszy poprawny. Daje to ok. 8 zapisów na jedno kasowanie sektora (100 tys. cykli na sektor).
+  Ustawienia zapisują się przy opuszczeniu ich pozycji w menu, rekord po grze. W menu rekord wybranej gry
+  widać na wyświetlaczu, a nowy rekord sprawia, że wynik na ekranie końcowym miga. W Refleksie lepszy jest
+  mniejszy wynik, a w Pongu i Tronie liczą się najpierw własne punkty, potem mniej straconych.
+  stcgal przy wgrywaniu nie kasuje EEPROM (`eeprom_erase_enabled=False`), więc zapis przetrwa nowe wsady.
+  Emulator trzyma EEPROM w pliku `emulator/build/eeprom.bin` (opcja `--eeprom`).
+- **Dźwięki**: menu ma kliknięcia (ruch, granica listy, jasność z tonem rosnącym z poziomem, wybór gry).
+  Gry mają efekty dla ruchu, odbić, trafień i startu; w Tetrisie nowe efekty grają tylko wtedy, gdy nie
+  gra melodia.
 - **Wspólne funkcje nowych gier** (`Common.c`): zegar 1 ms `clock_ms` z Timer0, czas naciśnięcia
   `key_time` zapisywany w przerwaniach przycisków, auto-powtarzanie przytrzymanego przycisku,
   makra trybu poziomego (`LAND_*`). Przygaszanie piksela uzyskuje się, zapalając go co n-te odświeżenie.

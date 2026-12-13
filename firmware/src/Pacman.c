@@ -252,6 +252,8 @@ void Pacman_Game(void)
 	while(lives)
 	{
 		Actors_Reset();
+		Play_Music(sound_game_start);
+		Anim_Wait(1300, 2);
 		ghost_ms = ((uint16)level * GHOST_LEVEL_MS + GHOST_MIN_MS < GHOST_START_MS) ? GHOST_START_MS - (uint16)level * GHOST_LEVEL_MS : GHOST_MIN_MS;
 		if(Play(ghost_ms))
 		{

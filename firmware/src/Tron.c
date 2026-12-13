@@ -79,7 +79,11 @@ static void Read_Turn(void)
 	if(k > 4) return;
 	d = key_dir[k];
 	/* Reversing into the own trail is ignored. */
-	if(d >= 0 && d != ((pdir + 2) & 3)) pdir = d;
+	if(d >= 0 && d != ((pdir + 2) & 3) && d != pdir)
+	{
+		pdir = d;
+		Sound_Tone(sound_ON, 6, 1);
+	}
 }
 
 /* Plays one round: 1 = player won, 2 = CPU won, 3 = both crashed. */
@@ -94,14 +98,19 @@ static uint8 Round(uint16 step_ms)
 	trail[py] |= PIX(px);
 	trail[cy] |= PIX(cx);
 
-	start = Clock_Now();
-	keypad = K_NULL;
-	while(!Clock_Elapsed(start, 900))
+	/* Countdown: three low beeps, then a high one at the start. */
+	for(i=0;i<3;i++)
 	{
-		Read_Turn();
-		Draw((Clock_Now() & 0x80) == 0);
-		Game_Show();
+		Sound_Tone(sound_ON, 5, 10);
+		start = Clock_Now();
+		keypad = K_NULL;
+		while(!Clock_Elapsed(start, 300))
+		{
+			Draw((Clock_Now() & 0x80) == 0);
+			Game_Show();
+		}
 	}
+	Sound_Tone(sound_ON, 12, 15);
 
 	last = Clock_Now();
 	while(1)

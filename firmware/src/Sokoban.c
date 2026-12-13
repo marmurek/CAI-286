@@ -84,6 +84,8 @@ static void Step(int8 dx, int8 dy)
 		boxes[ny + dy] |= PIX(nx + dx);
 		Sound_Tone(sound_ON, (targets[ny + dy] & PIX(nx + dx)) ? 12 : 4, 3);
 	}
+	else
+		Sound_Tone(sound_ON, 6, 1);
 	man_x = nx;
 	man_y = ny;
 	moves++;

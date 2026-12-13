@@ -84,12 +84,14 @@ static uint8 Ball_Step(void)
 	{
 		ball_dx = -ball_dx;
 		nx = ball_x + ball_dx;
+		Sound_Tone(sound_ON, 3, 2);
 	}
 	ny = ball_y + ball_dy;
 	if(ny > 15)
 	{
 		ball_dy = -1;
 		ny = ball_y - 1;
+		Sound_Tone(sound_ON, 3, 2);
 	}
 
 	/* The cell straight ahead first, then the diagonal one. */
@@ -149,6 +151,7 @@ static void Serve(void)
 	keypad = K_NULL;
 	ball_dx = (rand() & 1) ? 1 : -1;
 	ball_dy = 1;
+	Sound_Tone(sound_ON, 12, 3);
 }
 
 /* Returns 1 when the wall was cleared, 0 when the ball was lost. */

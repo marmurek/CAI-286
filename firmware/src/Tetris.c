@@ -252,12 +252,14 @@ static void Tetris_Keyscan(void)	//
 		case K_LEFT:if(Check_LR(0))
 					{
 						moveone(0, showbox);
+						Sound_Tone(sound_ON & !(AUXR & 0x10), 6, 1);
 						x++;
 					}
 				break;			
 		case K_RIGHT:if(Check_LR(1))
 					{
 						moveone(1, showbox);
+						Sound_Tone(sound_ON & !(AUXR & 0x10), 6, 1);
 						x--;
 					}
 				break;
@@ -302,6 +304,7 @@ void Tetris_Game(void)
 				if(y<14)	sblock[y+2] |= showbox[2];
 				if(y<13)	sblock[y+3] |= showbox[3];
 
+				Sound_Tone(sound_ON & !(AUXR & 0x10), 15, 4);	/* landing thud */
 				RowFull();	//检测是否有满行,并执行先关处理				 
 				RandBox();	//随机产生一个新方块
 				x=0;		

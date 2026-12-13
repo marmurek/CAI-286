@@ -58,6 +58,7 @@ static uint8 Slide(uint8 row, uint8 width, uint8 round)
 			last += period;
 			if(x + dx < 0 || x + dx > 8 - (int8)width) dx = -dx;
 			x += dx;
+			Sound_Tone(sound_ON, 15, 1);
 		}
 		Draw(row, Row_Mask(x, width));
 		Game_Show();

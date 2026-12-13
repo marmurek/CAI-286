@@ -140,6 +140,7 @@ static uint8 Rally(void)
 		Game_Show();
 	}
 
+	Sound_Tone(sound_ON, 12, 4);
 	ball_last = Clock_Now();
 	cpu_last = ball_last;
 	while(1)

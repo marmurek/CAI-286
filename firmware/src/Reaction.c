@@ -42,6 +42,7 @@ static uint16 Attempt(uint8 n)
 	uint16 start, wait, go, t;
 
 	Screen_Digit(n);
+	Sound_Tone(sound_ON, 5, 8);
 	Game_Wait(700);
 	Screen_Clear();
 	DispRAM[7] = 0x18;

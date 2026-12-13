@@ -140,6 +140,7 @@ static void Bomb_Spawn(void)
 		{
 			bomb_x[i] = Alien_X(c);
 			bomb_y[i] = Alien_Y(r-1) - 1;
+			Sound_Tone(sound_ON, 16, 3);
 			return;
 		}
 	}
