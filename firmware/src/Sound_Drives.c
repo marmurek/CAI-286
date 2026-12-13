@@ -1,6 +1,8 @@
 #include "config.h"
 
-uint8 freq_load[16][2];
+/* Entries of prime_freq[] without the terminating 0. */
+#define FREQ_COUNT 18
+uint8 freq_load[FREQ_COUNT][2];
 uint16 __data sound_cnt_time = 0;
 uint8 (*music_p)[2] = 0;
 uint8 s_p=0;//音乐指针
@@ -8,11 +10,15 @@ uint8 s_p=0;//音乐指针
 void Sound_Freq_Init(void)	//在开机时计算出原始频率数据在当前晶振频率下定时器的装载值
 {
 	//原始频率数据
-	static __code uint16 prime_freq[16]=
+	/* Timer2 overflow rates; the buzzer pin toggles on each overflow, so the
+	 * tone is half of the listed value. Values below FOSC/65536 (366) do not
+	 * fit the 16-bit reload, which limits the low end to index 15 (392). */
+	static __code uint16 prime_freq[FREQ_COUNT+1]=
 	{
 		0xffff,
 		/*M*/523,587,659,698,784,880,988,
 		/*H*/1046,1175,1318,1397,1568,1760,1967,
+		/*L, indices 15-17*/392,440,494,
 		0
 	};
 	uint16 load_vaule = 0;

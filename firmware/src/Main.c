@@ -120,12 +120,8 @@ void main(void)
 	Port_Init();
 	Sound_Init();
 	Init_Timer();
-	Sound_Tone(1,14,5);//滴
-	
-	srand(TL0);		
-	delayms(100);
-	Play_Music(sound_game_start);
-	Flash_Screen_Clear();
+	srand(TL0);
+	Splash_Show();
 	while(1) 
 	{
 		tms = 0;

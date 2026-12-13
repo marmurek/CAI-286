@@ -34,6 +34,7 @@ extern uint8 __code sound_game_start[][2];
 extern uint8 __code sound_game_over[][2];
 extern uint8 __code sound_korobelniki[][2];
 extern uint8 __code sound_canon[][2];
+extern uint8 __code sound_star_wars[][2];
 
 extern uint16 __data sound_cnt_time;
 extern uint8 (*music_p)[2];

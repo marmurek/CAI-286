@@ -7,7 +7,7 @@ Bazą jest kod źródłowy fabrycznego firmware'u „Gamebox v1.1” (Tetris, Sn
 wyścigi, strzelanka, jasność, dźwięk), przeniesiony z Keil C51 na darmowy SDCC.
 Szczegóły sprzętu, historii kodu i znalezionych błędów: [docs/NOTATKI.md](docs/NOTATKI.md).
 
-![Emulator: gra w wyścigi](docs/img/emulator-racing.png)
+![Emulator: gra w wyścigi](docs/img/emulator-racing.png) ![Splash](docs/img/splash.gif)
 
 ## Struktura
 
@@ -53,7 +53,7 @@ scripts/flash.sh /dev/ttyUSB0
 
 ## Stan
 
-- Port SDCC kompiluje się (10,7 KB kodu, 471 B XRAM) i uruchamia w symulatorze ucsim.
+- Port SDCC kompiluje się (12,9 KB kodu, 571 B XRAM) i uruchamia w symulatorze ucsim.
   **Na sprzęcie jeszcze nie testowany.**
 - Emulator odtwarza wszystkie gry i ekrany ustawień 1:1 z kodu firmware'u.
 - Widok emulatora: rysowany z prymitywów. Po zapisaniu zdjęcia płytki jako

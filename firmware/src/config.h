@@ -19,6 +19,7 @@
 #include "snake.h"
 #include "RAC.h"
 #include "Shot.h"
+#include "Splash.h"
 
 /*******************PIN_CONFIG*********************/
 //无源蜂鸣器

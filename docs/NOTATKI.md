@@ -99,10 +99,17 @@ Port SDCC domyślnie używa P3.4 (`-DBEEP_P55` przełącza na P5.5).
 - **Wyświetlanie**: `MatxDisp()` skanuje matrycę **piksel po pikselu** (128 slotów, ok. 3,5 ms na klatkę),
   a jasność to programowe PWM przez pętle `Tns(100-duty)` / `Tns(duty)`. `SMG_Display()` multipleksuje
   3 cyfry. Pętle gier same wywołują odświeżanie, nie ma przerwania od wyświetlacza.
+- **Splash** (`Splash.c`, zastępuje fabryczne „piknięcie” i animację startową): skok w nadprzestrzeń
+  (gwiazdy z przyspieszeniem i smugą), napis „TYMEK” przewijany w górę (czcionka 5x7), rozchodzące się
+  ramki na ostatniej nucie. Gra motyw ze Star Wars (ok. 6,4 s, cała animacja trwa tyle samo).
+  Dowolny przycisk przerywa. Podgląd: `docs/img/splash.gif`.
+- **Dźwięk – zakres**: wpis `prime_freq` to częstotliwość przepełnień Timer2, a ton jest o oktawę niższy
+  (pin przełącza się co przepełnienie). Najniższy możliwy wpis to FOSC/65536 ≈ 366, stąd indeksy 15–17
+  (392/440/494 → G3/A3/H3) dopisane pod motyw Star Wars. Indeksy 1–7 grają C4–H4, a 8–14 C5–H5.
 - **Menu** (`GUI_Main`): pozycje 1–4 to gry, 5 jasność (UP/DOWN, krok 10%), 6 dźwięk (OK).
   LEFT/RIGHT przewijają pozycje z animacją przesunięcia.
 - Po przegranej: melodia, animacja, wynik na matrycy i wyświetlaczu, wyjście przyciskiem UP.
-- Pamięć (Keil, model large): 9073 B kodu, 383 B XRAM. SDCC: 10 696 B kodu, 471 B XRAM.
+- Pamięć (Keil, model large): 9073 B kodu, 383 B XRAM. SDCC ze splashem: 12 853 B kodu, 571 B XRAM.
 
 ## 4. Port Keil C51 → SDCC (`firmware/`)
 
