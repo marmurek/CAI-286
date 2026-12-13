@@ -21,6 +21,8 @@
 #include "Shot.h"
 #include "Splash.h"
 #include "Common.h"
+#include "Eeprom.h"
+#include "Save.h"
 #include "Breakout.h"
 #include "Stacker.h"
 #include "Flappy.h"

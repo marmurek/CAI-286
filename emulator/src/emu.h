@@ -16,6 +16,9 @@ void emu_matrix_point(uint8_t x, uint8_t y);
 void emu_smg_begin(uint16_t value, uint8_t duty);
 void emu_display_off(void);
 
+/* File that holds the emulated data EEPROM. */
+const char *emu_eeprom_path(void);
+
 /* Firmware entry points called by the host. */
 void firmware_main(void);
 void T0_Timer_1ms_int(void);

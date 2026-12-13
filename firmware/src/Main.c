@@ -34,6 +34,7 @@ __bit Glife = 1;				//游戏生命
 __bit sound_ON = 1;			//音效开关
 uint8 __data duty = 80;		//PWM，默认亮度
 uint8 __data DispRAM[16]={0};
+static uint8 __code score_blank[16]={0};
 uint8 __code bitman[8]={1,2,4,8,16,32,64,128};//用于数字序号定位0~7bit位
 
 uint8 __code num[10][5]=		//阳码
@@ -119,16 +120,21 @@ void ShowScore(uint score)
 
 void main(void)
 {
+	uint8 game, record;
+	__bit blink;
+
 	Port_Init();
 	Sound_Init();
 	Init_Timer();
+	Save_Load();
 	srand(TL0);
 	Splash_Show();
 	while(1) 
 	{
 		tms = 0;
 		keypad = K_NULL;//清除按键状态
-		switch (GUI_Main())	//进入用户游戏选择界面，返回选择的游戏
+		game = GUI_Main();	//进入用户游戏选择界面，返回选择的游戏
+		switch (game)
 		{
 			case 1:	Tetris_Game();	break;
 			case 2:	Snake_Game();	break;
@@ -149,12 +155,17 @@ void main(void)
 		Play_Music(sound_game_over);
 		Flash_Screen_Clear();
 		ShowScore(scores);	//将分数载入显存
+		record = Record_Update(game, scores);
+		if(record) Play_Music(sound_game_start);
 		delayms(300);
 		
+		/* A new record makes the score blink. */
 		keypad = K_NULL;
 		while(keypad != K_UP)	//在没按下OK键时保持分数显示
 		{
-			MatxDisp(DispRAM,duty);
+			blink = record && (Clock_Now() & 0x100);
+			if(blink) MatxDisp(score_blank,duty);
+			else MatxDisp(DispRAM,duty);
 			SMG_Display(scores,duty);
 		}
 	}	

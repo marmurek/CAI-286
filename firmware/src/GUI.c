@@ -325,6 +325,7 @@ uint8 GUI_Main(void)
 				break;
 			case K_LEFT:if(s>1)
 						{
+							Save_Settings();
 							s--;
 							Sound_Tone(sound_ON, 10, 2);
 							GUI_ScreenTransl(s,SMOVE_SPEED);
@@ -333,6 +334,7 @@ uint8 GUI_Main(void)
 				break;
 			case K_RIGHT:if(s<MENU_SOUND)
 						 {
+							Save_Settings();
 							s++;
 							Sound_Tone(sound_ON, 10, 2);
 						 	GUI_ScreenTransl(s,SMOVE_SPEED);
@@ -346,6 +348,7 @@ uint8 GUI_Main(void)
 						}
 						else if(s<=GAME_COUNT)
 						{
+							Save_Settings();
 							Sound_Tone(sound_ON, 14, 4);
 							return s;//返回选择游戏的序号
 						}
@@ -354,5 +357,8 @@ uint8 GUI_Main(void)
 		
 		GUI_Preview_Load(s);
 		MatxDisp(DispRAM,duty);
+		/* The game's record on the score display; dark when there is none. */
+		if(s<=GAME_COUNT && Record_Get(s) != RECORD_NONE)
+			SMG_Display(Record_Get(s) > 999 ? 999 : Record_Get(s),duty);
 	}//while
 }

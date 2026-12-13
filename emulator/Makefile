@@ -7,7 +7,7 @@ TARGET    := $(BUILD)/konsolka-emu
 
 FW_DIR    := ../firmware
 # Hardware-specific modules are replaced by src/hal_*.c.
-FW_SRCS   := $(filter-out $(FW_DIR)/src/Display_Drives.c $(FW_DIR)/src/Delay.c,$(wildcard $(FW_DIR)/src/*.c))
+FW_SRCS   := $(filter-out $(FW_DIR)/src/Display_Drives.c $(FW_DIR)/src/Delay.c $(FW_DIR)/src/Eeprom.c,$(wildcard $(FW_DIR)/src/*.c))
 EMU_SRCS  := $(wildcard src/*.c)
 
 FW_OBJS   := $(patsubst $(FW_DIR)/src/%.c,$(BUILD)/fw/%.o,$(FW_SRCS))

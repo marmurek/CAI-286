@@ -61,6 +61,7 @@ static struct {
 	int muted;
 	double scale;
 	const char *board_path;
+	char eeprom_path[1024];
 	int have_seed;
 	unsigned int seed;
 	char **argv;
@@ -599,6 +600,7 @@ static void usage(const char *prog)
 	printf("Usage: %s [options]\n"
 	       "  --board FILE        board image (BMP); default: board.bmp next to the program\n"
 	       "  --no-board          draw the board from primitives\n"
+	       "  --eeprom FILE       emulated EEPROM file (default: eeprom.bin next to the program)\n"
 	       "  --scale F           window scale (default: fit 90%% of the screen height)\n"
 	       "  --mute              start without sound (toggle with M)\n"
 	       "  --seed N            fixed random seed\n"
@@ -634,6 +636,9 @@ static void parse_args(int argc, char **argv)
 			emu.board_path = "";
 		} else if (!strcmp(a, "--board") && v) {
 			emu.board_path = v;
+			i++;
+		} else if (!strcmp(a, "--eeprom") && v) {
+			snprintf(emu.eeprom_path, sizeof emu.eeprom_path, "%s", v);
 			i++;
 		} else if (!strcmp(a, "--scale") && v) {
 			emu.scale = atof(v);
@@ -680,6 +685,32 @@ static void parse_args(int argc, char **argv)
 			exit(!strcmp(a, "--help") || !strcmp(a, "-h") ? 0 : 2);
 		}
 	}
+}
+
+/* Directory of the running program, with a trailing slash. */
+static void exe_dir(char *out, size_t size)
+{
+	ssize_t n = readlink("/proc/self/exe", out, size - 1);
+	if (n <= 0) {
+		out[0] = '\0';
+		return;
+	}
+	out[n] = '\0';
+	char *slash = strrchr(out, '/');
+	if (slash)
+		slash[1] = '\0';
+	else
+		out[0] = '\0';
+}
+
+const char *emu_eeprom_path(void)
+{
+	if (!emu.eeprom_path[0]) {
+		char dir[900];
+		exe_dir(dir, sizeof dir);
+		snprintf(emu.eeprom_path, sizeof emu.eeprom_path, "%seeprom.bin", dir);
+	}
+	return emu.eeprom_path;
 }
 
 static void load_board(const char *argv0)
