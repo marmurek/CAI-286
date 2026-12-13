@@ -143,7 +143,7 @@ void main(void)
 			case 11:	Reaction_Game();	break;
 			case 12:	Invaders_Game();	break;
 			case 13:	Frogger_Game();	break;
-			case 14:	Lander_Game();	break;
+			case 14:	Sokoban_Game();	break;
 		}
 		Play_Music(sound_game_over);
 		Flash_Screen_Clear();
