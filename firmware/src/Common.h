@@ -8,6 +8,12 @@
 /* Pixel mask for column x (0 = leftmost column = bit 7 of a DispRAM row). */
 #define PIX(x)	((uint8)(0x80 >> (x)))
 
+/* Landscape mode: the console is turned 90 degrees counter-clockwise, giving
+ * a 16x8 screen with x 0..15 left to right and y 0..7 top to bottom. */
+#define LAND_ROW(x)	(15 - (x))
+#define LAND_PIX(y)	((uint8)(1 << (y)))
+#define LAND_SET(x, y)	(DispRAM[LAND_ROW(x)] |= LAND_PIX(y))
+
 typedef struct
 {
 	uint8 held;
