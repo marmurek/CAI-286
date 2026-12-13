@@ -13,9 +13,9 @@ emulator.
 
 ## Features
 
-- **15 games**: the four originals (Tetris, Snake, Racing, Shooter) plus Breakout, Stacker,
+- **16 games**: the four originals (Tetris, Snake, Racing, Shooter) plus Breakout, Stacker,
   Flappy (landscape), Pong vs CPU, Simon, Tron vs CPU, Reaction test, Space Invaders, Frogger,
-  Sokoban (10 solver-checked levels) and Pac-Man lite.
+  Sokoban (10 solver-checked levels), Pac-Man lite and Tanks.
 - **Boot splash**: hyperspace star field, the name "TYMEK" scrolling up like an opening crawl,
   and the Star Wars main theme. Any button skips it.
 - **Menu**: click sounds, one- or two-digit item numbers, brightness and sound settings, and the

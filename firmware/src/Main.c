@@ -33,7 +33,7 @@ volatile uint16 __data scores = 0;		//游戏计分
 __bit Glife = 1;				//游戏生命
 __bit sound_ON = 1;			//音效开关
 uint8 __data duty = 80;		//PWM，默认亮度
-uint8 __data DispRAM[16]={0};
+uint8 __idata DispRAM[16]={0};
 static uint8 __code score_blank[16]={0};
 uint8 __code bitman[8]={1,2,4,8,16,32,64,128};//用于数字序号定位0~7bit位
 
@@ -193,6 +193,7 @@ void main(void)
 			case 13:	Frogger_Game();	break;
 			case 14:	Sokoban_Game();	break;
 			case 15:	Pacman_Game();	break;
+			case 16:	Tanks_Game();	break;
 		}
 		Play_Music(sound_game_over);
 		Flash_Screen_Clear();

@@ -114,7 +114,7 @@ build uses P3.4 by default; `-DBEEP_P55` selects P5.5.
   one or two digits. Every action clicks. The selected game's record is shown on the score display.
   Games: 1 Tetris, 2 Snake, 3 Racing, 4 Shooter (original), 5 Breakout, 6 Stacker, 7 Flappy
   (landscape, console turned left), 8 Pong vs CPU, 9 Simon, 10 Tron vs CPU, 11 Reaction, 12 Space
-  Invaders, 13 Frogger, 14 Sokoban (10 levels from `tools/sokoban_levels.py`), 15 Pac-Man lite.
+  Invaders, 13 Frogger, 14 Sokoban (10 levels from `tools/sokoban_levels.py`), 15 Pac-Man lite, 16 Tanks.
   2048 and Lunar Lander were tried and dropped after testing.
 - **Shared helpers for the new games** (`Common.c`): the 1 ms `clock_ms`, the press time `key_time`
   recorded in the button interrupts (millisecond-accurate reaction times), auto-repeat for held
@@ -132,8 +132,9 @@ build uses P3.4 by default; `-DBEEP_P55` selects P5.5.
   effects for moves, bounces, hits and starts in the games. In Tetris the added effects play only
   while no melody is running.
 - After a game: melody, wipe animation, score on the matrix and the display; UP returns to the menu.
-- Memory: Keil build (large model) 9073 B code, 383 B XRAM. Current SDCC build 33.6 KB code,
-  1.2 KB XRAM of 60 KB / 1.75 KB.
+- Memory: Keil build (large model) 9073 B code, 383 B XRAM. Current SDCC build 38 KB code,
+  1.2 KB XRAM of 60 KB / 1.75 KB. Directly addressable IRAM (0x00-0x7F) is full: `DispRAM` lives
+  in indirect `__idata`, and the stack has 114 bytes above it.
 
 ## 4. Keil C51 → SDCC port (`firmware/`)
 

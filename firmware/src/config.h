@@ -34,6 +34,7 @@
 #include "Frogger.h"
 #include "Sokoban.h"
 #include "Pacman.h"
+#include "Tanks.h"
 
 /*******************PIN_CONFIG*********************/
 //无源蜂鸣器
@@ -101,7 +102,7 @@ __sbit __at(0x91) LED_R2;  /* P1.1 */
 __sbit __at(0x96) LED_R1;  /* P1.6 */
 /******************通用全局变量*******************/
 /* Menu: games 1..GAME_COUNT, then brightness and sound settings. */
-#define GAME_COUNT		15
+#define GAME_COUNT		16
 #define MENU_LIGHT		(GAME_COUNT+1)
 #define MENU_SOUND		(GAME_COUNT+2)
 
@@ -116,7 +117,7 @@ extern uint16 __data speeds;			//游戏速度
 extern uint8 __data duty;				//显示占空比
 extern __bit sound_ON;				//声音开关
 extern __bit Glife;					//游戏生命
-extern uint8 __data DispRAM[16];		//显示缓存区
+extern uint8 __idata DispRAM[16];		//显示缓存区
 extern uint8 __code bitman[8];		//用于数字定位
 extern uint8 __code num[10][5];
 
