@@ -163,8 +163,7 @@ void Splash_Show(void)
 		while(PIN_TR2 && tms < MUSIC_WAIT_MS && keypad == K_NULL)
 			MatxDisp(DispRAM,duty);
 	}
-	TR2_OFF;
-	beep = 1;
+	Sound_Stop();
 	Splash_Clear();
 	keypad = K_NULL;
 }

@@ -163,7 +163,7 @@ void Snake_Game(void)	//游戏过程
 		SMG_Display(scores,duty);
 	}
 	scores = snake.node-3;
-	TR2_OFF;
+	Sound_Stop();
 }
 
 

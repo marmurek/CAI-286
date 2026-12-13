@@ -222,5 +222,5 @@ void Breakout_Game(void)
 			if(lives) Show_Lives(lives);
 		}
 	}
-	TR2_OFF;
+	Sound_Stop();
 }

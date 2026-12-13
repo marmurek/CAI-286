@@ -123,5 +123,5 @@ void Flappy_Game(void)
 		Draw(0);
 		Game_Wait(150);
 	}
-	TR2_OFF;
+	Sound_Stop();
 }

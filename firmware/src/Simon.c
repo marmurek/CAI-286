@@ -102,7 +102,7 @@ void Simon_Game(void)
 					Draw_Arrow(DIR_NONE);
 					Game_Wait(200);
 				}
-				TR2_OFF;
+				Sound_Stop();
 				return;
 			}
 			Flash_Arrow(dir, PRESS_MS);
@@ -113,5 +113,5 @@ void Simon_Game(void)
 	}
 	Play_Music(sound_game_start);
 	Game_Wait(1500);
-	TR2_OFF;
+	Sound_Stop();
 }

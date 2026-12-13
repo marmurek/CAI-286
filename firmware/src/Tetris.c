@@ -322,7 +322,7 @@ void Tetris_Game(void)
 		TetrisDisp();//刷新游戏图像
 		SMG_Display(scores,duty);
 	}
-	TR2_OFF;
+	Sound_Stop();
 }
 
 

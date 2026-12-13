@@ -198,5 +198,5 @@ void Frogger_Game(void)
 		}
 		Frog_Reset();
 	}
-	TR2_OFF;
+	Sound_Stop();
 }
