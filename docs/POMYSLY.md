@@ -73,3 +73,22 @@ Kod bez licencji to raczej inspiracja; własna implementacja w stylu istniejący
 
 W pamięci jest miejsce na wszystko: ok. 48 KB flash i 1,2 KB XRAM wolne. Realnym ograniczeniem
 jest 1 KB EEPROM, jeden głos dźwięku i czas procesora na skanowanie matrycy.
+
+## Na później: multiplayer na dwóch konsolach (nRF24L01)
+
+Zapisane na prośbę użytkownika; realizacja po serii gier 1–15.
+
+- **Wolne piny DIP-40:** P1.7 (pin 16), P3.1/TxD (22; jako wyjście, np. CSN, żeby nie kolidował
+  z ISP), P3.5 (26), P5.4/RST (17; w STC-ISP przestawić na I/O), P5.5 (19; wolny, bo brzęczyk jest na P3.4).
+  To dokładnie 5 linii: SCK, MOSI, MISO, CSN, CE. IRQ nie jest potrzebne (polling).
+  Sprzętowe SPI jest zajęte przez matrycę, więc SPI programowe (~0,5–1 Mbit/s, pakiet 8 B ≈ 0,1 ms).
+- **Sprzęt:** nRF24L01 ma maks. 3,6 V, więc potrzebny stabilizator 3,3 V (HT7333 lub AMS1117)
+  i 10 µF przy module. Wejścia nRF tolerują 5 V. Najlepiej moduł mini SMD (~12×15 mm) pod płytką.
+  Pobór w RX ~13 mA. Alternatywa: HC-12 (UART, 2 piny), droższy i z większym opóźnieniem.
+- **Protokół:** lockstep, czyli wymiana stanu przycisków co 20–30 ms i wspólne ziarno `rand` na starcie.
+  Obie konsole liczą tę samą grę. Auto-ack i retransmisje robi nRF.
+- **Gry:** Pong (piłka przelatuje między konsolami), Tron/Snake na wspólnej planszy, Tetris
+  z wysyłaniem śmieciowych linii, pojedynek refleksu.
+- **Kolejność:** najpierw „radio” w emulatorze (dwie instancje przez UDP), potem Pong na 2 konsole,
+  na końcu sprzęt.
+- **Zakupy:** druga konsola, 2× nRF24L01 mini, 2× stabilizator 3,3 V, 2× kondensator 10 µF.
