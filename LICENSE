@@ -1,0 +1,56 @@
+MIT License
+
+Copyright (c) 2026 marmurek and contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------
+Scope of this license
+-------------------------------------------------------------------------------
+
+The MIT License above applies to the work created in this repository:
+
+- emulator/, tools/, scripts/, docker/
+- firmware/Makefile, firmware/include/intrins.h
+- the new firmware modules in firmware/src/: Splash, Common, Breakout,
+  Stacker, Flappy, Pong, Simon, Tron, Reaction, Invaders, Frogger, Sokoban,
+  SokobanLevels, Pacman, Eeprom, Save (.c and .h)
+- the changes made to the original firmware files listed below
+- README.md, docs/*.md, vendor/README.md and the emulator screenshots and
+  animation in docs/img/ (emulator-*.png, splash.gif)
+
+The following material was written by others, came without a license and is
+included only for reference and preservation. The MIT License does not apply
+to it; all rights remain with its authors:
+
+- Gamebox v1.1 firmware by Jaup (Jaupin@126.com), 2014, as distributed with
+  the DIY kit: the original firmware files in firmware/src/ (Main.c, GUI.c,
+  Tetris.c, snake.c, RAC.c, Shot.c, Sound_Drives.c, Sound_date.c,
+  Display_Drives.c, Delay.c, config.h, typedef.h and their headers) in their
+  original form, and firmware/include/stc15f2k60s2.h, which is converted from
+  the Keil header of that project.
+- vendor/factory-archive/: factory kit material (schematics, PCB, Protel
+  project, parts lists, Keil project and hex files).
+- vendor/STC15-Gamebox/: copy of https://gitee.com/Chunter1024/STC15-Gamebox.
+- docs/img/gamebox-v1.1-*.png: pages rendered from the original schematic and
+  PCB PDF.
+- docs/img/cai268-*.jpg: photos of the CAI-268 kit manual.
+
+If you are a rights holder of any of this material and want it attributed
+differently or removed, please open an issue.
