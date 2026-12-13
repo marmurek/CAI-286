@@ -21,6 +21,7 @@ typedef struct
 } key_repeat_t;
 
 extern volatile uint16 __data clock_ms;
+extern volatile uint16 __data key_time;
 
 /* Milliseconds since start-up; wraps every 65.5 s. */
 uint16 Clock_Now(void);

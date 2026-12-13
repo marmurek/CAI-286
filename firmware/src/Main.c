@@ -25,6 +25,7 @@ volatile uint8 __data keypad = K_NULL;	//键盘状态
 volatile uint8 __data keycont = 0;		//键盘检测消抖定时器
 volatile uint16 __data tms = 0;			//1ms T0定时器
 volatile uint16 __data clock_ms = 0;	/* free-running 1 ms clock, wraps */
+volatile uint16 __data key_time = 0;	/* clock_ms at the last button press */
 __bit key_state = 0;						//按键状态
 
 uint16 __data speeds = 0;		//游戏速度
@@ -139,6 +140,7 @@ void main(void)
 			case 8:	Pong_Game();	break;
 			case 9:	Simon_Game();	break;
 			case 10:	Tron_Game();	break;
+			case 11:	Reaction_Game();	break;
 		}
 		Play_Music(sound_game_over);
 		Flash_Screen_Clear();
@@ -203,22 +205,27 @@ uint8 Get_Kvuale(uint8 key_delay)//键值消抖处理，参数为灵敏度调节
 void exint0(void) __interrupt(0)       //INT0
 {
 	keypad = 0;
+	key_time = clock_ms;
 }
 void exint1(void) __interrupt(2)       //INT1
 {
-	keypad = 1;	
+	keypad = 1;
+	key_time = clock_ms;
 }
 void exint2(void) __interrupt(10)      //INT2
 {
 	keypad = 2;
+	key_time = clock_ms;
 }
 void exint3(void) __interrupt(11)      //INT3
 {
 	keypad = 3;
+	key_time = clock_ms;
 }
 void exint4(void) __interrupt(16)      //INT4
 {	
 	keypad = 4;
+	key_time = clock_ms;
 }
 
 
