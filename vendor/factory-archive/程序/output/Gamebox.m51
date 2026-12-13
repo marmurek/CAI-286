@@ -1,0 +1,3717 @@
+BL51 BANKED LINKER/LOCATER V5.00                                                        12/30/2017  17:01:43  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V5.00, INVOKED BY:
+C:\KEIL\C51\BIN\BL51.EXE .\output\STARTUP.obj, .\output\Delay.obj, .\output\Display_Drives.obj, .\output\GUI.obj, .\outp
+>> ut\Main.obj, .\output\RAC.obj, .\output\Shot.obj, .\output\snake.obj, .\output\Sound_Drives.obj, .\output\Tetris.obj,
+>>  .\output\Sound_date.obj TO .\output\Gamebox PRINT (.\output\Gamebox.m51) RAMSIZE (256)
+
+
+MEMORY MODEL: LARGE
+
+
+INPUT MODULES INCLUDED:
+  .\output\STARTUP.obj (?C_STARTUP)
+  .\output\Delay.obj (DELAY)
+  .\output\Display_Drives.obj (DISPLAY_DRIVES)
+  .\output\GUI.obj (GUI)
+  .\output\Main.obj (MAIN)
+  .\output\RAC.obj (RAC)
+  .\output\Shot.obj (SHOT)
+  .\output\snake.obj (SNAKE)
+  .\output\Sound_Drives.obj (SOUND_DRIVES)
+  .\output\Tetris.obj (TETRIS)
+  .\output\Sound_date.obj (SOUND_DATE)
+  C:\KEIL\C51\LIB\C51L.LIB (?C_INIT)
+  C:\KEIL\C51\LIB\C51L.LIB (?C?COPY)
+  C:\KEIL\C51\LIB\C51L.LIB (?C?CLDPTR)
+  C:\KEIL\C51\LIB\C51L.LIB (?C?CLDOPTR)
+  C:\KEIL\C51\LIB\C51L.LIB (?C?CSTPTR)
+  C:\KEIL\C51\LIB\C51L.LIB (?C?CSTOPTR)
+  C:\KEIL\C51\LIB\C51L.LIB (?C?IMUL)
+  C:\KEIL\C51\LIB\C51L.LIB (?C?UIDIV)
+  C:\KEIL\C51\LIB\C51L.LIB (?C?SIDIV)
+  C:\KEIL\C51\LIB\C51L.LIB (?C?SLDIV)
+  C:\KEIL\C51\LIB\C51L.LIB (RAND)
+  C:\KEIL\C51\LIB\C51L.LIB (?C?ULDIV)
+  C:\KEIL\C51\LIB\C51L.LIB (?C?LLDXDATA)
+  C:\KEIL\C51\LIB\C51L.LIB (?C?LSTXDATA)
+
+
+LINK MAP OF MODULE:  .\output\Gamebox (?C_STARTUP)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            REG     0008H     0008H     ABSOLUTE     "REG BANK 1"
+            DATA    0010H     0002H     UNIT         ?DT?SOUND_DRIVES
+                    0012H     000EH                  *** GAP ***
+            BIT     0020H.0   0000H.3   UNIT         ?BI?MAIN
+            BIT     0020H.3   0000H.3   UNIT         _BIT_GROUP_
+            BIT     0020H.6   0000H.1   UNIT         ?BI?RAC
+                    0020H.7   0000H.1                *** GAP ***
+            DATA    0021H     0019H     UNIT         ?DT?MAIN
+            IDATA   003AH     0001H     UNIT         ?STACK
+
+            * * * * * * *  X D A T A   M E M O R Y  * * * * * * *
+            XDATA   0000H     0107H     UNIT         ?XD?SNAKE
+            XDATA   0107H     0024H     UNIT         ?XD?SOUND_DRIVES
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 2
+
+
+            XDATA   012BH     0020H     UNIT         _XDATA_GROUP_
+            XDATA   014BH     0017H     UNIT         ?XD?TETRIS
+            XDATA   0162H     0015H     UNIT         ?XD?SHOT
+            XDATA   0177H     0004H     UNIT         ?XD?RAND?RAND
+            XDATA   017BH     0003H     UNIT         ?XD?GUI
+            XDATA   017EH     0001H     UNIT         ?XD?RAC
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+            CODE    0003H     0003H     ABSOLUTE     
+            CODE    0006H     0004H     UNIT         ?PR?EXINT0?MAIN
+                    000AH     0001H                  *** GAP ***
+            CODE    000BH     0003H     ABSOLUTE     
+            CODE    000EH     0004H     UNIT         ?PR?EXINT1?MAIN
+                    0012H     0001H                  *** GAP ***
+            CODE    0013H     0003H     ABSOLUTE     
+            CODE    0016H     003AH     UNIT         ?CO?MAIN
+            CODE    0050H     0003H     UNIT         ?PR?T2_TIMER_SOUND_FREQ?MAIN
+            CODE    0053H     0003H     ABSOLUTE     
+            CODE    0056H     0004H     UNIT         ?PR?EXINT2?MAIN
+                    005AH     0001H                  *** GAP ***
+            CODE    005BH     0003H     ABSOLUTE     
+            CODE    005EH     0004H     UNIT         ?PR?EXINT3?MAIN
+                    0062H     0001H                  *** GAP ***
+            CODE    0063H     0003H     ABSOLUTE     
+            CODE    0066H     0019H     UNIT         ?CO?RAC
+            CODE    007FH     0004H     UNIT         ?PR?EXINT4?MAIN
+            CODE    0083H     0003H     ABSOLUTE     
+            CODE    0086H     02F3H     UNIT         ?C?LIB_CODE
+            CODE    0379H     0218H     UNIT         ?PR?RAC_GAME?RAC
+            CODE    0591H     01F4H     UNIT         ?PR?_BOXMOVER?TETRIS
+            CODE    0785H     0189H     UNIT         ?PR?SNAKE_GAME?SNAKE
+            CODE    090EH     016BH     UNIT         ?PR?SPINBOX?TETRIS
+            CODE    0A79H     013AH     UNIT         ?PR?_GUI_SCREENTRANSL?GUI
+            CODE    0BB3H     0130H     UNIT         ?CO?SOUND_DATE
+            CODE    0CE3H     011DH     UNIT         ?PR?FLASH_SCREEN_CLEAR?GUI
+            CODE    0E00H     0114H     UNIT         ?PR?TETRIS_GAME?TETRIS
+            CODE    0F14H     00FDH     UNIT         ?PR?_SHOWSCORE?MAIN
+            CODE    1011H     00F7H     UNIT         ?PR?_MATXDISP?DISPLAY_DRIVES
+            CODE    1108H     00F3H     UNIT         ?PR?ROWFULL?TETRIS
+            CODE    11FBH     00D9H     UNIT         ?PR?_ROW_DATA?DISPLAY_DRIVES
+            CODE    12D4H     00D0H     UNIT         ?PR?_GUI_GAME_PREVIEW?GUI
+            CODE    13A4H     00B2H     UNIT         ?PR?T0_TIMER_1MS_INT?MAIN
+            CODE    1456H     00A5H     UNIT         ?PR?CHECK_DOWN?TETRIS
+            CODE    14FBH     00A4H     UNIT         ?CO?GUI
+            CODE    159FH     009EH     UNIT         ?PR?GUI_MAIN?GUI
+            CODE    163DH     0095H     UNIT         ?PR?MAIN?MAIN
+            CODE    16D2H     0095H     UNIT         ?PR?KEYSCAN?RAC
+            CODE    1767H     008DH     UNIT         ?PR?SNAKE_DISP?SNAKE
+            CODE    17F4H     008CH     UNIT         ?C_C51STARTUP
+            CODE    1880H     008BH     UNIT         ?PR?_SMG_NUM?DISPLAY_DRIVES
+            CODE    190BH     0088H     UNIT         ?PR?GUI_SOUND_SET?GUI
+            CODE    1993H     0080H     UNIT         ?PR?TETRISDISP?TETRIS
+            CODE    1A13H     007FH     UNIT         ?PR?_SMG_DISPLAY?DISPLAY_DRIVES
+            CODE    1A92H     0076H     UNIT         ?PR?SHOT_ONE?SHOT
+            CODE    1B08H     0072H     UNIT         ?PR?CREATE_FOOD?SNAKE
+            CODE    1B7AH     0070H     UNIT         ?PR?SOUND_FREQ_INIT?SOUND_DRIVES
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 3
+
+
+            CODE    1BEAH     006FH     UNIT         ?PR?TETRIS_KEYSCAN?TETRIS
+            CODE    1C59H     006BH     UNIT         ?PR?_CHECK_LR?TETRIS
+            CODE    1CC4H     0068H     UNIT         ?PR?SNAKE_RUN?SNAKE
+            CODE    1D2CH     0068H     UNIT         ?CO?TETRIS
+            CODE    1D94H     0064H     UNIT         ?PR?SHOT_GAME?SHOT
+            CODE    1DF8H     005FH     UNIT         ?PR?SNAKE_INIT?SNAKE
+            CODE    1E57H     005BH     UNIT         ?C_INITSEG
+            CODE    1EB2H     0059H     UNIT         ?PR?_GUI_PREVIEW_LOAD?GUI
+            CODE    1F0BH     0055H     UNIT         ?PR?RANDBOX?TETRIS
+            CODE    1F60H     004FH     UNIT         ?PR?MOVEONE?TETRIS
+            CODE    1FAFH     004EH     UNIT         ?PR?_DISPOINT?DISPLAY_DRIVES
+            CODE    1FFDH     004DH     UNIT         ?PR?GUI_LIGHT_ADJ?GUI
+            CODE    204AH     004BH     UNIT         ?PR?SHOT_GAME_INIT?SHOT
+            CODE    2095H     0046H     UNIT         ?PR?SOUND_TONE?SOUND_DRIVES
+            CODE    20DBH     0044H     UNIT         ?PR?KEY_CONTROL?SHOT
+            CODE    211FH     0044H     UNIT         ?C?LDIV
+            CODE    2163H     0041H     UNIT         ?PR?RAND?RAND
+            CODE    21A4H     002FH     UNIT         ?PR?BLOCK_DOWN?SHOT
+            CODE    21D3H     002EH     UNIT         ?PR?SHOT_GAMEDISP?SHOT
+            CODE    2201H     002BH     UNIT         ?PR?DATA_CLR?DISPLAY_DRIVES
+            CODE    222CH     0027H     UNIT         ?PR?_ARRAY_CLR?MAIN
+            CODE    2253H     0027H     UNIT         ?PR?SOUND_INIT?SOUND_DRIVES
+            CODE    227AH     0025H     UNIT         ?PR?TETRIS_INIT?TETRIS
+            CODE    229FH     0020H     UNIT         ?CO?SOUND_DRIVES
+            CODE    22BFH     001FH     UNIT         ?PR?PORT_INIT?MAIN
+            CODE    22DEH     001EH     UNIT         ?PR?INIT_TIMER?MAIN
+            CODE    22FCH     0019H     UNIT         ?PR?_PLAY_MUSIC?SOUND_DRIVES
+            CODE    2315H     0016H     UNIT         ?PR?_GET_KVUALE?MAIN
+            CODE    232BH     0014H     UNIT         ?PR?_DELAYUS?DELAY
+            CODE    233FH     0014H     UNIT         ?PR?_DELAYMS?DELAY
+            CODE    2353H     0011H     UNIT         ?PR?_TNS?DISPLAY_DRIVES
+            CODE    2364H     0009H     UNIT         ?PR?DELAY1MS?DELAY
+            CODE    236DH     0008H     UNIT         ?PR?DELAY1US?DELAY
+
+
+
+OVERLAY MAP OF MODULE:   .\output\Gamebox (?C_STARTUP)
+
+
+SEGMENT                                     BIT_GROUP          XDATA_GROUP
+  +--> CALLED SEGMENT                    START    LENGTH     START    LENGTH
+----------------------------------------------------------------------------
+?C_C51STARTUP                            -----    -----      -----    -----
+  +--> ?PR?MAIN?MAIN
+  +--> ?C_INITSEG
+
+?PR?MAIN?MAIN                            -----    -----      -----    -----
+  +--> ?PR?PORT_INIT?MAIN
+  +--> ?PR?SOUND_INIT?SOUND_DRIVES
+  +--> ?PR?INIT_TIMER?MAIN
+  +--> ?PR?SOUND_TONE?SOUND_DRIVES
+  +--> ?PR?RAND?RAND
+  +--> ?PR?_DELAYMS?DELAY
+  +--> ?CO?SOUND_DATE
+  +--> ?PR?_PLAY_MUSIC?SOUND_DRIVES
+  +--> ?PR?FLASH_SCREEN_CLEAR?GUI
+  +--> ?PR?GUI_MAIN?GUI
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 4
+
+
+  +--> ?PR?TETRIS_GAME?TETRIS
+  +--> ?PR?SNAKE_GAME?SNAKE
+  +--> ?PR?RAC_GAME?RAC
+  +--> ?PR?SHOT_GAME?SHOT
+  +--> ?PR?_SHOWSCORE?MAIN
+  +--> ?PR?_MATXDISP?DISPLAY_DRIVES
+  +--> ?PR?_SMG_DISPLAY?DISPLAY_DRIVES
+
+?PR?SOUND_INIT?SOUND_DRIVES              -----    -----      -----    -----
+  +--> ?PR?SOUND_FREQ_INIT?SOUND_DRIVES
+
+?PR?SOUND_FREQ_INIT?SOUND_DRIVES         -----    -----      012BH    0001H
+  +--> ?CO?SOUND_DRIVES
+
+?PR?SOUND_TONE?SOUND_DRIVES              0020H.5  0000H.1    0149H    0002H
+
+?PR?_DELAYMS?DELAY                       -----    -----      -----    -----
+  +--> ?PR?DELAY1MS?DELAY
+
+?PR?FLASH_SCREEN_CLEAR?GUI               -----    -----      012BH    0003H
+  +--> ?CO?GUI
+  +--> ?PR?_MATXDISP?DISPLAY_DRIVES
+
+?PR?_MATXDISP?DISPLAY_DRIVES             0020H.3  0000H.1    0141H    0006H
+  +--> ?PR?DATA_CLR?DISPLAY_DRIVES
+  +--> ?PR?_ROW_DATA?DISPLAY_DRIVES
+  +--> ?CO?MAIN
+  +--> ?PR?_TNS?DISPLAY_DRIVES
+
+?PR?DATA_CLR?DISPLAY_DRIVES              0020H.4  0000H.1    -----    -----
+  +--> ?PR?_SMG_NUM?DISPLAY_DRIVES
+  +--> ?PR?_TNS?DISPLAY_DRIVES
+
+?PR?GUI_MAIN?GUI                         -----    -----      012BH    0001H
+  +--> ?PR?_GET_KVUALE?MAIN
+  +--> ?PR?_GUI_SCREENTRANSL?GUI
+  +--> ?CO?SOUND_DATE
+  +--> ?PR?_PLAY_MUSIC?SOUND_DRIVES
+  +--> ?PR?_GUI_PREVIEW_LOAD?GUI
+  +--> ?PR?_MATXDISP?DISPLAY_DRIVES
+
+?PR?_GUI_SCREENTRANSL?GUI                -----    -----      012CH    0015H
+  +--> ?PR?_GUI_PREVIEW_LOAD?GUI
+  +--> ?PR?_MATXDISP?DISPLAY_DRIVES
+
+?PR?_GUI_PREVIEW_LOAD?GUI                -----    -----      0141H    0001H
+  +--> ?CO?GUI
+  +--> ?PR?_GUI_GAME_PREVIEW?GUI
+  +--> ?PR?GUI_LIGHT_ADJ?GUI
+  +--> ?PR?GUI_SOUND_SET?GUI
+
+?PR?_GUI_GAME_PREVIEW?GUI                -----    -----      0142H    0007H
+  +--> ?CO?MAIN
+
+?PR?GUI_LIGHT_ADJ?GUI                    -----    -----      -----    -----
+  +--> ?CO?GUI
+
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 5
+
+
+?PR?GUI_SOUND_SET?GUI                    -----    -----      -----    -----
+  +--> ?CO?GUI
+
+?PR?TETRIS_GAME?TETRIS                   -----    -----      -----    -----
+  +--> ?PR?TETRIS_INIT?TETRIS
+  +--> ?CO?SOUND_DATE
+  +--> ?PR?_PLAY_MUSIC?SOUND_DRIVES
+  +--> ?PR?TETRIS_KEYSCAN?TETRIS
+  +--> ?PR?CHECK_DOWN?TETRIS
+  +--> ?PR?ROWFULL?TETRIS
+  +--> ?PR?RANDBOX?TETRIS
+  +--> ?PR?TETRISDISP?TETRIS
+  +--> ?PR?_SMG_DISPLAY?DISPLAY_DRIVES
+
+?PR?TETRIS_INIT?TETRIS                   -----    -----      -----    -----
+  +--> ?PR?RANDBOX?TETRIS
+
+?PR?RANDBOX?TETRIS                       -----    -----      -----    -----
+  +--> ?PR?RAND?RAND
+  +--> ?CO?TETRIS
+
+?PR?TETRIS_KEYSCAN?TETRIS                -----    -----      -----    -----
+  +--> ?PR?_GET_KVUALE?MAIN
+  +--> ?PR?_CHECK_LR?TETRIS
+  +--> ?PR?MOVEONE?TETRIS
+  +--> ?PR?SOUND_TONE?SOUND_DRIVES
+  +--> ?PR?SPINBOX?TETRIS
+
+?PR?MOVEONE?TETRIS                       0020H.3  0000H.1    012BH    0003H
+
+?PR?SPINBOX?TETRIS                       0020H.3  0000H.1    012BH    0006H
+  +--> ?CO?TETRIS
+  +--> ?PR?_BOXMOVER?TETRIS
+
+?PR?_BOXMOVER?TETRIS                     -----    -----      0131H    0006H
+
+?PR?ROWFULL?TETRIS                       -----    -----      012BH    0005H
+  +--> ?PR?SOUND_TONE?SOUND_DRIVES
+  +--> ?PR?_MATXDISP?DISPLAY_DRIVES
+  +--> ?PR?_SMG_DISPLAY?DISPLAY_DRIVES
+  +--> ?CO?TETRIS
+
+?PR?_SMG_DISPLAY?DISPLAY_DRIVES          -----    -----      0137H    0002H
+  +--> ?PR?_ROW_DATA?DISPLAY_DRIVES
+  +--> ?PR?DATA_CLR?DISPLAY_DRIVES
+  +--> ?PR?_TNS?DISPLAY_DRIVES
+  +--> ?PR?_SMG_NUM?DISPLAY_DRIVES
+
+?PR?TETRISDISP?TETRIS                    -----    -----      -----    -----
+  +--> ?PR?_MATXDISP?DISPLAY_DRIVES
+
+?PR?SNAKE_GAME?SNAKE                     -----    -----      012BH    0001H
+  +--> ?PR?SNAKE_INIT?SNAKE
+  +--> ?CO?SOUND_DATE
+  +--> ?PR?_PLAY_MUSIC?SOUND_DRIVES
+  +--> ?PR?SNAKE_RUN?SNAKE
+  +--> ?PR?SOUND_TONE?SOUND_DRIVES
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 6
+
+
+  +--> ?PR?CREATE_FOOD?SNAKE
+  +--> ?PR?SNAKE_DISP?SNAKE
+  +--> ?PR?_SMG_DISPLAY?DISPLAY_DRIVES
+
+?PR?SNAKE_INIT?SNAKE                     -----    -----      -----    -----
+  +--> ?PR?CREATE_FOOD?SNAKE
+
+?PR?CREATE_FOOD?SNAKE                    -----    -----      012CH    0001H
+  +--> ?PR?RAND?RAND
+
+?PR?SNAKE_DISP?SNAKE                     -----    -----      012CH    0001H
+  +--> ?PR?_MATXDISP?DISPLAY_DRIVES
+  +--> ?PR?_DISPOINT?DISPLAY_DRIVES
+  +--> ?PR?_DELAYUS?DELAY
+
+?PR?_DISPOINT?DISPLAY_DRIVES             -----    -----      -----    -----
+  +--> ?PR?_ROW_DATA?DISPLAY_DRIVES
+  +--> ?PR?DATA_CLR?DISPLAY_DRIVES
+
+?PR?_DELAYUS?DELAY                       -----    -----      -----    -----
+  +--> ?PR?DELAY1US?DELAY
+
+?PR?RAC_GAME?RAC                         -----    -----      012BH    000CH
+  +--> ?CO?RAC
+  +--> ?PR?RAND?RAND
+  +--> ?PR?KEYSCAN?RAC
+  +--> ?PR?_MATXDISP?DISPLAY_DRIVES
+  +--> ?PR?_SMG_DISPLAY?DISPLAY_DRIVES
+
+?PR?KEYSCAN?RAC                          -----    -----      0137H    0001H
+  +--> ?PR?_GET_KVUALE?MAIN
+  +--> ?PR?SOUND_TONE?SOUND_DRIVES
+
+?PR?SHOT_GAME?SHOT                       -----    -----      -----    -----
+  +--> ?PR?SHOT_GAME_INIT?SHOT
+  +--> ?PR?KEY_CONTROL?SHOT
+  +--> ?CO?MAIN
+  +--> ?PR?BLOCK_DOWN?SHOT
+  +--> ?PR?SHOT_GAMEDISP?SHOT
+  +--> ?PR?_SMG_DISPLAY?DISPLAY_DRIVES
+
+?PR?SHOT_GAME_INIT?SHOT                  -----    -----      -----    -----
+  +--> ?CO?MAIN
+  +--> ?PR?RAND?RAND
+
+?PR?KEY_CONTROL?SHOT                     -----    -----      -----    -----
+  +--> ?PR?_GET_KVUALE?MAIN
+  +--> ?PR?SHOT_ONE?SHOT
+
+?PR?SHOT_ONE?SHOT                        -----    -----      -----    -----
+  +--> ?CO?MAIN
+  +--> ?PR?SOUND_TONE?SOUND_DRIVES
+  +--> ?PR?_DISPOINT?DISPLAY_DRIVES
+  +--> ?PR?_DELAYUS?DELAY
+
+?PR?BLOCK_DOWN?SHOT                      -----    -----      -----    -----
+  +--> ?PR?RAND?RAND
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 7
+
+
+
+?PR?SHOT_GAMEDISP?SHOT                   -----    -----      -----    -----
+  +--> ?PR?_MATXDISP?DISPLAY_DRIVES
+
+?PR?_SHOWSCORE?MAIN                      -----    -----      012BH    0003H
+  +--> ?PR?_ARRAY_CLR?MAIN
+  +--> ?CO?MAIN
+
+?PR?_ARRAY_CLR?MAIN                      -----    -----      012EH    0003H
+
+*** NEW ROOT ***************************************************
+
+?PR?T0_TIMER_1MS_INT?MAIN                -----    -----      -----    -----
+  +--> ?PR?SOUND_TONE?SOUND_DRIVES
+
+
+
+SYMBOL TABLE OF MODULE:  .\output\Gamebox (?C_STARTUP)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        ?C_STARTUP
+  C:17F4H         SEGMENT       ?C_C51STARTUP
+  I:003AH         SEGMENT       ?STACK
+  C:0000H         PUBLIC        ?C_STARTUP
+  D:00E0H         SYMBOL        ACC
+  D:00F0H         SYMBOL        B
+  D:0083H         SYMBOL        DPH
+  D:0082H         SYMBOL        DPL
+  N:0000H         SYMBOL        IBPSTACK
+  N:0100H         SYMBOL        IBPSTACKTOP
+  N:0080H         SYMBOL        IDATALEN
+  C:17F7H         SYMBOL        IDATALOOP
+  N:0000H         SYMBOL        PBPSTACK
+  N:0100H         SYMBOL        PBPSTACKTOP
+  N:0000H         SYMBOL        PDATALEN
+  N:0000H         SYMBOL        PDATASTART
+  N:0000H         SYMBOL        PPAGE
+  N:0000H         SYMBOL        PPAGEENABLE
+  D:00A0H         SYMBOL        PPAGE_SFR
+  D:0081H         SYMBOL        SP
+  C:17F4H         SYMBOL        STARTUP1
+  N:0000H         SYMBOL        XBPSTACK
+  N:0000H         SYMBOL        XBPSTACKTOP
+  N:0000H         SYMBOL        XDATALEN
+  N:0000H         SYMBOL        XDATASTART
+  C:0000H         LINE#         126
+  C:17F4H         LINE#         133
+  C:17F6H         LINE#         134
+  C:17F7H         LINE#         135
+  C:17F8H         LINE#         136
+  C:17FAH         LINE#         185
+  C:17FDH         LINE#         196
+  -------         ENDMOD        ?C_STARTUP
+
+  -------         MODULE        DELAY
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 8
+
+
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  B:00D8H.2       PUBLIC        CCF2
+  D:0080H         PUBLIC        P0
+  D:0090H         PUBLIC        P1
+  D:00A0H         PUBLIC        P2
+  D:00B0H         PUBLIC        P3
+  B:00B0H.6       PUBLIC        KEY_DOWN
+  D:00C0H         PUBLIC        P4
+  B:00D0H.6       PUBLIC        AC
+  C:2364H         SYMBOL        Delay1ms
+  D:00C8H         PUBLIC        P5
+  B:00A8H.7       PUBLIC        EA
+  D:00E8H         PUBLIC        P6
+  D:00F8H         PUBLIC        P7
+  B:00C0H.1       PUBLIC        SMG_A
+  B:00D8H.7       PUBLIC        CF
+  B:00A0H.4       PUBLIC        SMG_B
+  B:00A0H.1       PUBLIC        SMG_C
+  B:00A0H.0       PUBLIC        SMG_D
+  C:236DH         SYMBOL        Delay1us
+  B:00C0H.4       PUBLIC        SMG_E
+  B:00A0H.2       PUBLIC        SMG_F
+  B:00A8H.5       PUBLIC        EADC
+  D:00A8H         PUBLIC        IE
+  B:0090H.4       PUBLIC        SMG_G
+  B:00D8H.6       PUBLIC        CR
+  B:00A8H.4       PUBLIC        ES
+  B:00B8H.5       PUBLIC        PADC
+  D:00B8H         PUBLIC        IP
+  B:0098H.0       PUBLIC        RI
+  B:00D0H.7       PUBLIC        CY
+  B:0098H.1       PUBLIC        TI
+  B:00C8H.5       PUBLIC        beep
+  B:00B8H.4       PUBLIC        PS
+  D:00D8H         PUBLIC        CCON
+  B:00B8H.7       PUBLIC        PPCA
+  B:00D0H.2       PUBLIC        OV
+  B:0090H.5       PUBLIC        LED_D0
+  B:00C0H.1       PUBLIC        LED_D1
+  B:00A0H.2       PUBLIC        LED_D2
+  B:00A8H.6       PUBLIC        ELVD
+  B:0090H.4       PUBLIC        LED_D3
+  B:00A0H.1       PUBLIC        LED_D4
+  B:00C0H.4       PUBLIC        LED_D5
+  B:00A0H.0       PUBLIC        LED_D6
+  B:0080H.0       PUBLIC        P00
+  B:00A0H.4       PUBLIC        LED_D7
+  B:0090H.0       PUBLIC        P10
+  B:0080H.1       PUBLIC        P01
+  B:00A0H.0       PUBLIC        P20
+  B:0090H.1       PUBLIC        P11
+  B:0080H.2       PUBLIC        P02
+  B:00B0H.0       PUBLIC        P30
+  B:00A0H.1       PUBLIC        P21
+  B:0090H.2       PUBLIC        P12
+  B:0080H.3       PUBLIC        P03
+  D:0098H         PUBLIC        SCON
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 9
+
+
+  B:00C0H.0       PUBLIC        P40
+  B:00B0H.1       PUBLIC        P31
+  B:00A0H.2       PUBLIC        P22
+  B:0090H.3       PUBLIC        P13
+  B:0080H.4       PUBLIC        P04
+  D:0088H         PUBLIC        TCON
+  B:00C8H.0       PUBLIC        P50
+  B:00C0H.1       PUBLIC        P41
+  B:00B0H.2       PUBLIC        P32
+  B:00A0H.3       PUBLIC        P23
+  B:0090H.4       PUBLIC        P14
+  B:0080H.5       PUBLIC        P05
+  B:00E8H.0       PUBLIC        P60
+  B:00C8H.1       PUBLIC        P51
+  B:00C0H.2       PUBLIC        P42
+  B:00B0H.3       PUBLIC        P33
+  B:00A0H.4       PUBLIC        P24
+  B:0090H.5       PUBLIC        P15
+  B:0080H.6       PUBLIC        P06
+  B:00B8H.6       PUBLIC        PLVD
+  B:00F8H.0       PUBLIC        P70
+  B:00E8H.1       PUBLIC        P61
+  B:00C8H.2       PUBLIC        P52
+  B:00C0H.3       PUBLIC        P43
+  B:00B0H.4       PUBLIC        P34
+  B:00A0H.5       PUBLIC        P25
+  B:0090H.6       PUBLIC        P16
+  B:0080H.7       PUBLIC        P07
+  B:00F8H.1       PUBLIC        P71
+  B:00E8H.2       PUBLIC        P62
+  B:00C8H.3       PUBLIC        P53
+  B:00C0H.4       PUBLIC        P44
+  B:00B0H.5       PUBLIC        P35
+  B:00A0H.6       PUBLIC        P26
+  B:0090H.7       PUBLIC        P17
+  B:0090H.6       PUBLIC        LED_R1
+  B:00F8H.2       PUBLIC        P72
+  B:00E8H.3       PUBLIC        P63
+  B:00C8H.4       PUBLIC        P54
+  B:00C0H.5       PUBLIC        P45
+  B:00B0H.6       PUBLIC        P36
+  B:00A0H.7       PUBLIC        P27
+  B:0090H.1       PUBLIC        LED_R2
+  B:00F8H.3       PUBLIC        P73
+  B:00E8H.4       PUBLIC        P64
+  B:00C8H.5       PUBLIC        P55
+  B:00C0H.6       PUBLIC        P46
+  B:00B0H.7       PUBLIC        P37
+  B:0090H.2       PUBLIC        LED_R3
+  B:00F8H.4       PUBLIC        P74
+  B:00E8H.5       PUBLIC        P65
+  B:00C8H.6       PUBLIC        P56
+  B:00C0H.7       PUBLIC        P47
+  B:0090H.0       PUBLIC        LED_R4
+  B:00F8H.5       PUBLIC        P75
+  B:00E8H.6       PUBLIC        P66
+  B:00C8H.7       PUBLIC        P57
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 10
+
+
+  B:0080H.6       PUBLIC        LED_R5
+  B:00F8H.6       PUBLIC        P76
+  B:00E8H.7       PUBLIC        P67
+  B:0090H.3       PUBLIC        LED_R6
+  B:0088H.1       PUBLIC        IE0
+  B:00F8H.7       PUBLIC        P77
+  B:0080H.7       PUBLIC        LED_R7
+  B:0088H.3       PUBLIC        IE1
+  B:0080H.5       PUBLIC        LED_R8
+  B:0080H.2       PUBLIC        LED_R9
+  B:00A8H.1       PUBLIC        ET0
+  B:00B0H.3       PUBLIC        KEY_RIGHT
+  B:0088H.5       PUBLIC        TF0
+  B:00A8H.3       PUBLIC        ET1
+  B:0088H.7       PUBLIC        TF1
+  B:00A0H.3       PUBLIC        SMG_S1
+  B:0098H.2       PUBLIC        RB8
+  B:00A0H.5       PUBLIC        SMG_S2
+  B:0088H.0       PUBLIC        IT0
+  B:00A8H.0       PUBLIC        EX0
+  B:00C0H.2       PUBLIC        SMG_S3
+  B:0098H.3       PUBLIC        TB8
+  B:0088H.2       PUBLIC        IT1
+  B:00A8H.2       PUBLIC        EX1
+  B:00D0H.0       PUBLIC        P
+  B:0098H.7       PUBLIC        SM0
+  B:0098H.6       PUBLIC        SM1
+  B:0098H.5       PUBLIC        SM2
+  C:233FH         PUBLIC        _delayms
+  B:00B8H.1       PUBLIC        PT0
+  B:00B8H.3       PUBLIC        PT1
+  B:00D0H.3       PUBLIC        RS0
+  B:0088H.4       PUBLIC        TR0
+  B:00D0H.4       PUBLIC        RS1
+  B:0088H.6       PUBLIC        TR1
+  B:00B8H.0       PUBLIC        PX0
+  B:00B8H.2       PUBLIC        PX1
+  C:232BH         PUBLIC        _delayus
+  B:00B0H.7       PUBLIC        KEY_OK
+  B:0098H.4       PUBLIC        REN
+  B:0080H.1       PUBLIC        LED_R10
+  B:0080H.3       PUBLIC        LED_R11
+  B:0080H.0       PUBLIC        LED_R12
+  B:00A0H.7       PUBLIC        LED_R13
+  B:0080H.4       PUBLIC        LED_R14
+  B:00C0H.5       PUBLIC        LED_R15
+  B:00A0H.6       PUBLIC        LED_R16
+  B:00B0H.2       PUBLIC        KEY_UP
+  B:00D0H.5       PUBLIC        F0
+  B:00B0H.0       PUBLIC        KEY_LEFT
+  D:00D0H         PUBLIC        PSW
+  B:00D8H.0       PUBLIC        CCF0
+  B:00D8H.1       PUBLIC        CCF1
+  -------         PROC          DELAY1US
+  -------         DO            
+  D:0007H         SYMBOL        i
+  -------         ENDDO         
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 11
+
+
+  C:236DH         LINE#         3
+  C:236DH         LINE#         4
+  C:236DH         LINE#         7
+  C:236EH         LINE#         8
+  C:236FH         LINE#         9
+  C:2370H         LINE#         10
+  C:2372H         LINE#         11
+  C:2374H         LINE#         12
+  -------         ENDPROC       DELAY1US
+  -------         PROC          DELAY1MS
+  -------         DO            
+  D:0007H         SYMBOL        i
+  D:0006H         SYMBOL        j
+  -------         ENDDO         
+  C:2364H         LINE#         13
+  C:2364H         LINE#         14
+  C:2364H         LINE#         17
+  C:2366H         LINE#         18
+  C:2368H         LINE#         20
+  C:2368H         LINE#         21
+  C:236AH         LINE#         22
+  C:236CH         LINE#         23
+  -------         ENDPROC       DELAY1MS
+  -------         PROC          _DELAYUS
+  D:0004H         SYMBOL        n
+  C:232BH         LINE#         25
+  C:232FH         LINE#         26
+  C:232FH         LINE#         27
+  C:233EH         LINE#         28
+  -------         ENDPROC       _DELAYUS
+  -------         PROC          _DELAYMS
+  D:0004H         SYMBOL        n
+  C:233FH         LINE#         30
+  C:2343H         LINE#         31
+  C:2343H         LINE#         32
+  C:2352H         LINE#         33
+  -------         ENDPROC       _DELAYMS
+  -------         ENDMOD        DELAY
+
+  -------         MODULE        DISPLAY_DRIVES
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  B:00D8H.2       PUBLIC        CCF2
+  D:0080H         PUBLIC        P0
+  D:0090H         PUBLIC        P1
+  D:00A0H         PUBLIC        P2
+  C:1A13H         PUBLIC        _SMG_Display
+  D:00B0H         PUBLIC        P3
+  B:00B0H.6       PUBLIC        KEY_DOWN
+  D:00C0H         PUBLIC        P4
+  B:00D0H.6       PUBLIC        AC
+  D:00C8H         PUBLIC        P5
+  B:00A8H.7       PUBLIC        EA
+  D:00E8H         PUBLIC        P6
+  D:00F8H         PUBLIC        P7
+  B:00C0H.1       PUBLIC        SMG_A
+  B:00D8H.7       PUBLIC        CF
+  B:00A0H.4       PUBLIC        SMG_B
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 12
+
+
+  B:00A0H.1       PUBLIC        SMG_C
+  B:00A0H.0       PUBLIC        SMG_D
+  B:00C0H.4       PUBLIC        SMG_E
+  B:00A0H.2       PUBLIC        SMG_F
+  B:00A8H.5       PUBLIC        EADC
+  D:00A8H         PUBLIC        IE
+  B:0090H.4       PUBLIC        SMG_G
+  C:1011H         PUBLIC        _MatxDisp
+  C:1FAFH         PUBLIC        _DisPoint
+  B:00D8H.6       PUBLIC        CR
+  C:235DH         PUBLIC        _Tns
+  B:00A8H.4       PUBLIC        ES
+  B:00B8H.5       PUBLIC        PADC
+  D:00B8H         PUBLIC        IP
+  B:0098H.0       PUBLIC        RI
+  B:00D0H.7       PUBLIC        CY
+  B:0098H.1       PUBLIC        TI
+  B:00C8H.5       PUBLIC        beep
+  B:00B8H.4       PUBLIC        PS
+  D:00D8H         PUBLIC        CCON
+  B:00B8H.7       PUBLIC        PPCA
+  B:00D0H.2       PUBLIC        OV
+  B:0090H.5       PUBLIC        LED_D0
+  B:00C0H.1       PUBLIC        LED_D1
+  B:00A0H.2       PUBLIC        LED_D2
+  B:00A8H.6       PUBLIC        ELVD
+  B:0090H.4       PUBLIC        LED_D3
+  B:00A0H.1       PUBLIC        LED_D4
+  B:00C0H.4       PUBLIC        LED_D5
+  B:00A0H.0       PUBLIC        LED_D6
+  B:0080H.0       PUBLIC        P00
+  B:00A0H.4       PUBLIC        LED_D7
+  B:0090H.0       PUBLIC        P10
+  B:0080H.1       PUBLIC        P01
+  B:00A0H.0       PUBLIC        P20
+  B:0090H.1       PUBLIC        P11
+  B:0080H.2       PUBLIC        P02
+  B:00B0H.0       PUBLIC        P30
+  B:00A0H.1       PUBLIC        P21
+  B:0090H.2       PUBLIC        P12
+  B:0080H.3       PUBLIC        P03
+  D:0098H         PUBLIC        SCON
+  B:00C0H.0       PUBLIC        P40
+  B:00B0H.1       PUBLIC        P31
+  B:00A0H.2       PUBLIC        P22
+  B:0090H.3       PUBLIC        P13
+  B:0080H.4       PUBLIC        P04
+  D:0088H         PUBLIC        TCON
+  B:00C8H.0       PUBLIC        P50
+  B:00C0H.1       PUBLIC        P41
+  B:00B0H.2       PUBLIC        P32
+  B:00A0H.3       PUBLIC        P23
+  B:0090H.4       PUBLIC        P14
+  B:0080H.5       PUBLIC        P05
+  B:00E8H.0       PUBLIC        P60
+  B:00C8H.1       PUBLIC        P51
+  B:00C0H.2       PUBLIC        P42
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 13
+
+
+  B:00B0H.3       PUBLIC        P33
+  B:00A0H.4       PUBLIC        P24
+  B:0090H.5       PUBLIC        P15
+  B:0080H.6       PUBLIC        P06
+  B:00B8H.6       PUBLIC        PLVD
+  B:00F8H.0       PUBLIC        P70
+  B:00E8H.1       PUBLIC        P61
+  B:00C8H.2       PUBLIC        P52
+  B:00C0H.3       PUBLIC        P43
+  B:00B0H.4       PUBLIC        P34
+  B:00A0H.5       PUBLIC        P25
+  B:0090H.6       PUBLIC        P16
+  B:0080H.7       PUBLIC        P07
+  B:00F8H.1       PUBLIC        P71
+  B:00E8H.2       PUBLIC        P62
+  B:00C8H.3       PUBLIC        P53
+  B:00C0H.4       PUBLIC        P44
+  B:00B0H.5       PUBLIC        P35
+  B:00A0H.6       PUBLIC        P26
+  B:0090H.7       PUBLIC        P17
+  B:0090H.6       PUBLIC        LED_R1
+  B:00F8H.2       PUBLIC        P72
+  B:00E8H.3       PUBLIC        P63
+  B:00C8H.4       PUBLIC        P54
+  B:00C0H.5       PUBLIC        P45
+  B:00B0H.6       PUBLIC        P36
+  B:00A0H.7       PUBLIC        P27
+  B:0090H.1       PUBLIC        LED_R2
+  B:00F8H.3       PUBLIC        P73
+  B:00E8H.4       PUBLIC        P64
+  B:00C8H.5       PUBLIC        P55
+  B:00C0H.6       PUBLIC        P46
+  B:00B0H.7       PUBLIC        P37
+  B:0090H.2       PUBLIC        LED_R3
+  B:00F8H.4       PUBLIC        P74
+  B:00E8H.5       PUBLIC        P65
+  B:00C8H.6       PUBLIC        P56
+  B:00C0H.7       PUBLIC        P47
+  B:0090H.0       PUBLIC        LED_R4
+  B:00F8H.5       PUBLIC        P75
+  B:00E8H.6       PUBLIC        P66
+  B:00C8H.7       PUBLIC        P57
+  B:0080H.6       PUBLIC        LED_R5
+  B:00F8H.6       PUBLIC        P76
+  B:00E8H.7       PUBLIC        P67
+  C:220BH         PUBLIC        Data_CLR
+  B:0090H.3       PUBLIC        LED_R6
+  B:0088H.1       PUBLIC        IE0
+  B:00F8H.7       PUBLIC        P77
+  B:0080H.7       PUBLIC        LED_R7
+  B:0088H.3       PUBLIC        IE1
+  B:0080H.5       PUBLIC        LED_R8
+  B:0080H.2       PUBLIC        LED_R9
+  B:00A8H.1       PUBLIC        ET0
+  B:00B0H.3       PUBLIC        KEY_RIGHT
+  B:0088H.5       PUBLIC        TF0
+  B:00A8H.3       PUBLIC        ET1
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 14
+
+
+  B:0088H.7       PUBLIC        TF1
+  B:00A0H.3       PUBLIC        SMG_S1
+  B:0098H.2       PUBLIC        RB8
+  B:00A0H.5       PUBLIC        SMG_S2
+  B:0088H.0       PUBLIC        IT0
+  B:00A8H.0       PUBLIC        EX0
+  B:00C0H.2       PUBLIC        SMG_S3
+  B:0098H.3       PUBLIC        TB8
+  B:0088H.2       PUBLIC        IT1
+  B:00A8H.2       PUBLIC        EX1
+  B:00D0H.0       PUBLIC        P
+  B:0098H.7       PUBLIC        SM0
+  B:0098H.6       PUBLIC        SM1
+  B:0098H.5       PUBLIC        SM2
+  B:00B8H.1       PUBLIC        PT0
+  C:11FBH         PUBLIC        _ROW_data
+  B:00B8H.3       PUBLIC        PT1
+  B:00D0H.3       PUBLIC        RS0
+  B:0088H.4       PUBLIC        TR0
+  B:00D0H.4       PUBLIC        RS1
+  B:0088H.6       PUBLIC        TR1
+  B:00B8H.0       PUBLIC        PX0
+  C:1880H         PUBLIC        _SMG_Num
+  B:00B8H.2       PUBLIC        PX1
+  B:00B0H.7       PUBLIC        KEY_OK
+  B:0098H.4       PUBLIC        REN
+  B:0080H.1       PUBLIC        LED_R10
+  B:0080H.3       PUBLIC        LED_R11
+  B:0080H.0       PUBLIC        LED_R12
+  B:00A0H.7       PUBLIC        LED_R13
+  B:0080H.4       PUBLIC        LED_R14
+  B:00C0H.5       PUBLIC        LED_R15
+  B:00A0H.6       PUBLIC        LED_R16
+  B:00B0H.2       PUBLIC        KEY_UP
+  B:00D0H.5       PUBLIC        F0
+  B:00B0H.0       PUBLIC        KEY_LEFT
+  D:00D0H         PUBLIC        PSW
+  B:00D8H.0       PUBLIC        CCF0
+  B:00D8H.1       PUBLIC        CCF1
+  -------         PROC          L?0080
+  -------         ENDPROC       L?0080
+  -------         PROC          DATA_CLR
+  B:0020H.4       SYMBOL        ab
+  C:220BH         LINE#         7
+  C:220BH         LINE#         8
+  C:220BH         LINE#         9
+  C:221BH         LINE#         10
+  C:222BH         LINE#         11
+  -------         ENDPROC       DATA_CLR
+  -------         PROC          _ROW_DATA
+  D:0007H         SYMBOL        rdata
+  C:11FBH         LINE#         13
+  C:11FBH         LINE#         14
+  C:11FBH         LINE#         15
+  C:1242H         LINE#         16
+  C:1242H         LINE#         17
+  C:1247H         LINE#         18
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 15
+
+
+  C:124CH         LINE#         19
+  C:1251H         LINE#         20
+  C:1256H         LINE#         21
+  C:125BH         LINE#         22
+  C:1260H         LINE#         23
+  C:1265H         LINE#         24
+  C:126AH         LINE#         26
+  C:126FH         LINE#         27
+  C:1274H         LINE#         28
+  C:1279H         LINE#         29
+  C:127EH         LINE#         30
+  C:1283H         LINE#         31
+  C:1288H         LINE#         32
+  C:128DH         LINE#         33
+  C:1292H         LINE#         35
+  C:129AH         LINE#         36
+  C:12A2H         LINE#         37
+  C:12AAH         LINE#         38
+  C:12B2H         LINE#         39
+  C:12B3H         LINE#         40
+  C:12BBH         LINE#         41
+  C:12C3H         LINE#         42
+  C:12CBH         LINE#         43
+  C:12D3H         LINE#         44
+  C:12D3H         LINE#         45
+  C:12D3H         LINE#         46
+  -------         ENDPROC       _ROW_DATA
+  -------         PROC          _DISPOINT
+  D:0006H         SYMBOL        x
+  D:0005H         SYMBOL        y
+  C:1FAFH         LINE#         48
+  C:1FB1H         LINE#         49
+  C:1FB1H         LINE#         51
+  C:1FB6H         LINE#         52
+  C:1FBBH         LINE#         54
+  C:1FC0H         LINE#         55
+  C:1FE5H         LINE#         56
+  C:1FE5H         LINE#         57
+  C:1FE8H         LINE#         58
+  C:1FEBH         LINE#         59
+  C:1FEEH         LINE#         60
+  C:1FF1H         LINE#         61
+  C:1FF4H         LINE#         62
+  C:1FF7H         LINE#         63
+  C:1FFAH         LINE#         64
+  C:1FFCH         LINE#         65
+  C:1FFCH         LINE#         66
+  -------         ENDPROC       _DISPOINT
+  C:2353H         SYMBOL        L?0079
+  -------         PROC          L?0078
+  -------         ENDPROC       L?0078
+  C:2353H         SYMBOL        L?0079
+  -------         PROC          _TNS
+  D:0007H         SYMBOL        n
+  C:235DH         LINE#         68
+  C:235DH         LINE#         69
+  C:235DH         LINE#         70
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 16
+
+
+  C:2363H         LINE#         71
+  -------         ENDPROC       _TNS
+  -------         PROC          _MATXDISP
+  X:0141H         SYMBOL        buf
+  X:0144H         SYMBOL        duty
+  -------         DO            
+  X:0145H         SYMBOL        p
+  X:0146H         SYMBOL        i
+  B:0020H.3       SYMBOL        b
+  -------         ENDDO         
+  C:1011H         LINE#         73
+  C:101FH         LINE#         74
+  C:101FH         LINE#         77
+  C:1025H         LINE#         78
+  C:102AH         LINE#         80
+  C:103AH         LINE#         81
+  C:103AH         LINE#         82
+  C:103DH         LINE#         83
+  C:1042H         LINE#         84
+  C:1042H         LINE#         85
+  C:1069H         LINE#         86
+  C:108EH         LINE#         87
+  C:108EH         LINE#         88
+  C:109AH         LINE#         89
+  C:10A5H         LINE#         90
+  C:10B0H         LINE#         91
+  C:10BBH         LINE#         92
+  C:10C6H         LINE#         93
+  C:10D1H         LINE#         94
+  C:10DCH         LINE#         95
+  C:10E5H         LINE#         96
+  C:10E5H         LINE#         97
+  C:10E5H         LINE#         98
+  C:10EDH         LINE#         99
+  C:10FCH         LINE#         100
+  C:10FEH         LINE#         101
+  C:1107H         LINE#         102
+  -------         ENDPROC       _MATXDISP
+  -------         PROC          _SMG_NUM
+  D:0007H         SYMBOL        n
+  C:1880H         LINE#         104
+  C:1880H         LINE#         105
+  C:1880H         LINE#         106
+  C:18AEH         LINE#         107
+  C:18AEH         LINE#         108
+  C:18BAH         LINE#         109
+  C:18BBH         LINE#         110
+  C:18BBH         LINE#         111
+  C:18BDH         LINE#         112
+  C:18C7H         LINE#         113
+  C:18C8H         LINE#         114
+  C:18D2H         LINE#         115
+  C:18D3H         LINE#         116
+  C:18D7H         LINE#         117
+  C:18D9H         LINE#         118
+  C:18DFH         LINE#         119
+  C:18E1H         LINE#         120
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 17
+
+
+  C:18E9H         LINE#         121
+  C:18EBH         LINE#         122
+  C:18F1H         LINE#         123
+  C:18F2H         LINE#         124
+  C:18FCH         LINE#         125
+  C:18FEH         LINE#         126
+  C:190AH         LINE#         127
+  C:190AH         LINE#         128
+  C:190AH         LINE#         129
+  -------         ENDPROC       _SMG_NUM
+  -------         PROC          _SMG_DISPLAY
+  X:0137H         SYMBOL        goal
+  D:0003H         SYMBOL        duty
+  C:1A13H         LINE#         130
+  C:1A1DH         LINE#         131
+  C:1A1DH         LINE#         133
+  C:1A22H         LINE#         135
+  C:1A27H         LINE#         136
+  C:1A2FH         LINE#         137
+  C:1A31H         LINE#         138
+  C:1A40H         LINE#         139
+  C:1A40H         LINE#         141
+  C:1A43H         LINE#         142
+  C:1A4BH         LINE#         143
+  C:1A4FH         LINE#         144
+  C:1A67H         LINE#         145
+  C:1A67H         LINE#         147
+  C:1A6AH         LINE#         148
+  C:1A72H         LINE#         149
+  C:1A76H         LINE#         150
+  C:1A8AH         LINE#         151
+  C:1A8FH         LINE#         153
+  C:1A91H         LINE#         154
+  -------         ENDPROC       _SMG_DISPLAY
+  -------         ENDMOD        DISPLAY_DRIVES
+
+  -------         MODULE        GUI
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  B:00D8H.2       PUBLIC        CCF2
+  C:0CE3H         PUBLIC        Flash_Screen_Clear
+  D:0080H         PUBLIC        P0
+  D:0090H         PUBLIC        P1
+  D:00A0H         PUBLIC        P2
+  C:0A79H         PUBLIC        _GUI_ScreenTransl
+  D:00B0H         PUBLIC        P3
+  B:00B0H.6       PUBLIC        KEY_DOWN
+  D:00C0H         PUBLIC        P4
+  B:00D0H.6       PUBLIC        AC
+  D:00C8H         PUBLIC        P5
+  B:00A8H.7       PUBLIC        EA
+  D:00E8H         PUBLIC        P6
+  D:00F8H         PUBLIC        P7
+  B:00C0H.1       PUBLIC        SMG_A
+  B:00D8H.7       PUBLIC        CF
+  B:00A0H.4       PUBLIC        SMG_B
+  B:00A0H.1       PUBLIC        SMG_C
+  B:00A0H.0       PUBLIC        SMG_D
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 18
+
+
+  B:00C0H.4       PUBLIC        SMG_E
+  B:00A0H.2       PUBLIC        SMG_F
+  B:00A8H.5       PUBLIC        EADC
+  D:00A8H         PUBLIC        IE
+  B:0090H.4       PUBLIC        SMG_G
+  B:00D8H.6       PUBLIC        CR
+  B:00A8H.4       PUBLIC        ES
+  B:00B8H.5       PUBLIC        PADC
+  D:00B8H         PUBLIC        IP
+  B:0098H.0       PUBLIC        RI
+  B:00D0H.7       PUBLIC        CY
+  B:0098H.1       PUBLIC        TI
+  B:00C8H.5       PUBLIC        beep
+  C:190BH         SYMBOL        GUI_Sound_SET
+  B:00B8H.4       PUBLIC        PS
+  D:00D8H         PUBLIC        CCON
+  B:00B8H.7       PUBLIC        PPCA
+  B:00D0H.2       PUBLIC        OV
+  B:0090H.5       PUBLIC        LED_D0
+  B:00C0H.1       PUBLIC        LED_D1
+  B:00A0H.2       PUBLIC        LED_D2
+  B:00A8H.6       PUBLIC        ELVD
+  B:0090H.4       PUBLIC        LED_D3
+  B:00A0H.1       PUBLIC        LED_D4
+  B:00C0H.4       PUBLIC        LED_D5
+  B:00A0H.0       PUBLIC        LED_D6
+  B:0080H.0       PUBLIC        P00
+  B:00A0H.4       PUBLIC        LED_D7
+  B:0090H.0       PUBLIC        P10
+  B:0080H.1       PUBLIC        P01
+  B:00A0H.0       PUBLIC        P20
+  B:0090H.1       PUBLIC        P11
+  B:0080H.2       PUBLIC        P02
+  B:00B0H.0       PUBLIC        P30
+  B:00A0H.1       PUBLIC        P21
+  B:0090H.2       PUBLIC        P12
+  B:0080H.3       PUBLIC        P03
+  D:0098H         PUBLIC        SCON
+  B:00C0H.0       PUBLIC        P40
+  B:00B0H.1       PUBLIC        P31
+  B:00A0H.2       PUBLIC        P22
+  B:0090H.3       PUBLIC        P13
+  B:0080H.4       PUBLIC        P04
+  D:0088H         PUBLIC        TCON
+  B:00C8H.0       PUBLIC        P50
+  B:00C0H.1       PUBLIC        P41
+  B:00B0H.2       PUBLIC        P32
+  B:00A0H.3       PUBLIC        P23
+  B:0090H.4       PUBLIC        P14
+  B:0080H.5       PUBLIC        P05
+  B:00E8H.0       PUBLIC        P60
+  B:00C8H.1       PUBLIC        P51
+  B:00C0H.2       PUBLIC        P42
+  B:00B0H.3       PUBLIC        P33
+  B:00A0H.4       PUBLIC        P24
+  B:0090H.5       PUBLIC        P15
+  B:0080H.6       PUBLIC        P06
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 19
+
+
+  C:151BH         PUBLIC        snake_mod
+  B:00B8H.6       PUBLIC        PLVD
+  B:00F8H.0       PUBLIC        P70
+  B:00E8H.1       PUBLIC        P61
+  B:00C8H.2       PUBLIC        P52
+  B:00C0H.3       PUBLIC        P43
+  B:00B0H.4       PUBLIC        P34
+  B:00A0H.5       PUBLIC        P25
+  B:0090H.6       PUBLIC        P16
+  B:0080H.7       PUBLIC        P07
+  B:00F8H.1       PUBLIC        P71
+  B:00E8H.2       PUBLIC        P62
+  B:00C8H.3       PUBLIC        P53
+  B:00C0H.4       PUBLIC        P44
+  B:00B0H.5       PUBLIC        P35
+  B:00A0H.6       PUBLIC        P26
+  B:0090H.7       PUBLIC        P17
+  B:0090H.6       PUBLIC        LED_R1
+  B:00F8H.2       PUBLIC        P72
+  B:00E8H.3       PUBLIC        P63
+  B:00C8H.4       PUBLIC        P54
+  B:00C0H.5       PUBLIC        P45
+  B:00B0H.6       PUBLIC        P36
+  B:00A0H.7       PUBLIC        P27
+  B:0090H.1       PUBLIC        LED_R2
+  B:00F8H.3       PUBLIC        P73
+  B:00E8H.4       PUBLIC        P64
+  B:00C8H.5       PUBLIC        P55
+  B:00C0H.6       PUBLIC        P46
+  B:00B0H.7       PUBLIC        P37
+  B:0090H.2       PUBLIC        LED_R3
+  B:00F8H.4       PUBLIC        P74
+  B:00E8H.5       PUBLIC        P65
+  B:00C8H.6       PUBLIC        P56
+  B:00C0H.7       PUBLIC        P47
+  B:0090H.0       PUBLIC        LED_R4
+  B:00F8H.5       PUBLIC        P75
+  B:00E8H.6       PUBLIC        P66
+  B:00C8H.7       PUBLIC        P57
+  B:0080H.6       PUBLIC        LED_R5
+  B:00F8H.6       PUBLIC        P76
+  B:00E8H.7       PUBLIC        P67
+  B:0090H.3       PUBLIC        LED_R6
+  B:0088H.1       PUBLIC        IE0
+  B:00F8H.7       PUBLIC        P77
+  B:0080H.7       PUBLIC        LED_R7
+  B:0088H.3       PUBLIC        IE1
+  B:0080H.5       PUBLIC        LED_R8
+  C:14FBH         PUBLIC        tetris_mod
+  B:0080H.2       PUBLIC        LED_R9
+  B:00A8H.1       PUBLIC        ET0
+  B:00B0H.3       PUBLIC        KEY_RIGHT
+  B:0088H.5       PUBLIC        TF0
+  B:00A8H.3       PUBLIC        ET1
+  B:0088H.7       PUBLIC        TF1
+  B:00A0H.3       PUBLIC        SMG_S1
+  B:0098H.2       PUBLIC        RB8
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 20
+
+
+  B:00A0H.5       PUBLIC        SMG_S2
+  C:159FH         PUBLIC        GUI_Main
+  B:0088H.0       PUBLIC        IT0
+  B:00A8H.0       PUBLIC        EX0
+  B:00C0H.2       PUBLIC        SMG_S3
+  B:0098H.3       PUBLIC        TB8
+  B:0088H.2       PUBLIC        IT1
+  B:00A8H.2       PUBLIC        EX1
+  B:00D0H.0       PUBLIC        P
+  B:0098H.7       PUBLIC        SM0
+  B:0098H.6       PUBLIC        SM1
+  B:0098H.5       PUBLIC        SM2
+  B:00B8H.1       PUBLIC        PT0
+  B:00B8H.3       PUBLIC        PT1
+  B:00D0H.3       PUBLIC        RS0
+  B:0088H.4       PUBLIC        TR0
+  B:00D0H.4       PUBLIC        RS1
+  B:0088H.6       PUBLIC        TR1
+  B:00B8H.0       PUBLIC        PX0
+  B:00B8H.2       PUBLIC        PX1
+  C:155BH         PUBLIC        shot_mod
+  B:00B0H.7       PUBLIC        KEY_OK
+  B:0098H.4       PUBLIC        REN
+  C:12D4H         PUBLIC        _GUI_Game_Preview
+  B:0080H.1       PUBLIC        LED_R10
+  B:0080H.3       PUBLIC        LED_R11
+  B:0080H.0       PUBLIC        LED_R12
+  B:00A0H.7       PUBLIC        LED_R13
+  B:0080H.4       PUBLIC        LED_R14
+  B:00C0H.5       PUBLIC        LED_R15
+  C:1EB2H         PUBLIC        _GUI_Preview_Load
+  B:00A0H.6       PUBLIC        LED_R16
+  B:00B0H.2       PUBLIC        KEY_UP
+  C:1FFDH         SYMBOL        GUI_Light_ADJ
+  B:00D0H.5       PUBLIC        F0
+  B:00B0H.0       PUBLIC        KEY_LEFT
+  C:153BH         PUBLIC        RAC_mod
+  D:00D0H         PUBLIC        PSW
+  B:00D8H.0       PUBLIC        CCF0
+  B:00D8H.1       PUBLIC        CCF1
+  -------         PROC          GUI_LIGHT_ADJ
+  -------         DO            
+  D:0007H         SYMBOL        i
+  C:157BH         SYMBOL        light
+  C:157DH         SYMBOL        tu
+  -------         ENDDO         
+  C:1FFDH         LINE#         37
+  C:1FFDH         LINE#         38
+  C:1FFDH         LINE#         42
+  C:2005H         LINE#         43
+  C:200AH         LINE#         44
+  C:200CH         LINE#         45
+  C:200EH         LINE#         46
+  C:2011H         LINE#         47
+  C:2013H         LINE#         48
+  C:2019H         LINE#         49
+  C:201EH         LINE#         51
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 21
+
+
+  C:2020H         LINE#         52
+  C:2044H         LINE#         53
+  C:2049H         LINE#         54
+  -------         ENDPROC       GUI_LIGHT_ADJ
+  -------         PROC          GUI_SOUND_SET
+  -------         DO            
+  C:157FH         SYMBOL        S_Logo
+  C:1587H         SYMBOL        S_ON
+  C:158FH         SYMBOL        S_OFF
+  D:0007H         SYMBOL        i
+  -------         ENDDO         
+  C:190BH         LINE#         56
+  C:190BH         LINE#         57
+  C:190BH         LINE#         62
+  C:190DH         LINE#         63
+  C:1933H         LINE#         65
+  C:1936H         LINE#         66
+  C:1936H         LINE#         67
+  C:1940H         LINE#         68
+  C:1964H         LINE#         69
+  C:1964H         LINE#         71
+  C:1964H         LINE#         72
+  C:196EH         LINE#         73
+  C:1992H         LINE#         74
+  C:1992H         LINE#         75
+  -------         ENDPROC       GUI_SOUND_SET
+  -------         PROC          FLASH_SCREEN_CLEAR
+  -------         DO            
+  X:012BH         SYMBOL        i
+  X:012CH         SYMBOL        p
+  X:012DH         SYMBOL        n
+  C:1597H         SYMBOL        bitman
+  -------         ENDDO         
+  C:0CE3H         LINE#         77
+  C:0CE3H         LINE#         78
+  C:0CE3H         LINE#         81
+  C:0CE8H         LINE#         82
+  C:0CEDH         LINE#         83
+  C:0CEDH         LINE#         84
+  C:0CF3H         LINE#         85
+  C:0D15H         LINE#         86
+  C:0D39H         LINE#         87
+  C:0D50H         LINE#         88
+  C:0D6FH         LINE#         89
+  C:0D75H         LINE#         90
+  C:0D7BH         LINE#         91
+  C:0D7BH         LINE#         92
+  C:0D81H         LINE#         93
+  C:0DA4H         LINE#         94
+  C:0DC9H         LINE#         95
+  C:0DE0H         LINE#         96
+  C:0DFFH         LINE#         97
+  -------         ENDPROC       FLASH_SCREEN_CLEAR
+  -------         PROC          _GUI_GAME_PREVIEW
+  X:0142H         SYMBOL        s
+  X:0143H         SYMBOL        fps
+  X:0145H         SYMBOL        mod
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 22
+
+
+  -------         DO            
+  X:0148H         SYMBOL        i
+  -------         ENDDO         
+  C:12D4H         LINE#         100
+  C:12ECH         LINE#         101
+  C:12ECH         LINE#         102
+  C:12F1H         LINE#         103
+  C:1306H         LINE#         104
+  C:130FH         LINE#         105
+  C:130FH         LINE#         106
+  C:1355H         LINE#         107
+  C:135BH         LINE#         108
+  C:135DH         LINE#         109
+  C:1362H         LINE#         110
+  C:1362H         LINE#         111
+  C:1392H         LINE#         112
+  C:139CH         LINE#         113
+  C:139FH         LINE#         114
+  C:13A1H         LINE#         115
+  C:13A3H         LINE#         116
+  -------         ENDPROC       _GUI_GAME_PREVIEW
+  -------         PROC          _GUI_PREVIEW_LOAD
+  X:0141H         SYMBOL        n
+  C:1EB2H         LINE#         118
+  C:1EB7H         LINE#         119
+  C:1EB7H         LINE#         120
+  C:1ECBH         LINE#         121
+  C:1ECBH         LINE#         122
+  C:1ED6H         LINE#         123
+  C:1ED8H         LINE#         124
+  C:1EE3H         LINE#         125
+  C:1EE5H         LINE#         126
+  C:1EF0H         LINE#         127
+  C:1EF2H         LINE#         128
+  C:1F04H         LINE#         129
+  C:1F04H         LINE#         130
+  C:1F07H         LINE#         131
+  C:1F07H         LINE#         132
+  C:1F0AH         LINE#         133
+  C:1F0AH         LINE#         134
+  C:1F0AH         LINE#         135
+  -------         ENDPROC       _GUI_PREVIEW_LOAD
+  -------         PROC          _GUI_SCREENTRANSL
+  X:012CH         SYMBOL        n
+  X:012DH         SYMBOL        xfps
+  -------         DO            
+  X:017BH         SYMBOL        s_ls
+  X:012EH         SYMBOL        i
+  X:012FH         SYMBOL        j
+  X:0130H         SYMBOL        b
+  X:0131H         SYMBOL        tmpram
+  -------         ENDDO         
+  C:0A79H         LINE#         142
+  C:0A81H         LINE#         143
+  C:0A81H         LINE#         147
+  C:0A84H         LINE#         148
+  C:0A84H         LINE#         149
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 23
+
+
+  C:0A9AH         LINE#         150
+  C:0AA4H         LINE#         151
+  C:0AACH         LINE#         152
+  C:0AB1H         LINE#         153
+  C:0AB1H         LINE#         154
+  C:0AC3H         LINE#         155
+  C:0AC3H         LINE#         156
+  C:0AD9H         LINE#         157
+  C:0AD9H         LINE#         158
+  C:0AE9H         LINE#         159
+  C:0AEEH         LINE#         160
+  C:0B12H         LINE#         161
+  C:0B1EH         LINE#         162
+  C:0B20H         LINE#         164
+  C:0B20H         LINE#         165
+  C:0B34H         LINE#         166
+  C:0B39H         LINE#         167
+  C:0B5DH         LINE#         168
+  C:0B69H         LINE#         169
+  C:0B69H         LINE#         170
+  C:0B72H         LINE#         171
+  C:0B77H         LINE#         172
+  C:0B93H         LINE#         173
+  C:0BA2H         LINE#         174
+  C:0BAFH         LINE#         175
+  C:0BB2H         LINE#         176
+  -------         ENDPROC       _GUI_SCREENTRANSL
+  -------         PROC          GUI_MAIN
+  -------         DO            
+  X:017DH         SYMBOL        s
+  X:012BH         SYMBOL        k
+  -------         ENDDO         
+  C:159FH         LINE#         178
+  C:159FH         LINE#         179
+  C:159FH         LINE#         181
+  C:15A5H         LINE#         182
+  C:15A5H         LINE#         183
+  C:15A5H         LINE#         184
+  C:15BBH         LINE#         185
+  C:15BBH         LINE#         186
+  C:15BBH         LINE#         187
+  C:15BBH         LINE#         188
+  C:15CCH         LINE#         189
+  C:15CEH         LINE#         190
+  C:15E3H         LINE#         191
+  C:15E5H         LINE#         192
+  C:15EEH         LINE#         193
+  C:15EEH         LINE#         194
+  C:15F0H         LINE#         195
+  C:15F0H         LINE#         196
+  C:15F0H         LINE#         197
+  C:15F2H         LINE#         198
+  C:15FBH         LINE#         199
+  C:15FBH         LINE#         200
+  C:15FEH         LINE#         201
+  C:1605H         LINE#         202
+  C:1605H         LINE#         203
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 24
+
+
+  C:1607H         LINE#         204
+  C:160EH         LINE#         205
+  C:160EH         LINE#         206
+  C:1610H         LINE#         207
+  C:1619H         LINE#         208
+  C:161BH         LINE#         209
+  C:1626H         LINE#         210
+  C:1626H         LINE#         211
+  C:1626H         LINE#         213
+  C:162EH         LINE#         214
+  C:1639H         LINE#         215
+  C:163CH         LINE#         216
+  -------         ENDPROC       GUI_MAIN
+  -------         ENDMOD        GUI
+
+  -------         MODULE        MAIN
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  C:0016H         PUBLIC        bitman
+  B:00D8H.2       PUBLIC        CCF2
+  D:0092H         PUBLIC        P1M0
+  D:0093H         PUBLIC        P0M1
+  D:0096H         PUBLIC        P2M0
+  D:0091H         PUBLIC        P1M1
+  D:0080H         PUBLIC        P0
+  D:00B2H         PUBLIC        P3M0
+  D:0095H         PUBLIC        P2M1
+  D:0090H         PUBLIC        P1
+  D:0021H         PUBLIC        keycont
+  D:0022H         PUBLIC        keypad
+  D:00B4H         PUBLIC        P4M0
+  D:00B1H         PUBLIC        P3M1
+  D:00A0H         PUBLIC        P2
+  C:0F14H         PUBLIC        _ShowScore
+  D:00CAH         PUBLIC        P5M0
+  D:00B3H         PUBLIC        P4M1
+  D:00B0H         PUBLIC        P3
+  B:00B0H.6       PUBLIC        KEY_DOWN
+  D:00C9H         PUBLIC        P5M1
+  D:00C0H         PUBLIC        P4
+  B:00D0H.6       PUBLIC        AC
+  D:00C8H         PUBLIC        P5
+  B:00A8H.7       PUBLIC        EA
+  D:00E8H         PUBLIC        P6
+  D:00F8H         PUBLIC        P7
+  D:0023H         PUBLIC        speeds
+  C:13A4H         PUBLIC        T0_Timer_1ms_int
+  B:00C0H.1       PUBLIC        SMG_A
+  B:00D8H.7       PUBLIC        CF
+  B:00A0H.4       PUBLIC        SMG_B
+  B:00A0H.1       PUBLIC        SMG_C
+  B:00A0H.0       PUBLIC        SMG_D
+  B:00C0H.4       PUBLIC        SMG_E
+  B:00A0H.2       PUBLIC        SMG_F
+  B:00A8H.5       PUBLIC        EADC
+  D:00A8H         PUBLIC        IE
+  B:0090H.4       PUBLIC        SMG_G
+  D:0025H         PUBLIC        scores
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 25
+
+
+  B:00D8H.6       PUBLIC        CR
+  B:00A8H.4       PUBLIC        ES
+  B:00B8H.5       PUBLIC        PADC
+  D:00B8H         PUBLIC        IP
+  B:0098H.0       PUBLIC        RI
+  B:00D0H.7       PUBLIC        CY
+  B:0098H.1       PUBLIC        TI
+  C:22BFH         PUBLIC        Port_Init
+  B:00C8H.5       PUBLIC        beep
+  B:00B8H.4       PUBLIC        PS
+  C:222CH         PUBLIC        _Array_CLR
+  D:00D8H         PUBLIC        CCON
+  B:00B8H.7       PUBLIC        PPCA
+  B:00D0H.2       PUBLIC        OV
+  C:163DH         PUBLIC        main
+  B:0020H.0       PUBLIC        sound_ON
+  B:0090H.5       PUBLIC        LED_D0
+  B:00C0H.1       PUBLIC        LED_D1
+  B:00A0H.2       PUBLIC        LED_D2
+  B:00A8H.6       PUBLIC        ELVD
+  B:0090H.4       PUBLIC        LED_D3
+  B:00A0H.1       PUBLIC        LED_D4
+  B:00C0H.4       PUBLIC        LED_D5
+  B:00A0H.0       PUBLIC        LED_D6
+  B:0080H.0       PUBLIC        P00
+  B:00A0H.4       PUBLIC        LED_D7
+  B:0090H.0       PUBLIC        P10
+  B:0080H.1       PUBLIC        P01
+  B:00A0H.0       PUBLIC        P20
+  B:0090H.1       PUBLIC        P11
+  B:0080H.2       PUBLIC        P02
+  B:00B0H.0       PUBLIC        P30
+  B:00A0H.1       PUBLIC        P21
+  B:0090H.2       PUBLIC        P12
+  B:0080H.3       PUBLIC        P03
+  D:0098H         PUBLIC        SCON
+  B:00C0H.0       PUBLIC        P40
+  B:00B0H.1       PUBLIC        P31
+  B:00A0H.2       PUBLIC        P22
+  B:0090H.3       PUBLIC        P13
+  B:0080H.4       PUBLIC        P04
+  D:0089H         PUBLIC        TMOD
+  D:0088H         PUBLIC        TCON
+  B:00C8H.0       PUBLIC        P50
+  B:00C0H.1       PUBLIC        P41
+  B:00B0H.2       PUBLIC        P32
+  B:00A0H.3       PUBLIC        P23
+  B:0090H.4       PUBLIC        P14
+  B:0080H.5       PUBLIC        P05
+  B:00E8H.0       PUBLIC        P60
+  B:00C8H.1       PUBLIC        P51
+  B:00C0H.2       PUBLIC        P42
+  B:00B0H.3       PUBLIC        P33
+  B:00A0H.4       PUBLIC        P24
+  B:0090H.5       PUBLIC        P15
+  B:0080H.6       PUBLIC        P06
+  B:00B8H.6       PUBLIC        PLVD
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 26
+
+
+  B:00F8H.0       PUBLIC        P70
+  B:00E8H.1       PUBLIC        P61
+  B:00C8H.2       PUBLIC        P52
+  B:00C0H.3       PUBLIC        P43
+  B:00B0H.4       PUBLIC        P34
+  B:00A0H.5       PUBLIC        P25
+  B:0090H.6       PUBLIC        P16
+  B:0080H.7       PUBLIC        P07
+  B:00F8H.1       PUBLIC        P71
+  B:00E8H.2       PUBLIC        P62
+  B:00C8H.3       PUBLIC        P53
+  B:00C0H.4       PUBLIC        P44
+  B:00B0H.5       PUBLIC        P35
+  B:00A0H.6       PUBLIC        P26
+  B:0090H.7       PUBLIC        P17
+  B:0090H.6       PUBLIC        LED_R1
+  B:00F8H.2       PUBLIC        P72
+  B:00E8H.3       PUBLIC        P63
+  B:00C8H.4       PUBLIC        P54
+  B:00C0H.5       PUBLIC        P45
+  B:00B0H.6       PUBLIC        P36
+  B:00A0H.7       PUBLIC        P27
+  B:0090H.1       PUBLIC        LED_R2
+  B:00F8H.3       PUBLIC        P73
+  B:00E8H.4       PUBLIC        P64
+  B:00C8H.5       PUBLIC        P55
+  B:00C0H.6       PUBLIC        P46
+  B:00B0H.7       PUBLIC        P37
+  B:0090H.2       PUBLIC        LED_R3
+  B:00F8H.4       PUBLIC        P74
+  B:00E8H.5       PUBLIC        P65
+  B:00C8H.6       PUBLIC        P56
+  B:00C0H.7       PUBLIC        P47
+  B:0090H.0       PUBLIC        LED_R4
+  B:00F8H.5       PUBLIC        P75
+  B:00E8H.6       PUBLIC        P66
+  B:00C8H.7       PUBLIC        P57
+  B:0080H.6       PUBLIC        LED_R5
+  B:00F8H.6       PUBLIC        P76
+  B:00E8H.7       PUBLIC        P67
+  B:0090H.3       PUBLIC        LED_R6
+  B:0088H.1       PUBLIC        IE0
+  B:00F8H.7       PUBLIC        P77
+  B:0080H.7       PUBLIC        LED_R7
+  B:0088H.3       PUBLIC        IE1
+  B:0080H.5       PUBLIC        LED_R8
+  B:0080H.2       PUBLIC        LED_R9
+  D:008EH         PUBLIC        AUXR
+  D:00C7H         PUBLIC        IAP_CONTR
+  D:0027H         PUBLIC        duty
+  B:00A8H.1       PUBLIC        ET0
+  B:00B0H.3       PUBLIC        KEY_RIGHT
+  B:0088H.5       PUBLIC        TF0
+  B:00A8H.3       PUBLIC        ET1
+  B:0088H.7       PUBLIC        TF1
+  B:00A0H.3       PUBLIC        SMG_S1
+  B:0098H.2       PUBLIC        RB8
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 27
+
+
+  D:008CH         PUBLIC        TH0
+  C:2315H         PUBLIC        _Get_Kvuale
+  B:00A0H.5       PUBLIC        SMG_S2
+  B:0088H.0       PUBLIC        IT0
+  B:00A8H.0       PUBLIC        EX0
+  B:00C0H.2       PUBLIC        SMG_S3
+  B:0098H.3       PUBLIC        TB8
+  B:0088H.2       PUBLIC        IT1
+  B:00A8H.2       PUBLIC        EX1
+  B:0020H.1       PUBLIC        key_state
+  B:00D0H.0       PUBLIC        P
+  B:0098H.7       PUBLIC        SM0
+  D:008AH         PUBLIC        TL0
+  C:001EH         PUBLIC        num
+  B:0098H.6       PUBLIC        SM1
+  B:0098H.5       PUBLIC        SM2
+  B:00B8H.1       PUBLIC        PT0
+  D:0028H         PUBLIC        tms
+  B:00B8H.3       PUBLIC        PT1
+  B:00D0H.3       PUBLIC        RS0
+  B:0088H.4       PUBLIC        TR0
+  B:00D0H.4       PUBLIC        RS1
+  B:0088H.6       PUBLIC        TR1
+  B:00B8H.0       PUBLIC        PX0
+  B:00B8H.2       PUBLIC        PX1
+  C:0006H         PUBLIC        exint0
+  C:000EH         PUBLIC        exint1
+  C:0056H         PUBLIC        exint2
+  C:005EH         PUBLIC        exint3
+  C:007FH         PUBLIC        exint4
+  B:00B0H.7       PUBLIC        KEY_OK
+  B:0098H.4       PUBLIC        REN
+  C:0050H         PUBLIC        T2_Timer_Sound_freq
+  B:0020H.2       PUBLIC        Glife
+  B:0080H.1       PUBLIC        LED_R10
+  B:0080H.3       PUBLIC        LED_R11
+  B:0080H.0       PUBLIC        LED_R12
+  B:00A0H.7       PUBLIC        LED_R13
+  B:0080H.4       PUBLIC        LED_R14
+  B:00C0H.5       PUBLIC        LED_R15
+  B:00A0H.6       PUBLIC        LED_R16
+  B:00B0H.2       PUBLIC        KEY_UP
+  D:002AH         PUBLIC        DispRAM
+  B:00D0H.5       PUBLIC        F0
+  B:00B0H.0       PUBLIC        KEY_LEFT
+  D:008FH         PUBLIC        INT_CLKO
+  C:22DEH         PUBLIC        Init_Timer
+  D:00D0H         PUBLIC        PSW
+  B:00D8H.0       PUBLIC        CCF0
+  B:00D8H.1       PUBLIC        CCF1
+  D:0094H         PUBLIC        P0M0
+  -------         PROC          PORT_INIT
+  C:22BFH         LINE#         52
+  C:22BFH         LINE#         53
+  C:22BFH         LINE#         54
+  C:22C2H         LINE#         55
+  C:22C5H         LINE#         56
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 28
+
+
+  C:22C8H         LINE#         57
+  C:22CAH         LINE#         58
+  C:22CDH         LINE#         59
+  C:22CFH         LINE#         60
+  C:22D1H         LINE#         61
+  C:22D3H         LINE#         62
+  C:22D6H         LINE#         63
+  C:22D8H         LINE#         64
+  C:22DBH         LINE#         65
+  C:22DDH         LINE#         66
+  -------         ENDPROC       PORT_INIT
+  -------         PROC          INIT_TIMER
+  C:22DEH         LINE#         68
+  C:22DEH         LINE#         69
+  C:22DEH         LINE#         71
+  C:22E1H         LINE#         72
+  C:22E4H         LINE#         73
+  C:22E7H         LINE#         74
+  C:22EAH         LINE#         75
+  C:22ECH         LINE#         76
+  C:22EEH         LINE#         79
+  C:22F0H         LINE#         80
+  C:22F2H         LINE#         81
+  C:22F4H         LINE#         82
+  C:22F6H         LINE#         83
+  C:22F9H         LINE#         85
+  C:22FBH         LINE#         86
+  -------         ENDPROC       INIT_TIMER
+  -------         PROC          _ARRAY_CLR
+  X:012EH         SYMBOL        p
+  -------         DO            
+  D:0007H         SYMBOL        i
+  -------         ENDDO         
+  C:222CH         LINE#         88
+  C:2237H         LINE#         89
+  C:2237H         LINE#         90
+  C:2239H         LINE#         91
+  C:2239H         LINE#         92
+  C:2239H         LINE#         93
+  C:224DH         LINE#         94
+  C:224EH         LINE#         95
+  C:2252H         LINE#         96
+  -------         ENDPROC       _ARRAY_CLR
+  -------         PROC          _SHOWSCORE
+  D:0002H         SYMBOL        score
+  -------         DO            
+  D:0007H         SYMBOL        i
+  X:012BH         SYMBOL        qx
+  X:012CH         SYMBOL        bx
+  X:012DH         SYMBOL        sx
+  D:0006H         SYMBOL        gx
+  -------         ENDDO         
+  C:0F14H         LINE#         98
+  C:0F18H         LINE#         99
+  C:0F18H         LINE#         102
+  C:0F24H         LINE#         103
+  C:0F3FH         LINE#         104
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 29
+
+
+  C:0F5AH         LINE#         105
+  C:0F67H         LINE#         107
+  C:0F70H         LINE#         109
+  C:0F72H         LINE#         110
+  C:0FBDH         LINE#         112
+  C:0FBFH         LINE#         113
+  C:1010H         LINE#         116
+  -------         ENDPROC       _SHOWSCORE
+  -------         PROC          MAIN
+  C:163DH         LINE#         118
+  C:163DH         LINE#         119
+  C:163DH         LINE#         120
+  C:1640H         LINE#         121
+  C:1643H         LINE#         122
+  C:1646H         LINE#         123
+  C:1655H         LINE#         125
+  C:165CH         LINE#         126
+  C:1663H         LINE#         127
+  C:166CH         LINE#         128
+  C:166FH         LINE#         129
+  C:166FH         LINE#         130
+  C:166FH         LINE#         131
+  C:1674H         LINE#         132
+  C:1677H         LINE#         133
+  C:1689H         LINE#         134
+  C:1689H         LINE#         135
+  C:168EH         LINE#         136
+  C:1693H         LINE#         137
+  C:1698H         LINE#         138
+  C:169BH         LINE#         139
+  C:169BH         LINE#         140
+  C:16A4H         LINE#         141
+  C:16A7H         LINE#         142
+  C:16AEH         LINE#         143
+  C:16B5H         LINE#         145
+  C:16B8H         LINE#         146
+  C:16BCH         LINE#         147
+  C:16BCH         LINE#         148
+  C:16C7H         LINE#         149
+  C:16D0H         LINE#         150
+  -------         ENDPROC       MAIN
+  -------         PROC          T0_TIMER_1MS_INT
+  C:13A4H         LINE#         155
+  C:13B1H         LINE#         157
+  C:13C4H         LINE#         158
+  C:13CCH         LINE#         160
+  C:13D1H         LINE#         161
+  C:13D1H         LINE#         162
+  C:13DEH         LINE#         163
+  C:13DEH         LINE#         164
+  C:13E1H         LINE#         165
+  C:13E3H         LINE#         166
+  C:1405H         LINE#         167
+  C:1405H         LINE#         168
+  C:142CH         LINE#         169
+  C:1432H         LINE#         170
+  C:1432H         LINE#         171
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 30
+
+
+  C:1432H         LINE#         172
+  C:1432H         LINE#         173
+  C:144BH         LINE#         174
+  -------         ENDPROC       T0_TIMER_1MS_INT
+  -------         PROC          T2_TIMER_SOUND_FREQ
+  C:0050H         LINE#         176
+  C:0050H         LINE#         178
+  C:0052H         LINE#         179
+  -------         ENDPROC       T2_TIMER_SOUND_FREQ
+  -------         PROC          _GET_KVUALE
+  D:0007H         SYMBOL        key_delay
+  -------         DO            
+  D:0006H         SYMBOL        kvuale
+  -------         ENDDO         
+  C:2315H         LINE#         181
+  C:2315H         LINE#         182
+  C:2315H         LINE#         183
+  C:2317H         LINE#         184
+  C:231CH         LINE#         185
+  C:231CH         LINE#         186
+  C:231FH         LINE#         187
+  C:231FH         LINE#         188
+  C:2321H         LINE#         189
+  C:2323H         LINE#         190
+  C:2325H         LINE#         191
+  C:2325H         LINE#         192
+  C:2328H         LINE#         193
+  C:2328H         LINE#         194
+  C:232AH         LINE#         195
+  -------         ENDPROC       _GET_KVUALE
+  -------         PROC          EXINT0
+  C:0006H         LINE#         197
+  C:0006H         LINE#         199
+  C:0009H         LINE#         200
+  -------         ENDPROC       EXINT0
+  -------         PROC          EXINT1
+  C:000EH         LINE#         201
+  C:000EH         LINE#         203
+  C:0011H         LINE#         204
+  -------         ENDPROC       EXINT1
+  -------         PROC          EXINT2
+  C:0056H         LINE#         205
+  C:0056H         LINE#         207
+  C:0059H         LINE#         208
+  -------         ENDPROC       EXINT2
+  -------         PROC          EXINT3
+  C:005EH         LINE#         209
+  C:005EH         LINE#         211
+  C:0061H         LINE#         212
+  -------         ENDPROC       EXINT3
+  -------         PROC          EXINT4
+  C:007FH         LINE#         213
+  C:007FH         LINE#         215
+  C:0082H         LINE#         216
+  -------         ENDPROC       EXINT4
+  -------         ENDMOD        MAIN
+
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 31
+
+
+  -------         MODULE        RAC
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  B:00D8H.2       PUBLIC        CCF2
+  D:0080H         PUBLIC        P0
+  D:0090H         PUBLIC        P1
+  D:00A0H         PUBLIC        P2
+  D:00B0H         PUBLIC        P3
+  B:00B0H.6       PUBLIC        KEY_DOWN
+  D:00C0H         PUBLIC        P4
+  B:00D0H.6       PUBLIC        AC
+  D:00C8H         PUBLIC        P5
+  B:00A8H.7       PUBLIC        EA
+  D:00E8H         PUBLIC        P6
+  D:00F8H         PUBLIC        P7
+  B:00C0H.1       PUBLIC        SMG_A
+  B:00D8H.7       PUBLIC        CF
+  B:00A0H.4       PUBLIC        SMG_B
+  B:00A0H.1       PUBLIC        SMG_C
+  B:00A0H.0       PUBLIC        SMG_D
+  B:00C0H.4       PUBLIC        SMG_E
+  B:00A0H.2       PUBLIC        SMG_F
+  B:00A8H.5       PUBLIC        EADC
+  D:00A8H         PUBLIC        IE
+  B:0090H.4       PUBLIC        SMG_G
+  B:00D8H.6       PUBLIC        CR
+  B:00A8H.4       PUBLIC        ES
+  B:00B8H.5       PUBLIC        PADC
+  D:00B8H         PUBLIC        IP
+  B:0098H.0       PUBLIC        RI
+  B:00D0H.7       PUBLIC        CY
+  B:0098H.1       PUBLIC        TI
+  B:00C8H.5       PUBLIC        beep
+  B:00B8H.4       PUBLIC        PS
+  D:00D8H         PUBLIC        CCON
+  B:00B8H.7       PUBLIC        PPCA
+  B:00D0H.2       PUBLIC        OV
+  B:0090H.5       PUBLIC        LED_D0
+  B:00C0H.1       PUBLIC        LED_D1
+  B:00A0H.2       PUBLIC        LED_D2
+  B:00A8H.6       PUBLIC        ELVD
+  X:017EH         PUBLIC        ucar
+  B:0090H.4       PUBLIC        LED_D3
+  B:00A0H.1       PUBLIC        LED_D4
+  B:00C0H.4       PUBLIC        LED_D5
+  B:00A0H.0       PUBLIC        LED_D6
+  B:0080H.0       PUBLIC        P00
+  B:00A0H.4       PUBLIC        LED_D7
+  B:0090H.0       PUBLIC        P10
+  B:0080H.1       PUBLIC        P01
+  B:00A0H.0       PUBLIC        P20
+  B:0090H.1       PUBLIC        P11
+  B:0080H.2       PUBLIC        P02
+  C:0379H         PUBLIC        RAC_Game
+  B:00B0H.0       PUBLIC        P30
+  B:00A0H.1       PUBLIC        P21
+  B:0090H.2       PUBLIC        P12
+  B:0080H.3       PUBLIC        P03
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 32
+
+
+  D:0098H         PUBLIC        SCON
+  B:00C0H.0       PUBLIC        P40
+  B:00B0H.1       PUBLIC        P31
+  B:00A0H.2       PUBLIC        P22
+  B:0090H.3       PUBLIC        P13
+  B:0080H.4       PUBLIC        P04
+  D:0088H         PUBLIC        TCON
+  B:00C8H.0       PUBLIC        P50
+  B:00C0H.1       PUBLIC        P41
+  B:00B0H.2       PUBLIC        P32
+  B:00A0H.3       PUBLIC        P23
+  B:0090H.4       PUBLIC        P14
+  B:0080H.5       PUBLIC        P05
+  B:00E8H.0       PUBLIC        P60
+  B:00C8H.1       PUBLIC        P51
+  B:00C0H.2       PUBLIC        P42
+  B:00B0H.3       PUBLIC        P33
+  B:00A0H.4       PUBLIC        P24
+  B:0090H.5       PUBLIC        P15
+  B:0080H.6       PUBLIC        P06
+  B:00B8H.6       PUBLIC        PLVD
+  B:00F8H.0       PUBLIC        P70
+  B:00E8H.1       PUBLIC        P61
+  B:00C8H.2       PUBLIC        P52
+  B:00C0H.3       PUBLIC        P43
+  B:00B0H.4       PUBLIC        P34
+  B:00A0H.5       PUBLIC        P25
+  B:0090H.6       PUBLIC        P16
+  B:0080H.7       PUBLIC        P07
+  B:00F8H.1       PUBLIC        P71
+  B:00E8H.2       PUBLIC        P62
+  B:00C8H.3       PUBLIC        P53
+  B:00C0H.4       PUBLIC        P44
+  B:00B0H.5       PUBLIC        P35
+  B:00A0H.6       PUBLIC        P26
+  B:0090H.7       PUBLIC        P17
+  B:0090H.6       PUBLIC        LED_R1
+  B:00F8H.2       PUBLIC        P72
+  B:00E8H.3       PUBLIC        P63
+  B:00C8H.4       PUBLIC        P54
+  B:00C0H.5       PUBLIC        P45
+  B:00B0H.6       PUBLIC        P36
+  B:00A0H.7       PUBLIC        P27
+  B:0090H.1       PUBLIC        LED_R2
+  B:00F8H.3       PUBLIC        P73
+  B:00E8H.4       PUBLIC        P64
+  B:00C8H.5       PUBLIC        P55
+  B:00C0H.6       PUBLIC        P46
+  B:00B0H.7       PUBLIC        P37
+  B:0090H.2       PUBLIC        LED_R3
+  B:00F8H.4       PUBLIC        P74
+  B:00E8H.5       PUBLIC        P65
+  B:00C8H.6       PUBLIC        P56
+  B:00C0H.7       PUBLIC        P47
+  B:0090H.0       PUBLIC        LED_R4
+  B:00F8H.5       PUBLIC        P75
+  B:00E8H.6       PUBLIC        P66
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 33
+
+
+  B:00C8H.7       PUBLIC        P57
+  B:0080H.6       PUBLIC        LED_R5
+  B:00F8H.6       PUBLIC        P76
+  B:00E8H.7       PUBLIC        P67
+  B:0090H.3       PUBLIC        LED_R6
+  B:0088H.1       PUBLIC        IE0
+  B:00F8H.7       PUBLIC        P77
+  B:0080H.7       PUBLIC        LED_R7
+  B:0088H.3       PUBLIC        IE1
+  B:0080H.5       PUBLIC        LED_R8
+  B:0080H.2       PUBLIC        LED_R9
+  D:008EH         PUBLIC        AUXR
+  C:0066H         SYMBOL        _?ix1000
+  B:00A8H.1       PUBLIC        ET0
+  B:00B0H.3       PUBLIC        KEY_RIGHT
+  B:0088H.5       PUBLIC        TF0
+  B:00A8H.3       PUBLIC        ET1
+  B:0088H.7       PUBLIC        TF1
+  B:00A0H.3       PUBLIC        SMG_S1
+  B:0098H.2       PUBLIC        RB8
+  B:00A0H.5       PUBLIC        SMG_S2
+  B:0088H.0       PUBLIC        IT0
+  B:00A8H.0       PUBLIC        EX0
+  B:00C0H.2       PUBLIC        SMG_S3
+  B:0098H.3       PUBLIC        TB8
+  B:0088H.2       PUBLIC        IT1
+  B:00A8H.2       PUBLIC        EX1
+  B:00D0H.0       PUBLIC        P
+  B:0098H.7       PUBLIC        SM0
+  B:0098H.6       PUBLIC        SM1
+  B:0098H.5       PUBLIC        SM2
+  B:00B8H.1       PUBLIC        PT0
+  B:00B8H.3       PUBLIC        PT1
+  B:00D0H.3       PUBLIC        RS0
+  B:0088H.4       PUBLIC        TR0
+  B:00D0H.4       PUBLIC        RS1
+  B:0088H.6       PUBLIC        TR1
+  B:00B8H.0       PUBLIC        PX0
+  B:00B8H.2       PUBLIC        PX1
+  B:00B0H.7       PUBLIC        KEY_OK
+  B:0098H.4       PUBLIC        REN
+  B:0080H.1       PUBLIC        LED_R10
+  B:0080H.3       PUBLIC        LED_R11
+  B:0080H.0       PUBLIC        LED_R12
+  B:00A0H.7       PUBLIC        LED_R13
+  B:0080H.4       PUBLIC        LED_R14
+  B:00C0H.5       PUBLIC        LED_R15
+  B:00A0H.6       PUBLIC        LED_R16
+  B:00B0H.2       PUBLIC        KEY_UP
+  C:16D2H         SYMBOL        keyscan
+  B:00D0H.5       PUBLIC        F0
+  B:00B0H.0       PUBLIC        KEY_LEFT
+  D:00D0H         PUBLIC        PSW
+  B:00D8H.0       PUBLIC        CCF0
+  B:00D8H.1       PUBLIC        CCF1
+  -------         PROC          KEYSCAN
+  -------         DO            
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 34
+
+
+  B:0020H.6       SYMBOL        r
+  X:0137H         SYMBOL        k
+  -------         ENDDO         
+  C:16D2H         LINE#         6
+  C:16D2H         LINE#         7
+  C:16D2H         LINE#         9
+  C:16DCH         LINE#         10
+  C:16DFH         LINE#         11
+  C:16E5H         LINE#         12
+  C:1709H         LINE#         13
+  C:170BH         LINE#         14
+  C:170DH         LINE#         15
+  C:170DH         LINE#         16
+  C:1722H         LINE#         17
+  C:174CH         LINE#         18
+  C:174EH         LINE#         19
+  C:174EH         LINE#         20
+  C:175CH         LINE#         21
+  C:1766H         LINE#         22
+  -------         ENDPROC       KEYSCAN
+  -------         PROC          RAC_GAME
+  -------         DO            
+  X:012BH         SYMBOL        xcar
+  C:006EH         SYMBOL        carport
+  C:007AH         SYMBOL        track
+  X:0133H         SYMBOL        carid
+  X:0134H         SYMBOL        lastid
+  X:0135H         SYMBOL        stp
+  D:0005H         SYMBOL        p
+  X:0136H         SYMBOL        i
+  -------         ENDDO         
+  C:0379H         LINE#         23
+  C:0379H         LINE#         24
+  C:0379H         LINE#         25
+  C:038CH         LINE#         28
+  C:0395H         LINE#         30
+  C:0397H         LINE#         31
+  C:039CH         LINE#         32
+  C:03A0H         LINE#         33
+  C:03ACH         LINE#         34
+  C:03C1H         LINE#         35
+  C:03CFH         LINE#         36
+  C:03D7H         LINE#         38
+  C:03DDH         LINE#         56
+  C:03DFH         LINE#         57
+  C:03DFH         LINE#         58
+  C:03E5H         LINE#         59
+  C:03FBH         LINE#         61
+  C:040DH         LINE#         62
+  C:042AH         LINE#         63
+  C:048DH         LINE#         64
+  C:0493H         LINE#         65
+  C:0493H         LINE#         66
+  C:04BBH         LINE#         67
+  C:04BFH         LINE#         68
+  C:04C2H         LINE#         69
+  C:04C2H         LINE#         70
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 35
+
+
+  C:04CBH         LINE#         71
+  C:04D9H         LINE#         72
+  C:04D9H         LINE#         73
+  C:04DFH         LINE#         74
+  C:04E5H         LINE#         75
+  C:04F4H         LINE#         76
+  C:04F4H         LINE#         77
+  C:0503H         LINE#         78
+  C:0514H         LINE#         79
+  C:0526H         LINE#         80
+  C:052FH         LINE#         81
+  C:0536H         LINE#         83
+  C:0545H         LINE#         84
+  C:054CH         LINE#         85
+  C:055DH         LINE#         86
+  C:0565H         LINE#         87
+  C:0565H         LINE#         88
+  C:056EH         LINE#         89
+  C:0573H         LINE#         90
+  C:0573H         LINE#         91
+  C:0576H         LINE#         92
+  C:0581H         LINE#         93
+  C:058AH         LINE#         94
+  C:058DH         LINE#         95
+  C:0590H         LINE#         96
+  -------         ENDPROC       RAC_GAME
+  -------         ENDMOD        RAC
+
+  -------         MODULE        SHOT
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  B:00D8H.2       PUBLIC        CCF2
+  D:0080H         PUBLIC        P0
+  D:0090H         PUBLIC        P1
+  D:00A0H         PUBLIC        P2
+  D:00B0H         PUBLIC        P3
+  B:00B0H.6       PUBLIC        KEY_DOWN
+  D:00C0H         PUBLIC        P4
+  B:00D0H.6       PUBLIC        AC
+  D:00C8H         PUBLIC        P5
+  B:00A8H.7       PUBLIC        EA
+  D:00E8H         PUBLIC        P6
+  D:00F8H         PUBLIC        P7
+  B:00C0H.1       PUBLIC        SMG_A
+  B:00D8H.7       PUBLIC        CF
+  B:00A0H.4       PUBLIC        SMG_B
+  B:00A0H.1       PUBLIC        SMG_C
+  X:0162H         PUBLIC        bullet
+  B:00A0H.0       PUBLIC        SMG_D
+  B:00C0H.4       PUBLIC        SMG_E
+  X:0163H         PUBLIC        block
+  B:00A0H.2       PUBLIC        SMG_F
+  B:00A8H.5       PUBLIC        EADC
+  D:00A8H         PUBLIC        IE
+  B:0090H.4       PUBLIC        SMG_G
+  C:21D3H         SYMBOL        Shot_GameDisp
+  X:0173H         PUBLIC        plane
+  B:00D8H.6       PUBLIC        CR
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 36
+
+
+  B:00A8H.4       PUBLIC        ES
+  B:00B8H.5       PUBLIC        PADC
+  D:00B8H         PUBLIC        IP
+  B:0098H.0       PUBLIC        RI
+  B:00D0H.7       PUBLIC        CY
+  B:0098H.1       PUBLIC        TI
+  B:00C8H.5       PUBLIC        beep
+  B:00B8H.4       PUBLIC        PS
+  C:1A92H         SYMBOL        Shot_One
+  D:00D8H         PUBLIC        CCON
+  B:00B8H.7       PUBLIC        PPCA
+  B:00D0H.2       PUBLIC        OV
+  B:0090H.5       PUBLIC        LED_D0
+  B:00C0H.1       PUBLIC        LED_D1
+  B:00A0H.2       PUBLIC        LED_D2
+  B:00A8H.6       PUBLIC        ELVD
+  B:0090H.4       PUBLIC        LED_D3
+  B:00A0H.1       PUBLIC        LED_D4
+  B:00C0H.4       PUBLIC        LED_D5
+  B:00A0H.0       PUBLIC        LED_D6
+  B:0080H.0       PUBLIC        P00
+  B:00A0H.4       PUBLIC        LED_D7
+  B:0090H.0       PUBLIC        P10
+  B:0080H.1       PUBLIC        P01
+  B:00A0H.0       PUBLIC        P20
+  B:0090H.1       PUBLIC        P11
+  B:0080H.2       PUBLIC        P02
+  B:00B0H.0       PUBLIC        P30
+  B:00A0H.1       PUBLIC        P21
+  B:0090H.2       PUBLIC        P12
+  B:0080H.3       PUBLIC        P03
+  D:0098H         PUBLIC        SCON
+  B:00C0H.0       PUBLIC        P40
+  B:00B0H.1       PUBLIC        P31
+  B:00A0H.2       PUBLIC        P22
+  B:0090H.3       PUBLIC        P13
+  B:0080H.4       PUBLIC        P04
+  D:0088H         PUBLIC        TCON
+  B:00C8H.0       PUBLIC        P50
+  B:00C0H.1       PUBLIC        P41
+  B:00B0H.2       PUBLIC        P32
+  B:00A0H.3       PUBLIC        P23
+  B:0090H.4       PUBLIC        P14
+  B:0080H.5       PUBLIC        P05
+  B:00E8H.0       PUBLIC        P60
+  B:00C8H.1       PUBLIC        P51
+  B:00C0H.2       PUBLIC        P42
+  B:00B0H.3       PUBLIC        P33
+  B:00A0H.4       PUBLIC        P24
+  B:0090H.5       PUBLIC        P15
+  B:0080H.6       PUBLIC        P06
+  X:0175H         PUBLIC        site
+  B:00B8H.6       PUBLIC        PLVD
+  B:00F8H.0       PUBLIC        P70
+  B:00E8H.1       PUBLIC        P61
+  B:00C8H.2       PUBLIC        P52
+  B:00C0H.3       PUBLIC        P43
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 37
+
+
+  B:00B0H.4       PUBLIC        P34
+  B:00A0H.5       PUBLIC        P25
+  B:0090H.6       PUBLIC        P16
+  B:0080H.7       PUBLIC        P07
+  B:00F8H.1       PUBLIC        P71
+  B:00E8H.2       PUBLIC        P62
+  B:00C8H.3       PUBLIC        P53
+  B:00C0H.4       PUBLIC        P44
+  B:00B0H.5       PUBLIC        P35
+  B:00A0H.6       PUBLIC        P26
+  B:0090H.7       PUBLIC        P17
+  X:0176H         PUBLIC        aim_layer
+  B:0090H.6       PUBLIC        LED_R1
+  B:00F8H.2       PUBLIC        P72
+  B:00E8H.3       PUBLIC        P63
+  B:00C8H.4       PUBLIC        P54
+  B:00C0H.5       PUBLIC        P45
+  B:00B0H.6       PUBLIC        P36
+  B:00A0H.7       PUBLIC        P27
+  B:0090H.1       PUBLIC        LED_R2
+  B:00F8H.3       PUBLIC        P73
+  B:00E8H.4       PUBLIC        P64
+  B:00C8H.5       PUBLIC        P55
+  B:00C0H.6       PUBLIC        P46
+  B:00B0H.7       PUBLIC        P37
+  B:0090H.2       PUBLIC        LED_R3
+  B:00F8H.4       PUBLIC        P74
+  B:00E8H.5       PUBLIC        P65
+  B:00C8H.6       PUBLIC        P56
+  B:00C0H.7       PUBLIC        P47
+  B:0090H.0       PUBLIC        LED_R4
+  B:00F8H.5       PUBLIC        P75
+  B:00E8H.6       PUBLIC        P66
+  B:00C8H.7       PUBLIC        P57
+  B:0080H.6       PUBLIC        LED_R5
+  B:00F8H.6       PUBLIC        P76
+  B:00E8H.7       PUBLIC        P67
+  B:0090H.3       PUBLIC        LED_R6
+  B:0088H.1       PUBLIC        IE0
+  B:00F8H.7       PUBLIC        P77
+  B:0080H.7       PUBLIC        LED_R7
+  B:0088H.3       PUBLIC        IE1
+  B:0080H.5       PUBLIC        LED_R8
+  B:0080H.2       PUBLIC        LED_R9
+  B:00A8H.1       PUBLIC        ET0
+  B:00B0H.3       PUBLIC        KEY_RIGHT
+  B:0088H.5       PUBLIC        TF0
+  B:00A8H.3       PUBLIC        ET1
+  B:0088H.7       PUBLIC        TF1
+  B:00A0H.3       PUBLIC        SMG_S1
+  B:0098H.2       PUBLIC        RB8
+  B:00A0H.5       PUBLIC        SMG_S2
+  B:0088H.0       PUBLIC        IT0
+  B:00A8H.0       PUBLIC        EX0
+  B:00C0H.2       PUBLIC        SMG_S3
+  B:0098H.3       PUBLIC        TB8
+  B:0088H.2       PUBLIC        IT1
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 38
+
+
+  B:00A8H.2       PUBLIC        EX1
+  B:00D0H.0       PUBLIC        P
+  B:0098H.7       PUBLIC        SM0
+  B:0098H.6       PUBLIC        SM1
+  B:0098H.5       PUBLIC        SM2
+  B:00B8H.1       PUBLIC        PT0
+  B:00B8H.3       PUBLIC        PT1
+  B:00D0H.3       PUBLIC        RS0
+  B:0088H.4       PUBLIC        TR0
+  B:00D0H.4       PUBLIC        RS1
+  B:0088H.6       PUBLIC        TR1
+  B:00B8H.0       PUBLIC        PX0
+  B:00B8H.2       PUBLIC        PX1
+  B:00B0H.7       PUBLIC        KEY_OK
+  B:0098H.4       PUBLIC        REN
+  C:21A4H         SYMBOL        Block_Down
+  B:0080H.1       PUBLIC        LED_R10
+  B:0080H.3       PUBLIC        LED_R11
+  B:0080H.0       PUBLIC        LED_R12
+  B:00A0H.7       PUBLIC        LED_R13
+  B:0080H.4       PUBLIC        LED_R14
+  B:00C0H.5       PUBLIC        LED_R15
+  B:00A0H.6       PUBLIC        LED_R16
+  B:00B0H.2       PUBLIC        KEY_UP
+  C:20DBH         SYMBOL        Key_Control
+  C:204AH         SYMBOL        Shot_Game_Init
+  B:00D0H.5       PUBLIC        F0
+  B:00B0H.0       PUBLIC        KEY_LEFT
+  D:00D0H         PUBLIC        PSW
+  C:1D94H         PUBLIC        Shot_Game
+  B:00D8H.0       PUBLIC        CCF0
+  B:00D8H.1       PUBLIC        CCF1
+  -------         PROC          SHOT_ONE
+  C:1A92H         LINE#         10
+  C:1A92H         LINE#         11
+  C:1A92H         LINE#         12
+  C:1A9CH         LINE#         13
+  C:1AA0H         LINE#         15
+  C:1AA0H         LINE#         16
+  C:1AB8H         LINE#         17
+  C:1AB8H         LINE#         18
+  C:1ACBH         LINE#         19
+  C:1AD1H         LINE#         20
+  C:1AD9H         LINE#         22
+  C:1ADAH         LINE#         24
+  C:1ADAH         LINE#         25
+  C:1AE0H         LINE#         26
+  C:1AF0H         LINE#         27
+  C:1AFDH         LINE#         28
+  C:1B04H         LINE#         29
+  C:1B07H         LINE#         30
+  C:1B07H         LINE#         31
+  -------         ENDPROC       SHOT_ONE
+  -------         PROC          BLOCK_DOWN
+  -------         DO            
+  D:0007H         SYMBOL        i
+  -------         ENDDO         
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 39
+
+
+  C:21A4H         LINE#         33
+  C:21A4H         LINE#         34
+  C:21A4H         LINE#         36
+  C:21A6H         LINE#         37
+  C:21A6H         LINE#         38
+  C:21BEH         LINE#         39
+  C:21C3H         LINE#         40
+  C:21D2H         LINE#         41
+  -------         ENDPROC       BLOCK_DOWN
+  -------         PROC          KEY_CONTROL
+  -------         DO            
+  D:0007H         SYMBOL        k
+  -------         ENDDO         
+  C:20DBH         LINE#         42
+  C:20DBH         LINE#         43
+  C:20DBH         LINE#         44
+  C:20E0H         LINE#         45
+  C:20EBH         LINE#         46
+  C:20EBH         LINE#         47
+  C:20F7H         LINE#         48
+  C:20F9H         LINE#         49
+  C:2105H         LINE#         50
+  C:2107H         LINE#         51
+  C:2109H         LINE#         52
+  C:2109H         LINE#         53
+  C:2109H         LINE#         54
+  C:2109H         LINE#         55
+  C:211EH         LINE#         56
+  -------         ENDPROC       KEY_CONTROL
+  -------         PROC          SHOT_GAME_INIT
+  -------         DO            
+  D:0007H         SYMBOL        i
+  -------         ENDDO         
+  C:204AH         LINE#         58
+  C:204AH         LINE#         59
+  C:204AH         LINE#         61
+  C:204CH         LINE#         62
+  C:2052H         LINE#         63
+  C:2057H         LINE#         64
+  C:205BH         LINE#         65
+  C:2061H         LINE#         66
+  C:206EH         LINE#         67
+  C:207BH         LINE#         69
+  C:2085H         LINE#         70
+  C:2094H         LINE#         71
+  -------         ENDPROC       SHOT_GAME_INIT
+  -------         PROC          SHOT_GAMEDISP
+  -------         DO            
+  D:0007H         SYMBOL        i
+  -------         ENDDO         
+  C:21D3H         LINE#         72
+  C:21D3H         LINE#         73
+  C:21D3H         LINE#         76
+  C:21D5H         LINE#         77
+  C:21D5H         LINE#         78
+  C:21E7H         LINE#         79
+  C:21ECH         LINE#         80
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 40
+
+
+  C:21F2H         LINE#         81
+  C:21F6H         LINE#         82
+  -------         ENDPROC       SHOT_GAMEDISP
+  -------         PROC          SHOT_GAME
+  C:1D94H         LINE#         84
+  C:1D94H         LINE#         85
+  C:1D94H         LINE#         86
+  C:1D97H         LINE#         87
+  C:1D9AH         LINE#         88
+  C:1D9AH         LINE#         89
+  C:1D9DH         LINE#         90
+  C:1DA9H         LINE#         91
+  C:1DB9H         LINE#         92
+  C:1DCDH         LINE#         93
+  C:1DCDH         LINE#         94
+  C:1DD2H         LINE#         95
+  C:1DD5H         LINE#         96
+  C:1DE9H         LINE#         97
+  C:1DE9H         LINE#         98
+  C:1DECH         LINE#         99
+  C:1DF5H         LINE#         100
+  C:1DF7H         LINE#         101
+  -------         ENDPROC       SHOT_GAME
+  -------         ENDMOD        SHOT
+
+  -------         MODULE        SNAKE
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  B:00D8H.2       PUBLIC        CCF2
+  D:0080H         PUBLIC        P0
+  D:0090H         PUBLIC        P1
+  D:00A0H         PUBLIC        P2
+  D:00B0H         PUBLIC        P3
+  B:00B0H.6       PUBLIC        KEY_DOWN
+  D:00C0H         PUBLIC        P4
+  B:00D0H.6       PUBLIC        AC
+  D:00C8H         PUBLIC        P5
+  B:00A8H.7       PUBLIC        EA
+  D:00E8H         PUBLIC        P6
+  D:00F8H         PUBLIC        P7
+  B:00C0H.1       PUBLIC        SMG_A
+  B:00D8H.7       PUBLIC        CF
+  B:00A0H.4       PUBLIC        SMG_B
+  B:00A0H.1       PUBLIC        SMG_C
+  C:1CC4H         SYMBOL        Snake_Run
+  B:00A0H.0       PUBLIC        SMG_D
+  B:00C0H.4       PUBLIC        SMG_E
+  B:00A0H.2       PUBLIC        SMG_F
+  B:00A8H.5       PUBLIC        EADC
+  D:00A8H         PUBLIC        IE
+  B:0090H.4       PUBLIC        SMG_G
+  X:0000H         PUBLIC        snake
+  B:00D8H.6       PUBLIC        CR
+  B:00A8H.4       PUBLIC        ES
+  B:00B8H.5       PUBLIC        PADC
+  D:00B8H         PUBLIC        IP
+  B:0098H.0       PUBLIC        RI
+  B:00D0H.7       PUBLIC        CY
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 41
+
+
+  B:0098H.1       PUBLIC        TI
+  B:00C8H.5       PUBLIC        beep
+  B:00B8H.4       PUBLIC        PS
+  D:00D8H         PUBLIC        CCON
+  B:00B8H.7       PUBLIC        PPCA
+  B:00D0H.2       PUBLIC        OV
+  X:0105H         SYMBOL        food
+  B:0090H.5       PUBLIC        LED_D0
+  B:00C0H.1       PUBLIC        LED_D1
+  B:00A0H.2       PUBLIC        LED_D2
+  B:00A8H.6       PUBLIC        ELVD
+  B:0090H.4       PUBLIC        LED_D3
+  B:00A0H.1       PUBLIC        LED_D4
+  B:00C0H.4       PUBLIC        LED_D5
+  B:00A0H.0       PUBLIC        LED_D6
+  B:0080H.0       PUBLIC        P00
+  B:00A0H.4       PUBLIC        LED_D7
+  B:0090H.0       PUBLIC        P10
+  B:0080H.1       PUBLIC        P01
+  B:00A0H.0       PUBLIC        P20
+  B:0090H.1       PUBLIC        P11
+  B:0080H.2       PUBLIC        P02
+  B:00B0H.0       PUBLIC        P30
+  B:00A0H.1       PUBLIC        P21
+  B:0090H.2       PUBLIC        P12
+  B:0080H.3       PUBLIC        P03
+  D:0098H         PUBLIC        SCON
+  B:00C0H.0       PUBLIC        P40
+  B:00B0H.1       PUBLIC        P31
+  B:00A0H.2       PUBLIC        P22
+  B:0090H.3       PUBLIC        P13
+  B:0080H.4       PUBLIC        P04
+  D:0088H         PUBLIC        TCON
+  B:00C8H.0       PUBLIC        P50
+  B:00C0H.1       PUBLIC        P41
+  B:00B0H.2       PUBLIC        P32
+  B:00A0H.3       PUBLIC        P23
+  B:0090H.4       PUBLIC        P14
+  B:0080H.5       PUBLIC        P05
+  B:00E8H.0       PUBLIC        P60
+  B:00C8H.1       PUBLIC        P51
+  B:00C0H.2       PUBLIC        P42
+  B:00B0H.3       PUBLIC        P33
+  B:00A0H.4       PUBLIC        P24
+  B:0090H.5       PUBLIC        P15
+  B:0080H.6       PUBLIC        P06
+  B:00B8H.6       PUBLIC        PLVD
+  B:00F8H.0       PUBLIC        P70
+  B:00E8H.1       PUBLIC        P61
+  B:00C8H.2       PUBLIC        P52
+  B:00C0H.3       PUBLIC        P43
+  B:00B0H.4       PUBLIC        P34
+  B:00A0H.5       PUBLIC        P25
+  B:0090H.6       PUBLIC        P16
+  B:0080H.7       PUBLIC        P07
+  B:00F8H.1       PUBLIC        P71
+  B:00E8H.2       PUBLIC        P62
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 42
+
+
+  B:00C8H.3       PUBLIC        P53
+  B:00C0H.4       PUBLIC        P44
+  B:00B0H.5       PUBLIC        P35
+  B:00A0H.6       PUBLIC        P26
+  B:0090H.7       PUBLIC        P17
+  B:0090H.6       PUBLIC        LED_R1
+  B:00F8H.2       PUBLIC        P72
+  B:00E8H.3       PUBLIC        P63
+  B:00C8H.4       PUBLIC        P54
+  B:00C0H.5       PUBLIC        P45
+  B:00B0H.6       PUBLIC        P36
+  B:00A0H.7       PUBLIC        P27
+  B:0090H.1       PUBLIC        LED_R2
+  B:00F8H.3       PUBLIC        P73
+  B:00E8H.4       PUBLIC        P64
+  B:00C8H.5       PUBLIC        P55
+  B:00C0H.6       PUBLIC        P46
+  B:00B0H.7       PUBLIC        P37
+  B:0090H.2       PUBLIC        LED_R3
+  B:00F8H.4       PUBLIC        P74
+  B:00E8H.5       PUBLIC        P65
+  B:00C8H.6       PUBLIC        P56
+  B:00C0H.7       PUBLIC        P47
+  B:0090H.0       PUBLIC        LED_R4
+  B:00F8H.5       PUBLIC        P75
+  B:00E8H.6       PUBLIC        P66
+  B:00C8H.7       PUBLIC        P57
+  B:0080H.6       PUBLIC        LED_R5
+  B:00F8H.6       PUBLIC        P76
+  B:00E8H.7       PUBLIC        P67
+  B:0090H.3       PUBLIC        LED_R6
+  B:0088H.1       PUBLIC        IE0
+  B:00F8H.7       PUBLIC        P77
+  B:0080H.7       PUBLIC        LED_R7
+  B:0088H.3       PUBLIC        IE1
+  B:0080H.5       PUBLIC        LED_R8
+  B:0080H.2       PUBLIC        LED_R9
+  D:008EH         PUBLIC        AUXR
+  C:1B08H         SYMBOL        Create_Food
+  B:00A8H.1       PUBLIC        ET0
+  B:00B0H.3       PUBLIC        KEY_RIGHT
+  B:0088H.5       PUBLIC        TF0
+  B:00A8H.3       PUBLIC        ET1
+  B:0088H.7       PUBLIC        TF1
+  B:00A0H.3       PUBLIC        SMG_S1
+  B:0098H.2       PUBLIC        RB8
+  B:00A0H.5       PUBLIC        SMG_S2
+  B:0088H.0       PUBLIC        IT0
+  B:00A8H.0       PUBLIC        EX0
+  B:00C0H.2       PUBLIC        SMG_S3
+  B:0098H.3       PUBLIC        TB8
+  B:0088H.2       PUBLIC        IT1
+  B:00A8H.2       PUBLIC        EX1
+  B:00D0H.0       PUBLIC        P
+  B:0098H.7       PUBLIC        SM0
+  C:0785H         PUBLIC        Snake_Game
+  B:0098H.6       PUBLIC        SM1
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 43
+
+
+  B:0098H.5       PUBLIC        SM2
+  B:00B8H.1       PUBLIC        PT0
+  B:00B8H.3       PUBLIC        PT1
+  B:00D0H.3       PUBLIC        RS0
+  B:0088H.4       PUBLIC        TR0
+  B:00D0H.4       PUBLIC        RS1
+  B:0088H.6       PUBLIC        TR1
+  B:00B8H.0       PUBLIC        PX0
+  B:00B8H.2       PUBLIC        PX1
+  B:00B0H.7       PUBLIC        KEY_OK
+  B:0098H.4       PUBLIC        REN
+  C:1767H         SYMBOL        Snake_Disp
+  B:0080H.1       PUBLIC        LED_R10
+  B:0080H.3       PUBLIC        LED_R11
+  C:1DF8H         SYMBOL        Snake_Init
+  B:0080H.0       PUBLIC        LED_R12
+  B:00A0H.7       PUBLIC        LED_R13
+  B:0080H.4       PUBLIC        LED_R14
+  B:00C0H.5       PUBLIC        LED_R15
+  B:00A0H.6       PUBLIC        LED_R16
+  B:00B0H.2       PUBLIC        KEY_UP
+  B:00D0H.5       PUBLIC        F0
+  B:00B0H.0       PUBLIC        KEY_LEFT
+  D:00D0H         PUBLIC        PSW
+  B:00D8H.0       PUBLIC        CCF0
+  B:00D8H.1       PUBLIC        CCF1
+  -------         PROC          CREATE_FOOD
+  -------         DO            
+  X:012CH         SYMBOL        i
+  -------         ENDDO         
+  C:1B08H         LINE#         28
+  C:1B08H         LINE#         29
+  C:1B08H         LINE#         31
+  C:1B17H         LINE#         32
+  C:1B26H         LINE#         33
+  C:1B45H         LINE#         34
+  C:1B45H         LINE#         35
+  C:1B6EH         LINE#         36
+  C:1B71H         LINE#         37
+  C:1B79H         LINE#         38
+  -------         ENDPROC       CREATE_FOOD
+  -------         PROC          SNAKE_INIT
+  -------         DO            
+  D:0007H         SYMBOL        c
+  -------         ENDDO         
+  C:1DF8H         LINE#         40
+  C:1DF8H         LINE#         41
+  C:1DF8H         LINE#         43
+  C:1DFAH         LINE#         44
+  C:1DFAH         LINE#         45
+  C:1E07H         LINE#         46
+  C:1E14H         LINE#         47
+  C:1E19H         LINE#         48
+  C:1E1FH         LINE#         49
+  C:1E25H         LINE#         50
+  C:1E28H         LINE#         51
+  C:1E2EH         LINE#         52
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 44
+
+
+  C:1E33H         LINE#         53
+  C:1E38H         LINE#         54
+  C:1E3CH         LINE#         55
+  C:1E40H         LINE#         56
+  C:1E45H         LINE#         57
+  C:1E4BH         LINE#         58
+  C:1E50H         LINE#         59
+  C:1E54H         LINE#         60
+  -------         ENDPROC       SNAKE_INIT
+  -------         PROC          SNAKE_RUN
+  -------         DO            
+  D:0007H         SYMBOL        i
+  -------         ENDDO         
+  C:1CC4H         LINE#         63
+  C:1CC4H         LINE#         64
+  C:1CC4H         LINE#         66
+  C:1CD0H         LINE#         67
+  C:1CD0H         LINE#         68
+  C:1CE8H         LINE#         69
+  C:1D00H         LINE#         70
+  C:1D03H         LINE#         71
+  C:1D14H         LINE#         72
+  C:1D14H         LINE#         73
+  C:1D19H         LINE#         74
+  C:1D1EH         LINE#         75
+  C:1D25H         LINE#         76
+  C:1D2BH         LINE#         77
+  C:1D2BH         LINE#         78
+  -------         ENDPROC       SNAKE_RUN
+  -------         PROC          SNAKE_DISP
+  -------         DO            
+  X:012CH         SYMBOL        p
+  -------         ENDDO         
+  C:1767H         LINE#         80
+  C:1767H         LINE#         81
+  C:1767H         LINE#         82
+  C:176DH         LINE#         98
+  C:177FH         LINE#         99
+  C:179CH         LINE#         100
+  C:179CH         LINE#         101
+  C:17CAH         LINE#         102
+  C:17D2H         LINE#         105
+  C:17DDH         LINE#         106
+  C:17EDH         LINE#         107
+  -------         ENDPROC       SNAKE_DISP
+  -------         PROC          SNAKE_GAME
+  -------         DO            
+  X:012BH         SYMBOL        i
+  -------         ENDDO         
+  C:0785H         LINE#         110
+  C:0785H         LINE#         111
+  C:0785H         LINE#         112
+  C:0788H         LINE#         113
+  C:0791H         LINE#         114
+  C:079AH         LINE#         115
+  C:079AH         LINE#         117
+  C:07AAH         LINE#         118
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 45
+
+
+  C:07AAH         LINE#         119
+  C:07BDH         LINE#         121
+  C:07BFH         LINE#         122
+  C:07D3H         LINE#         124
+  C:07D5H         LINE#         125
+  C:07E5H         LINE#         127
+  C:07E7H         LINE#         128
+  C:07F7H         LINE#         130
+  C:07F7H         LINE#         131
+  C:07F7H         LINE#         132
+  C:07F7H         LINE#         133
+  C:07F7H         LINE#         135
+  C:0802H         LINE#         136
+  C:0808H         LINE#         137
+  C:080BH         LINE#         139
+  C:0816H         LINE#         140
+  C:0816H         LINE#         141
+  C:081BH         LINE#         142
+  C:081EH         LINE#         143
+  C:081EH         LINE#         144
+  C:0836H         LINE#         145
+  C:0836H         LINE#         146
+  C:0846H         LINE#         148
+  C:084CH         LINE#         150
+  C:084FH         LINE#         151
+  C:084FH         LINE#         152
+  C:0877H         LINE#         153
+  C:0877H         LINE#         154
+  C:087CH         LINE#         155
+  C:087CH         LINE#         156
+  C:089BH         LINE#         157
+  C:089BH         LINE#         158
+  C:08C8H         LINE#         159
+  C:08CDH         LINE#         160
+  C:08D5H         LINE#         161
+  C:08D8H         LINE#         162
+  C:08EBH         LINE#         163
+  C:08F4H         LINE#         164
+  C:08F7H         LINE#         165
+  C:090AH         LINE#         166
+  C:090DH         LINE#         167
+  -------         ENDPROC       SNAKE_GAME
+  -------         ENDMOD        SNAKE
+
+  -------         MODULE        SOUND_DRIVES
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  B:00D8H.2       PUBLIC        CCF2
+  D:0080H         PUBLIC        P0
+  D:0090H         PUBLIC        P1
+  D:00A0H         PUBLIC        P2
+  C:2253H         PUBLIC        Sound_Init
+  D:00B0H         PUBLIC        P3
+  B:00B0H.6       PUBLIC        KEY_DOWN
+  D:00C0H         PUBLIC        P4
+  B:00D0H.6       PUBLIC        AC
+  C:2095H         PUBLIC        Sound_Tone
+  D:00C8H         PUBLIC        P5
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 46
+
+
+  B:00A8H.7       PUBLIC        EA
+  D:00E8H         PUBLIC        P6
+  D:00F8H         PUBLIC        P7
+  B:00C0H.1       PUBLIC        SMG_A
+  B:00D8H.7       PUBLIC        CF
+  B:00A0H.4       PUBLIC        SMG_B
+  B:00A0H.1       PUBLIC        SMG_C
+  B:00A0H.0       PUBLIC        SMG_D
+  B:00C0H.4       PUBLIC        SMG_E
+  B:00A0H.2       PUBLIC        SMG_F
+  B:00A8H.5       PUBLIC        EADC
+  D:00A8H         PUBLIC        IE
+  B:0090H.4       PUBLIC        SMG_G
+  B:00D8H.6       PUBLIC        CR
+  B:00A8H.4       PUBLIC        ES
+  B:00B8H.5       PUBLIC        PADC
+  D:00B8H         PUBLIC        IP
+  B:0098H.0       PUBLIC        RI
+  B:00D0H.7       PUBLIC        CY
+  B:0098H.1       PUBLIC        TI
+  B:00C8H.5       PUBLIC        beep
+  B:00B8H.4       PUBLIC        PS
+  D:00D8H         PUBLIC        CCON
+  B:00B8H.7       PUBLIC        PPCA
+  B:00D0H.2       PUBLIC        OV
+  B:0090H.5       PUBLIC        LED_D0
+  B:00C0H.1       PUBLIC        LED_D1
+  B:00A0H.2       PUBLIC        LED_D2
+  B:00A8H.6       PUBLIC        ELVD
+  B:0090H.4       PUBLIC        LED_D3
+  B:00A0H.1       PUBLIC        LED_D4
+  B:00C0H.4       PUBLIC        LED_D5
+  B:00A0H.0       PUBLIC        LED_D6
+  B:0080H.0       PUBLIC        P00
+  B:00A0H.4       PUBLIC        LED_D7
+  B:0090H.0       PUBLIC        P10
+  B:0080H.1       PUBLIC        P01
+  B:00A0H.0       PUBLIC        P20
+  B:0090H.1       PUBLIC        P11
+  B:0080H.2       PUBLIC        P02
+  X:0107H         PUBLIC        freq_load
+  B:00B0H.0       PUBLIC        P30
+  B:00A0H.1       PUBLIC        P21
+  B:0090H.2       PUBLIC        P12
+  B:0080H.3       PUBLIC        P03
+  D:0098H         PUBLIC        SCON
+  B:00C0H.0       PUBLIC        P40
+  B:00B0H.1       PUBLIC        P31
+  B:00A0H.2       PUBLIC        P22
+  B:0090H.3       PUBLIC        P13
+  B:0080H.4       PUBLIC        P04
+  D:0088H         PUBLIC        TCON
+  B:00C8H.0       PUBLIC        P50
+  B:00C0H.1       PUBLIC        P41
+  B:00B0H.2       PUBLIC        P32
+  B:00A0H.3       PUBLIC        P23
+  B:0090H.4       PUBLIC        P14
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 47
+
+
+  B:0080H.5       PUBLIC        P05
+  B:00E8H.0       PUBLIC        P60
+  B:00C8H.1       PUBLIC        P51
+  B:00C0H.2       PUBLIC        P42
+  B:00B0H.3       PUBLIC        P33
+  B:00A0H.4       PUBLIC        P24
+  B:0090H.5       PUBLIC        P15
+  B:0080H.6       PUBLIC        P06
+  B:00B8H.6       PUBLIC        PLVD
+  B:00F8H.0       PUBLIC        P70
+  B:00E8H.1       PUBLIC        P61
+  B:00C8H.2       PUBLIC        P52
+  B:00C0H.3       PUBLIC        P43
+  B:00B0H.4       PUBLIC        P34
+  B:00A0H.5       PUBLIC        P25
+  B:0090H.6       PUBLIC        P16
+  B:0080H.7       PUBLIC        P07
+  B:00F8H.1       PUBLIC        P71
+  B:00E8H.2       PUBLIC        P62
+  B:00C8H.3       PUBLIC        P53
+  B:00C0H.4       PUBLIC        P44
+  B:00B0H.5       PUBLIC        P35
+  B:00A0H.6       PUBLIC        P26
+  B:0090H.7       PUBLIC        P17
+  B:0090H.6       PUBLIC        LED_R1
+  B:00F8H.2       PUBLIC        P72
+  B:00E8H.3       PUBLIC        P63
+  B:00C8H.4       PUBLIC        P54
+  B:00C0H.5       PUBLIC        P45
+  B:00B0H.6       PUBLIC        P36
+  B:00A0H.7       PUBLIC        P27
+  B:0090H.1       PUBLIC        LED_R2
+  B:00F8H.3       PUBLIC        P73
+  B:00E8H.4       PUBLIC        P64
+  B:00C8H.5       PUBLIC        P55
+  B:00C0H.6       PUBLIC        P46
+  B:00B0H.7       PUBLIC        P37
+  B:0090H.2       PUBLIC        LED_R3
+  B:00F8H.4       PUBLIC        P74
+  B:00E8H.5       PUBLIC        P65
+  B:00C8H.6       PUBLIC        P56
+  B:00C0H.7       PUBLIC        P47
+  B:0090H.0       PUBLIC        LED_R4
+  B:00F8H.5       PUBLIC        P75
+  B:00E8H.6       PUBLIC        P66
+  B:00C8H.7       PUBLIC        P57
+  B:0080H.6       PUBLIC        LED_R5
+  B:00F8H.6       PUBLIC        P76
+  B:00E8H.7       PUBLIC        P67
+  B:0090H.3       PUBLIC        LED_R6
+  B:0088H.1       PUBLIC        IE0
+  B:00F8H.7       PUBLIC        P77
+  B:0080H.7       PUBLIC        LED_R7
+  B:0088H.3       PUBLIC        IE1
+  B:0080H.5       PUBLIC        LED_R8
+  D:00AFH         PUBLIC        IE2
+  B:0080H.2       PUBLIC        LED_R9
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 48
+
+
+  D:008EH         PUBLIC        AUXR
+  X:0127H         PUBLIC        s_p
+  B:00A8H.1       PUBLIC        ET0
+  B:00B0H.3       PUBLIC        KEY_RIGHT
+  B:0088H.5       PUBLIC        TF0
+  B:00A8H.3       PUBLIC        ET1
+  B:0088H.7       PUBLIC        TF1
+  B:00A0H.3       PUBLIC        SMG_S1
+  B:0098H.2       PUBLIC        RB8
+  B:00A0H.5       PUBLIC        SMG_S2
+  B:0088H.0       PUBLIC        IT0
+  B:00A8H.0       PUBLIC        EX0
+  B:00C0H.2       PUBLIC        SMG_S3
+  B:0098H.3       PUBLIC        TB8
+  D:00D6H         PUBLIC        T2H
+  B:0088H.2       PUBLIC        IT1
+  B:00A8H.2       PUBLIC        EX1
+  B:00D0H.0       PUBLIC        P
+  B:0098H.7       PUBLIC        SM0
+  B:0098H.6       PUBLIC        SM1
+  B:0098H.5       PUBLIC        SM2
+  D:00D7H         PUBLIC        T2L
+  B:00B8H.1       PUBLIC        PT0
+  B:00B8H.3       PUBLIC        PT1
+  B:00D0H.3       PUBLIC        RS0
+  B:0088H.4       PUBLIC        TR0
+  B:00D0H.4       PUBLIC        RS1
+  B:0088H.6       PUBLIC        TR1
+  B:00B8H.0       PUBLIC        PX0
+  B:00B8H.2       PUBLIC        PX1
+  C:22FCH         PUBLIC        _Play_Music
+  B:00B0H.7       PUBLIC        KEY_OK
+  D:0010H         PUBLIC        sound_cnt_time
+  B:0098H.4       PUBLIC        REN
+  B:0080H.1       PUBLIC        LED_R10
+  B:0080H.3       PUBLIC        LED_R11
+  B:0080H.0       PUBLIC        LED_R12
+  B:00A0H.7       PUBLIC        LED_R13
+  B:0080H.4       PUBLIC        LED_R14
+  B:00C0H.5       PUBLIC        LED_R15
+  B:00A0H.6       PUBLIC        LED_R16
+  B:00B0H.2       PUBLIC        KEY_UP
+  C:1B7AH         PUBLIC        Sound_Freq_Init
+  X:0128H         PUBLIC        music_p
+  B:00D0H.5       PUBLIC        F0
+  B:00B0H.0       PUBLIC        KEY_LEFT
+  D:00D0H         PUBLIC        PSW
+  B:00D8H.0       PUBLIC        CCF0
+  B:00D8H.1       PUBLIC        CCF1
+  -------         PROC          SOUND_FREQ_INIT
+  -------         DO            
+  C:229FH         SYMBOL        prime_freq
+  D:0004H         SYMBOL        load_vaule
+  X:012BH         SYMBOL        i
+  -------         ENDDO         
+  C:1B7AH         LINE#         8
+  C:1B7AH         LINE#         9
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 49
+
+
+  C:1B7AH         LINE#         18
+  C:1B7BH         LINE#         19
+  C:1B7FH         LINE#         21
+  C:1B7FH         LINE#         22
+  C:1BADH         LINE#         23
+  C:1BBFH         LINE#         24
+  C:1BCFH         LINE#         25
+  C:1BE9H         LINE#         26
+  -------         ENDPROC       SOUND_FREQ_INIT
+  -------         PROC          SOUND_INIT
+  C:2253H         LINE#         28
+  C:2253H         LINE#         29
+  C:2253H         LINE#         30
+  C:2256H         LINE#         35
+  C:2259H         LINE#         36
+  C:225BH         LINE#         37
+  C:225DH         LINE#         38
+  C:2262H         LINE#         39
+  C:2274H         LINE#         40
+  C:2277H         LINE#         41
+  -------         ENDPROC       SOUND_INIT
+  -------         PROC          SOUND_TONE
+  B:0020H.5       SYMBOL        ON_OFF
+  X:0149H         SYMBOL        freq
+  X:014AH         SYMBOL        s_tms
+  C:2095H         LINE#         44
+  C:2095H         LINE#         45
+  C:2095H         LINE#         46
+  C:2098H         LINE#         47
+  C:2098H         LINE#         48
+  C:20ABH         LINE#         49
+  C:20BAH         LINE#         50
+  C:20CAH         LINE#         51
+  C:20D7H         LINE#         52
+  C:20DAH         LINE#         53
+  C:20DAH         LINE#         54
+  -------         ENDPROC       SOUND_TONE
+  -------         PROC          _PLAY_MUSIC
+  D:0001H         SYMBOL        sound
+  C:22FCH         LINE#         56
+  C:22FCH         LINE#         57
+  C:22FCH         LINE#         58
+  C:22FFH         LINE#         59
+  C:2304H         LINE#         60
+  C:2308H         LINE#         61
+  C:2311H         LINE#         62
+  C:2314H         LINE#         63
+  C:2314H         LINE#         64
+  -------         ENDPROC       _PLAY_MUSIC
+  -------         ENDMOD        SOUND_DRIVES
+
+  -------         MODULE        TETRIS
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  B:00D8H.2       PUBLIC        CCF2
+  D:0080H         PUBLIC        P0
+  D:0090H         PUBLIC        P1
+  C:1D44H         PUBLIC        blocks
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 50
+
+
+  X:014BH         SYMBOL        sblock
+  D:00A0H         PUBLIC        P2
+  D:00B0H         PUBLIC        P3
+  B:00B0H.6       PUBLIC        KEY_DOWN
+  D:00C0H         PUBLIC        P4
+  B:00D0H.6       PUBLIC        AC
+  D:00C8H         PUBLIC        P5
+  B:00A8H.7       PUBLIC        EA
+  D:00E8H         PUBLIC        P6
+  D:00F8H         PUBLIC        P7
+  B:00C0H.1       PUBLIC        SMG_A
+  B:00D8H.7       PUBLIC        CF
+  B:00A0H.4       PUBLIC        SMG_B
+  B:00A0H.1       PUBLIC        SMG_C
+  B:00A0H.0       PUBLIC        SMG_D
+  B:00C0H.4       PUBLIC        SMG_E
+  B:00A0H.2       PUBLIC        SMG_F
+  B:00A8H.5       PUBLIC        EADC
+  D:00A8H         PUBLIC        IE
+  X:015BH         SYMBOL        showbox
+  B:0090H.4       PUBLIC        SMG_G
+  C:1993H         SYMBOL        TetrisDisp
+  B:00D8H.6       PUBLIC        CR
+  C:1D31H         PUBLIC        rotlist
+  C:0597H         SYMBOL        _BoxMover
+  B:00A8H.4       PUBLIC        ES
+  B:00B8H.5       PUBLIC        PADC
+  D:00B8H         PUBLIC        IP
+  B:0098H.0       PUBLIC        RI
+  B:00D0H.7       PUBLIC        CY
+  B:0098H.1       PUBLIC        TI
+  B:00C8H.5       PUBLIC        beep
+  B:00B8H.4       PUBLIC        PS
+  D:00D8H         PUBLIC        CCON
+  B:00B8H.7       PUBLIC        PPCA
+  B:00D0H.2       PUBLIC        OV
+  B:0090H.5       PUBLIC        LED_D0
+  B:00C0H.1       PUBLIC        LED_D1
+  B:00A0H.2       PUBLIC        LED_D2
+  B:00A8H.6       PUBLIC        ELVD
+  B:0090H.4       PUBLIC        LED_D3
+  B:00A0H.1       PUBLIC        LED_D4
+  B:00C0H.4       PUBLIC        LED_D5
+  B:00A0H.0       PUBLIC        LED_D6
+  B:0080H.0       PUBLIC        P00
+  B:00A0H.4       PUBLIC        LED_D7
+  B:0090H.0       PUBLIC        P10
+  B:0080H.1       PUBLIC        P01
+  C:1BEAH         SYMBOL        Tetris_Keyscan
+  C:1F0BH         SYMBOL        RandBox
+  B:00A0H.0       PUBLIC        P20
+  B:0090H.1       PUBLIC        P11
+  B:0080H.2       PUBLIC        P02
+  B:00B0H.0       PUBLIC        P30
+  B:00A0H.1       PUBLIC        P21
+  B:0090H.2       PUBLIC        P12
+  B:0080H.3       PUBLIC        P03
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 51
+
+
+  D:0098H         PUBLIC        SCON
+  B:00C0H.0       PUBLIC        P40
+  B:00B0H.1       PUBLIC        P31
+  B:00A0H.2       PUBLIC        P22
+  B:0090H.3       PUBLIC        P13
+  B:0080H.4       PUBLIC        P04
+  D:0088H         PUBLIC        TCON
+  B:00C8H.0       PUBLIC        P50
+  B:00C0H.1       PUBLIC        P41
+  B:00B0H.2       PUBLIC        P32
+  B:00A0H.3       PUBLIC        P23
+  B:0090H.4       PUBLIC        P14
+  B:0080H.5       PUBLIC        P05
+  B:00E8H.0       PUBLIC        P60
+  B:00C8H.1       PUBLIC        P51
+  B:00C0H.2       PUBLIC        P42
+  B:00B0H.3       PUBLIC        P33
+  B:00A0H.4       PUBLIC        P24
+  B:0090H.5       PUBLIC        P15
+  B:0080H.6       PUBLIC        P06
+  B:00B8H.6       PUBLIC        PLVD
+  B:00F8H.0       PUBLIC        P70
+  B:00E8H.1       PUBLIC        P61
+  B:00C8H.2       PUBLIC        P52
+  B:00C0H.3       PUBLIC        P43
+  B:00B0H.4       PUBLIC        P34
+  B:00A0H.5       PUBLIC        P25
+  B:0090H.6       PUBLIC        P16
+  B:0080H.7       PUBLIC        P07
+  B:00F8H.1       PUBLIC        P71
+  B:00E8H.2       PUBLIC        P62
+  B:00C8H.3       PUBLIC        P53
+  B:00C0H.4       PUBLIC        P44
+  B:00B0H.5       PUBLIC        P35
+  B:00A0H.6       PUBLIC        P26
+  B:0090H.7       PUBLIC        P17
+  B:0090H.6       PUBLIC        LED_R1
+  B:00F8H.2       PUBLIC        P72
+  B:00E8H.3       PUBLIC        P63
+  B:00C8H.4       PUBLIC        P54
+  B:00C0H.5       PUBLIC        P45
+  B:00B0H.6       PUBLIC        P36
+  B:00A0H.7       PUBLIC        P27
+  B:0090H.1       PUBLIC        LED_R2
+  B:00F8H.3       PUBLIC        P73
+  B:00E8H.4       PUBLIC        P64
+  B:00C8H.5       PUBLIC        P55
+  B:00C0H.6       PUBLIC        P46
+  B:00B0H.7       PUBLIC        P37
+  B:0090H.2       PUBLIC        LED_R3
+  B:00F8H.4       PUBLIC        P74
+  B:00E8H.5       PUBLIC        P65
+  B:00C8H.6       PUBLIC        P56
+  B:00C0H.7       PUBLIC        P47
+  B:0090H.0       PUBLIC        LED_R4
+  B:00F8H.5       PUBLIC        P75
+  B:00E8H.6       PUBLIC        P66
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 52
+
+
+  B:00C8H.7       PUBLIC        P57
+  B:0080H.6       PUBLIC        LED_R5
+  B:00F8H.6       PUBLIC        P76
+  B:00E8H.7       PUBLIC        P67
+  B:0090H.3       PUBLIC        LED_R6
+  B:0088H.1       PUBLIC        IE0
+  B:00F8H.7       PUBLIC        P77
+  C:1C59H         SYMBOL        _Check_LR
+  B:0080H.7       PUBLIC        LED_R7
+  B:0088H.3       PUBLIC        IE1
+  B:0080H.5       PUBLIC        LED_R8
+  B:0080H.2       PUBLIC        LED_R9
+  D:008EH         PUBLIC        AUXR
+  C:1D90H         SYMBOL        _?ix1000
+  C:090EH         SYMBOL        SpinBox
+  B:00A8H.1       PUBLIC        ET0
+  B:00B0H.3       PUBLIC        KEY_RIGHT
+  B:0088H.5       PUBLIC        TF0
+  B:00A8H.3       PUBLIC        ET1
+  B:0088H.7       PUBLIC        TF1
+  B:00A0H.3       PUBLIC        SMG_S1
+  B:0098H.2       PUBLIC        RB8
+  B:00A0H.5       PUBLIC        SMG_S2
+  B:0088H.0       PUBLIC        IT0
+  B:00A8H.0       PUBLIC        EX0
+  B:00C0H.2       PUBLIC        SMG_S3
+  B:0098H.3       PUBLIC        TB8
+  B:0088H.2       PUBLIC        IT1
+  B:00A8H.2       PUBLIC        EX1
+  C:1108H         SYMBOL        RowFull
+  B:00D0H.0       PUBLIC        P
+  B:0098H.7       PUBLIC        SM0
+  B:0098H.6       PUBLIC        SM1
+  B:0098H.5       PUBLIC        SM2
+  B:00B8H.1       PUBLIC        PT0
+  B:00B8H.3       PUBLIC        PT1
+  B:00D0H.3       PUBLIC        RS0
+  B:0088H.4       PUBLIC        TR0
+  B:00D0H.4       PUBLIC        RS1
+  B:0088H.6       PUBLIC        TR1
+  X:015FH         SYMBOL        boxID
+  B:00B8H.0       PUBLIC        PX0
+  B:00B8H.2       PUBLIC        PX1
+  C:1456H         SYMBOL        Check_Down
+  C:0E00H         PUBLIC        Tetris_Game
+  C:1D2CH         PUBLIC        getscore
+  B:00B0H.7       PUBLIC        KEY_OK
+  B:0098H.4       PUBLIC        REN
+  B:0080H.1       PUBLIC        LED_R10
+  B:0080H.3       PUBLIC        LED_R11
+  B:0080H.0       PUBLIC        LED_R12
+  B:00A0H.7       PUBLIC        LED_R13
+  B:0080H.4       PUBLIC        LED_R14
+  B:00C0H.5       PUBLIC        LED_R15
+  B:00A0H.6       PUBLIC        LED_R16
+  B:00B0H.2       PUBLIC        KEY_UP
+  C:227AH         SYMBOL        Tetris_Init
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 53
+
+
+  B:00D0H.5       PUBLIC        F0
+  B:00B0H.0       PUBLIC        KEY_LEFT
+  X:0160H         SYMBOL        x
+  X:0161H         SYMBOL        y
+  D:00D0H         PUBLIC        PSW
+  B:00D8H.0       PUBLIC        CCF0
+  C:1F6EH         SYMBOL        moveone
+  B:00D8H.1       PUBLIC        CCF1
+  -------         PROC          RANDBOX
+  -------         DO            
+  D:0007H         SYMBOL        i
+  -------         ENDDO         
+  C:1F0BH         LINE#         38
+  C:1F0BH         LINE#         39
+  C:1F0BH         LINE#         41
+  C:1F1AH         LINE#         42
+  C:1F23H         LINE#         43
+  C:1F25H         LINE#         44
+  C:1F25H         LINE#         45
+  C:1F5AH         LINE#         46
+  C:1F5FH         LINE#         47
+  -------         ENDPROC       RANDBOX
+  -------         PROC          _CHECK_LR
+  D:0007H         SYMBOL        lr
+  -------         DO            
+  D:0006H         SYMBOL        i
+  -------         ENDDO         
+  C:1C59H         LINE#         49
+  C:1C59H         LINE#         50
+  C:1C59H         LINE#         52
+  C:1C5CH         LINE#         53
+  C:1C5CH         LINE#         54
+  C:1C5EH         LINE#         55
+  C:1C5EH         LINE#         56
+  C:1C85H         LINE#         57
+  C:1C88H         LINE#         58
+  C:1C8DH         LINE#         59
+  C:1C90H         LINE#         60
+  C:1C90H         LINE#         62
+  C:1C90H         LINE#         63
+  C:1C92H         LINE#         64
+  C:1C92H         LINE#         65
+  C:1CB9H         LINE#         66
+  C:1CBCH         LINE#         67
+  C:1CC1H         LINE#         68
+  C:1CC3H         LINE#         69
+  C:1CC3H         LINE#         70
+  -------         ENDPROC       _CHECK_LR
+  -------         PROC          L?0136
+  -------         ENDPROC       L?0136
+  -------         PROC          MOVEONE
+  B:0020H.3       SYMBOL        lr
+  X:012BH         SYMBOL        buf
+  -------         DO            
+  D:0007H         SYMBOL        i
+  -------         ENDDO         
+  C:1F6EH         LINE#         71
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 54
+
+
+  C:1F6EH         LINE#         72
+  C:1F6EH         LINE#         74
+  C:1F71H         LINE#         75
+  C:1F71H         LINE#         76
+  C:1F73H         LINE#         77
+  C:1F73H         LINE#         78
+  C:1F8AH         LINE#         79
+  C:1F90H         LINE#         80
+  C:1F90H         LINE#         82
+  C:1F90H         LINE#         83
+  C:1F92H         LINE#         84
+  C:1F92H         LINE#         85
+  C:1FA9H         LINE#         86
+  C:1FAEH         LINE#         87
+  C:1FAEH         LINE#         88
+  -------         ENDPROC       MOVEONE
+  -------         PROC          L?0137
+  -------         ENDPROC       L?0137
+  -------         PROC          _BOXMOVER
+  X:0131H         SYMBOL        lr
+  X:0132H         SYMBOL        buf
+  -------         DO            
+  X:0135H         SYMBOL        i
+  X:0136H         SYMBOL        j
+  -------         ENDDO         
+  C:0597H         LINE#         90
+  C:05A7H         LINE#         91
+  C:05A7H         LINE#         93
+  C:05B1H         LINE#         94
+  C:05B1H         LINE#         95
+  C:05CEH         LINE#         96
+  C:05CEH         LINE#         97
+  C:05E2H         LINE#         98
+  C:05E2H         LINE#         99
+  C:05FDH         LINE#         100
+  C:05FDH         LINE#         101
+  C:0600H         LINE#         102
+  C:0600H         LINE#         103
+  C:0617H         LINE#         105
+  C:0638H         LINE#         106
+  C:0675H         LINE#         107
+  C:0678H         LINE#         108
+  C:0681H         LINE#         109
+  C:068AH         LINE#         110
+  C:068DH         LINE#         111
+  C:068DH         LINE#         113
+  C:069BH         LINE#         114
+  C:069BH         LINE#         115
+  C:06BAH         LINE#         116
+  C:06BAH         LINE#         117
+  C:06CEH         LINE#         118
+  C:06CEH         LINE#         119
+  C:06E9H         LINE#         120
+  C:06E9H         LINE#         121
+  C:06ECH         LINE#         122
+  C:06ECH         LINE#         123
+  C:0703H         LINE#         125
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 55
+
+
+  C:072BH         LINE#         126
+  C:076AH         LINE#         127
+  C:076DH         LINE#         128
+  C:0776H         LINE#         129
+  C:077FH         LINE#         130
+  C:0782H         LINE#         131
+  C:0782H         LINE#         132
+  C:0784H         LINE#         133
+  -------         ENDPROC       _BOXMOVER
+  -------         PROC          SPINBOX
+  -------         DO            
+  X:012BH         SYMBOL        i
+  X:012CH         SYMBOL        tmpid
+  X:012DH         SYMBOL        tmpbuf
+  -------         DO            
+  B:0020H.3       SYMBOL        f
+  -------         ENDDO         
+  -------         ENDDO         
+  C:090EH         LINE#         135
+  C:090EH         LINE#         136
+  C:090EH         LINE#         137
+  C:0921H         LINE#         138
+  C:092DH         LINE#         139
+  C:0932H         LINE#         140
+  C:0973H         LINE#         142
+  C:097FH         LINE#         143
+  C:097FH         LINE#         144
+  C:0988H         LINE#         145
+  C:0988H         LINE#         146
+  C:0990H         LINE#         147
+  C:0995H         LINE#         148
+  C:09BCH         LINE#         149
+  C:09BCH         LINE#         150
+  C:09BCH         LINE#         152
+  C:09C8H         LINE#         153
+  C:09C8H         LINE#         154
+  C:09D1H         LINE#         155
+  C:09D1H         LINE#         156
+  C:09D9H         LINE#         157
+  C:09DEH         LINE#         158
+  C:0A05H         LINE#         159
+  C:0A05H         LINE#         160
+  C:0A05H         LINE#         163
+  C:0A05H         LINE#         164
+  C:0A07H         LINE#         165
+  C:0A16H         LINE#         166
+  C:0A16H         LINE#         167
+  C:0A36H         LINE#         168
+  C:0A36H         LINE#         169
+  C:0A38H         LINE#         170
+  C:0A3AH         LINE#         171
+  C:0A3AH         LINE#         172
+  C:0A42H         LINE#         173
+  C:0A45H         LINE#         174
+  C:0A45H         LINE#         175
+  C:0A4AH         LINE#         176
+  C:0A70H         LINE#         177
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 56
+
+
+  C:0A78H         LINE#         178
+  C:0A78H         LINE#         179
+  C:0A78H         LINE#         180
+  -------         ENDPROC       SPINBOX
+  -------         PROC          CHECK_DOWN
+  C:1456H         LINE#         181
+  C:1456H         LINE#         182
+  C:1456H         LINE#         183
+  C:146AH         LINE#         184
+  C:146DH         LINE#         186
+  C:1477H         LINE#         187
+  C:148EH         LINE#         188
+  C:14A6H         LINE#         189
+  C:14B2H         LINE#         190
+  C:14CFH         LINE#         191
+  C:14DBH         LINE#         192
+  C:14F8H         LINE#         194
+  C:14FAH         LINE#         195
+  -------         ENDPROC       CHECK_DOWN
+  -------         PROC          TETRISDISP
+  -------         DO            
+  D:0006H         SYMBOL        p
+  -------         ENDDO         
+  C:1993H         LINE#         197
+  C:1993H         LINE#         198
+  C:1993H         LINE#         200
+  C:1996H         LINE#         201
+  C:19B3H         LINE#         203
+  C:19D4H         LINE#         204
+  C:1A08H         LINE#         206
+  -------         ENDPROC       TETRISDISP
+  -------         PROC          ROWFULL
+  -------         DO            
+  X:012BH         SYMBOL        p
+  D:0007H         SYMBOL        k
+  X:012CH         SYMBOL        tmps
+  -------         DO            
+  X:012DH         SYMBOL        c
+  -------         DO            
+  X:012EH         SYMBOL        tmpct
+  -------         ENDDO         
+  -------         ENDDO         
+  -------         ENDDO         
+  C:1108H         LINE#         209
+  C:1108H         LINE#         210
+  C:1108H         LINE#         212
+  C:110DH         LINE#         213
+  C:111EH         LINE#         214
+  C:111EH         LINE#         215
+  C:112FH         LINE#         216
+  C:112FH         LINE#         217
+  C:1135H         LINE#         218
+  C:113BH         LINE#         220
+  C:1145H         LINE#         221
+  C:1145H         LINE#         223
+  C:1154H         LINE#         224
+  C:1165H         LINE#         225
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 57
+
+
+  C:1182H         LINE#         226
+  C:1191H         LINE#         227
+  C:1191H         LINE#         228
+  C:119CH         LINE#         229
+  C:11A5H         LINE#         230
+  C:11A7H         LINE#         231
+  C:11A7H         LINE#         232
+  C:11B2H         LINE#         233
+  C:11B2H         LINE#         234
+  C:11CAH         LINE#         235
+  C:11D7H         LINE#         236
+  C:11D7H         LINE#         237
+  C:11DAH         LINE#         238
+  C:11E0H         LINE#         239
+  C:11E0H         LINE#         240
+  C:11E9H         LINE#         241
+  C:11FAH         LINE#         242
+  -------         ENDPROC       ROWFULL
+  -------         PROC          TETRIS_KEYSCAN
+  -------         DO            
+  D:0007H         SYMBOL        k
+  -------         ENDDO         
+  C:1BEAH         LINE#         244
+  C:1BEAH         LINE#         245
+  C:1BEAH         LINE#         246
+  C:1BEFH         LINE#         248
+  C:1BFAH         LINE#         249
+  C:1BFAH         LINE#         250
+  C:1BFAH         LINE#         252
+  C:1C02H         LINE#         253
+  C:1C02H         LINE#         254
+  C:1C07H         LINE#         255
+  C:1C0DH         LINE#         256
+  C:1C0DH         LINE#         257
+  C:1C0FH         LINE#         258
+  C:1C17H         LINE#         259
+  C:1C17H         LINE#         260
+  C:1C1CH         LINE#         261
+  C:1C22H         LINE#         262
+  C:1C22H         LINE#         263
+  C:1C24H         LINE#         264
+  C:1C24H         LINE#         265
+  C:1C45H         LINE#         266
+  C:1C48H         LINE#         267
+  C:1C48H         LINE#         268
+  C:1C48H         LINE#         270
+  C:1C4BH         LINE#         271
+  C:1C52H         LINE#         272
+  C:1C58H         LINE#         273
+  -------         ENDPROC       TETRIS_KEYSCAN
+  -------         PROC          TETRIS_INIT
+  -------         DO            
+  D:0006H         SYMBOL        i
+  -------         ENDDO         
+  C:227AH         LINE#         274
+  C:227AH         LINE#         275
+  C:227AH         LINE#         277
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 58
+
+
+  C:227CH         LINE#         278
+  C:2286H         LINE#         279
+  C:228BH         LINE#         280
+  C:228DH         LINE#         281
+  C:228FH         LINE#         282
+  C:2293H         LINE#         283
+  C:2299H         LINE#         284
+  C:229CH         LINE#         285
+  C:229EH         LINE#         286
+  -------         ENDPROC       TETRIS_INIT
+  -------         PROC          TETRIS_GAME
+  C:0E00H         LINE#         288
+  C:0E00H         LINE#         289
+  C:0E00H         LINE#         290
+  C:0E03H         LINE#         291
+  C:0E0CH         LINE#         292
+  C:0E12H         LINE#         293
+  C:0E12H         LINE#         294
+  C:0E15H         LINE#         295
+  C:0E23H         LINE#         296
+  C:0E23H         LINE#         297
+  C:0E28H         LINE#         298
+  C:0E33H         LINE#         299
+  C:0E33H         LINE#         300
+  C:0E59H         LINE#         301
+  C:0E86H         LINE#         302
+  C:0EB3H         LINE#         303
+  C:0EE0H         LINE#         305
+  C:0EE3H         LINE#         306
+  C:0EE6H         LINE#         307
+  C:0EEBH         LINE#         308
+  C:0EEFH         LINE#         309
+  C:0EF1H         LINE#         310
+  C:0EF7H         LINE#         311
+  C:0EF7H         LINE#         312
+  C:0EF9H         LINE#         313
+  C:0EFBH         LINE#         315
+  C:0EFBH         LINE#         316
+  C:0F01H         LINE#         317
+  C:0F01H         LINE#         318
+  C:0F01H         LINE#         319
+  C:0F04H         LINE#         320
+  C:0F0DH         LINE#         321
+  C:0F10H         LINE#         322
+  C:0F13H         LINE#         323
+  -------         ENDPROC       TETRIS_GAME
+  -------         ENDMOD        TETRIS
+
+  -------         MODULE        SOUND_DATE
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  B:00D8H.2       PUBLIC        CCF2
+  D:0080H         PUBLIC        P0
+  D:0090H         PUBLIC        P1
+  D:00A0H         PUBLIC        P2
+  D:00B0H         PUBLIC        P3
+  B:00B0H.6       PUBLIC        KEY_DOWN
+  D:00C0H         PUBLIC        P4
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 59
+
+
+  B:00D0H.6       PUBLIC        AC
+  D:00C8H         PUBLIC        P5
+  B:00A8H.7       PUBLIC        EA
+  D:00E8H         PUBLIC        P6
+  D:00F8H         PUBLIC        P7
+  B:00C0H.1       PUBLIC        SMG_A
+  B:00D8H.7       PUBLIC        CF
+  B:00A0H.4       PUBLIC        SMG_B
+  B:00A0H.1       PUBLIC        SMG_C
+  B:00A0H.0       PUBLIC        SMG_D
+  B:00C0H.4       PUBLIC        SMG_E
+  B:00A0H.2       PUBLIC        SMG_F
+  B:00A8H.5       PUBLIC        EADC
+  D:00A8H         PUBLIC        IE
+  B:0090H.4       PUBLIC        SMG_G
+  B:00D8H.6       PUBLIC        CR
+  B:00A8H.4       PUBLIC        ES
+  B:00B8H.5       PUBLIC        PADC
+  D:00B8H         PUBLIC        IP
+  B:0098H.0       PUBLIC        RI
+  B:00D0H.7       PUBLIC        CY
+  B:0098H.1       PUBLIC        TI
+  B:00C8H.5       PUBLIC        beep
+  C:0C41H         PUBLIC        sound_canon
+  B:00B8H.4       PUBLIC        PS
+  D:00D8H         PUBLIC        CCON
+  B:00B8H.7       PUBLIC        PPCA
+  B:00D0H.2       PUBLIC        OV
+  B:0090H.5       PUBLIC        LED_D0
+  B:00C0H.1       PUBLIC        LED_D1
+  B:00A0H.2       PUBLIC        LED_D2
+  B:00A8H.6       PUBLIC        ELVD
+  B:0090H.4       PUBLIC        LED_D3
+  B:00A0H.1       PUBLIC        LED_D4
+  C:0BEBH         PUBLIC        sound_korobelniki
+  B:00C0H.4       PUBLIC        LED_D5
+  B:00A0H.0       PUBLIC        LED_D6
+  B:0080H.0       PUBLIC        P00
+  B:00A0H.4       PUBLIC        LED_D7
+  B:0090H.0       PUBLIC        P10
+  B:0080H.1       PUBLIC        P01
+  B:00A0H.0       PUBLIC        P20
+  B:0090H.1       PUBLIC        P11
+  B:0080H.2       PUBLIC        P02
+  B:00B0H.0       PUBLIC        P30
+  B:00A0H.1       PUBLIC        P21
+  B:0090H.2       PUBLIC        P12
+  B:0080H.3       PUBLIC        P03
+  D:0098H         PUBLIC        SCON
+  B:00C0H.0       PUBLIC        P40
+  B:00B0H.1       PUBLIC        P31
+  B:00A0H.2       PUBLIC        P22
+  B:0090H.3       PUBLIC        P13
+  B:0080H.4       PUBLIC        P04
+  D:0088H         PUBLIC        TCON
+  B:00C8H.0       PUBLIC        P50
+  B:00C0H.1       PUBLIC        P41
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 60
+
+
+  B:00B0H.2       PUBLIC        P32
+  B:00A0H.3       PUBLIC        P23
+  B:0090H.4       PUBLIC        P14
+  B:0080H.5       PUBLIC        P05
+  B:00E8H.0       PUBLIC        P60
+  B:00C8H.1       PUBLIC        P51
+  B:00C0H.2       PUBLIC        P42
+  B:00B0H.3       PUBLIC        P33
+  B:00A0H.4       PUBLIC        P24
+  B:0090H.5       PUBLIC        P15
+  B:0080H.6       PUBLIC        P06
+  B:00B8H.6       PUBLIC        PLVD
+  B:00F8H.0       PUBLIC        P70
+  B:00E8H.1       PUBLIC        P61
+  B:00C8H.2       PUBLIC        P52
+  B:00C0H.3       PUBLIC        P43
+  B:00B0H.4       PUBLIC        P34
+  B:00A0H.5       PUBLIC        P25
+  B:0090H.6       PUBLIC        P16
+  B:0080H.7       PUBLIC        P07
+  B:00F8H.1       PUBLIC        P71
+  B:00E8H.2       PUBLIC        P62
+  B:00C8H.3       PUBLIC        P53
+  B:00C0H.4       PUBLIC        P44
+  B:00B0H.5       PUBLIC        P35
+  B:00A0H.6       PUBLIC        P26
+  B:0090H.7       PUBLIC        P17
+  B:0090H.6       PUBLIC        LED_R1
+  B:00F8H.2       PUBLIC        P72
+  B:00E8H.3       PUBLIC        P63
+  B:00C8H.4       PUBLIC        P54
+  B:00C0H.5       PUBLIC        P45
+  B:00B0H.6       PUBLIC        P36
+  B:00A0H.7       PUBLIC        P27
+  B:0090H.1       PUBLIC        LED_R2
+  B:00F8H.3       PUBLIC        P73
+  B:00E8H.4       PUBLIC        P64
+  B:00C8H.5       PUBLIC        P55
+  B:00C0H.6       PUBLIC        P46
+  B:00B0H.7       PUBLIC        P37
+  B:0090H.2       PUBLIC        LED_R3
+  C:0BD3H         PUBLIC        sound_game_start
+  B:00F8H.4       PUBLIC        P74
+  B:00E8H.5       PUBLIC        P65
+  B:00C8H.6       PUBLIC        P56
+  B:00C0H.7       PUBLIC        P47
+  B:0090H.0       PUBLIC        LED_R4
+  B:00F8H.5       PUBLIC        P75
+  B:00E8H.6       PUBLIC        P66
+  B:00C8H.7       PUBLIC        P57
+  B:0080H.6       PUBLIC        LED_R5
+  B:00F8H.6       PUBLIC        P76
+  B:00E8H.7       PUBLIC        P67
+  B:0090H.3       PUBLIC        LED_R6
+  B:0088H.1       PUBLIC        IE0
+  B:00F8H.7       PUBLIC        P77
+  B:0080H.7       PUBLIC        LED_R7
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 61
+
+
+  B:0088H.3       PUBLIC        IE1
+  B:0080H.5       PUBLIC        LED_R8
+  B:0080H.2       PUBLIC        LED_R9
+  C:0BC3H         PUBLIC        sound_down
+  C:0BE1H         PUBLIC        sound_game_over
+  B:00A8H.1       PUBLIC        ET0
+  B:00B0H.3       PUBLIC        KEY_RIGHT
+  B:0088H.5       PUBLIC        TF0
+  B:00A8H.3       PUBLIC        ET1
+  B:0088H.7       PUBLIC        TF1
+  B:00A0H.3       PUBLIC        SMG_S1
+  B:0098H.2       PUBLIC        RB8
+  B:00A0H.5       PUBLIC        SMG_S2
+  B:0088H.0       PUBLIC        IT0
+  B:00A8H.0       PUBLIC        EX0
+  B:00C0H.2       PUBLIC        SMG_S3
+  B:0098H.3       PUBLIC        TB8
+  B:0088H.2       PUBLIC        IT1
+  B:00A8H.2       PUBLIC        EX1
+  B:00D0H.0       PUBLIC        P
+  B:0098H.7       PUBLIC        SM0
+  B:0098H.6       PUBLIC        SM1
+  B:0098H.5       PUBLIC        SM2
+  B:00B8H.1       PUBLIC        PT0
+  B:00B8H.3       PUBLIC        PT1
+  B:00D0H.3       PUBLIC        RS0
+  B:0088H.4       PUBLIC        TR0
+  B:00D0H.4       PUBLIC        RS1
+  B:0088H.6       PUBLIC        TR1
+  B:00B8H.0       PUBLIC        PX0
+  B:00B8H.2       PUBLIC        PX1
+  B:00B0H.7       PUBLIC        KEY_OK
+  B:0098H.4       PUBLIC        REN
+  B:0080H.1       PUBLIC        LED_R10
+  B:0080H.3       PUBLIC        LED_R11
+  B:0080H.0       PUBLIC        LED_R12
+  B:00A0H.7       PUBLIC        LED_R13
+  B:0080H.4       PUBLIC        LED_R14
+  B:00C0H.5       PUBLIC        LED_R15
+  B:00A0H.6       PUBLIC        LED_R16
+  B:00B0H.2       PUBLIC        KEY_UP
+  C:0BB3H         PUBLIC        sound_up
+  B:00D0H.5       PUBLIC        F0
+  B:00B0H.0       PUBLIC        KEY_LEFT
+  D:00D0H         PUBLIC        PSW
+  B:00D8H.0       PUBLIC        CCF0
+  B:00D8H.1       PUBLIC        CCF1
+  -------         ENDMOD        SOUND_DATE
+
+  -------         MODULE        ?C?COPY
+  C:0156H         PUBLIC        ?C?COPY
+  -------         ENDMOD        ?C?COPY
+
+  -------         MODULE        ?C?CLDPTR
+  C:017CH         PUBLIC        ?C?CLDPTR
+  -------         ENDMOD        ?C?CLDPTR
+
+BL51 BANKED LINKER/LOCATER V5.00                                                      12/30/2017  17:01:43  PAGE 62
+
+
+  -------         MODULE        ?C?CLDOPTR
+  C:0195H         PUBLIC        ?C?CLDOPTR
+  -------         ENDMOD        ?C?CLDOPTR
+
+  -------         MODULE        ?C?CSTPTR
+  C:01C2H         PUBLIC        ?C?CSTPTR
+  -------         ENDMOD        ?C?CSTPTR
+
+  -------         MODULE        ?C?CSTOPTR
+  C:01D4H         PUBLIC        ?C?CSTOPTR
+  -------         ENDMOD        ?C?CSTOPTR
+
+  -------         MODULE        ?C?IMUL
+  C:01F6H         PUBLIC        ?C?IMUL
+  -------         ENDMOD        ?C?IMUL
+
+  -------         MODULE        ?C?UIDIV
+  C:0208H         PUBLIC        ?C?UIDIV
+  -------         ENDMOD        ?C?UIDIV
+
+  -------         MODULE        ?C?SIDIV
+  C:025DH         PUBLIC        ?C?SIDIV
+  -------         ENDMOD        ?C?SIDIV
+
+  -------         MODULE        ?C?SLDIV
+  C:211FH         PUBLIC        ?C?SLDIV
+  -------         ENDMOD        ?C?SLDIV
+
+  -------         MODULE        RAND
+  X:0177H         PUBLIC        ?SRAND?BYTE
+  C:2163H         PUBLIC        RAND
+  C:2196H         PUBLIC        _SRAND
+  -------         ENDMOD        RAND
+
+  -------         MODULE        ?C?ULDIV
+  C:02CFH         PUBLIC        ?C?ULDIV
+  -------         ENDMOD        ?C?ULDIV
+
+  -------         MODULE        ?C?LLDXDATA
+  C:0361H         PUBLIC        ?C?LLDXDATA
+  -------         ENDMOD        ?C?LLDXDATA
+
+  -------         MODULE        ?C?LSTXDATA
+  C:036DH         PUBLIC        ?C?LSTXDATA
+  -------         ENDMOD        ?C?LSTXDATA
+
+*** WARNING L15: MULTIPLE CALL TO SEGMENT
+    SEGMENT: ?PR?SOUND_TONE?SOUND_DRIVES
+    CALLER1: ?C_C51STARTUP
+    CALLER2: ?PR?T0_TIMER_1MS_INT?MAIN
+
+Program Size: data=44.7 xdata=383 code=9073
+LINK/LOCATE RUN COMPLETE.  1 WARNING(S),  0 ERROR(S)

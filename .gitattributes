@@ -1,0 +1,2 @@
+# Third-party material is kept byte-for-byte (GBK encoding, CRLF line endings).
+vendor/** -text -diff
