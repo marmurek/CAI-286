@@ -54,7 +54,7 @@ scripts/flash.sh /dev/ttyUSB0
 ## Stan
 
 - 15 gier w menu (4 oryginalne + 11 nowych). Port SDCC kompiluje się (31,3 KB kodu z 60 KB, 1,1 KB XRAM) i uruchamia w symulatorze ucsim.
-  **Na sprzęcie jeszcze nie testowany.**
+  **Przetestowany na konsoli CAI-268 (2026-12-13): splash, dźwięk, menu i gry działają.**
 - Emulator odtwarza wszystkie gry i ekrany ustawień 1:1 z kodu firmware'u.
 - Widok emulatora: rysowany z prymitywów. Po zapisaniu zdjęcia płytki jako
   `emulator/assets/board.jpg` emulator użyje go jako tła (pozycje elementów w `emulator/src/layout.h`).

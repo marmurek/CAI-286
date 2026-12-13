@@ -153,8 +153,9 @@ Logika gier pozostała bez zmian. Zmiany:
 - ucsim (`ucsim_51 -t 8052`): po 2,6 s symulacji przerwania włączone (IE = 0x87), Timer2 w trybie 1T
   (AUXR = 0x94), program w pętli `MatxDisp`. ucsim liczy takty klasycznego 8051 (12T), więc czasy nie
   odpowiadają STC15.
-- **Brak testu na sprzęcie.** Pierwsze wgranie najlepiej zrobić na zapasowym STC15F2K60S2,
-  bo fabrycznego wsadu nie da się odczytać.
+- **Test na sprzęcie (2026-12-13):** wsad z 15 grami wgrany do CAI-268; splash, dźwięk na P3.4,
+  orientacja matrycy, menu i gry działają poprawnie. Fabrycznego wsadu nie da się odczytać,
+  ale ten zawiera wszystkie 4 oryginalne gry.
 
 ## 5. Wgrywanie
 
