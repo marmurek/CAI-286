@@ -132,7 +132,7 @@ void Sokoban_Game(void)
 				{
 					if(Ok_Held())
 					{
-						TR2_OFF;
+						Sound_Stop();
 						return;
 					}
 					Level_Load(level);
@@ -155,5 +155,5 @@ void Sokoban_Game(void)
 	}
 	Play_Music(sound_game_start);
 	Game_Wait(1500);
-	TR2_OFF;
+	Sound_Stop();
 }

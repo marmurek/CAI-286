@@ -67,3 +67,16 @@ void Play_Music(uint8 (*sound)[2])
 		TR2_NO;
 	}
 }
+
+/* Stops the current tone and discards the melody, so that a later Sound_Tone()
+ * does not resume it when its note expires. Timer2 is stopped first: the Timer0
+ * ISR reads the melody state only while Timer2 runs, so the remaining writes
+ * do not race with it. */
+void Sound_Stop(void)
+{
+	TR2_OFF;
+	music_p = 0;
+	s_p = 0;
+	sound_cnt_time = 0;
+	beep = 1;
+}

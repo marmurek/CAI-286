@@ -271,5 +271,5 @@ void Invaders_Game(void)
 			Game_Wait(900);
 		}
 	}
-	TR2_OFF;
+	Sound_Stop();
 }

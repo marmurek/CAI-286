@@ -108,7 +108,7 @@ void Stacker_Game(void)
 					Draw(row, 0);
 					Game_Wait(150);
 				}
-				TR2_OFF;
+				Sound_Stop();
 				return;
 			}
 			if(kept != moving)

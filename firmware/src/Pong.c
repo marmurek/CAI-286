@@ -194,5 +194,5 @@ void Pong_Game(void)
 		Play_Music(sound_game_start);
 		Game_Wait(1200);
 	}
-	TR2_OFF;
+	Sound_Stop();
 }

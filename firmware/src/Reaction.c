@@ -88,7 +88,7 @@ void Reaction_Game(void)
 			Play_Music(sound_down);
 			for(i=0;i<16;i++) DispRAM[i] = cross[i & 7];
 			Game_Wait(1200);
-			TR2_OFF;
+			Sound_Stop();
 			continue;
 		}
 		scores = ms;
@@ -102,5 +102,5 @@ void Reaction_Game(void)
 	Screen_Clear();
 	Play_Music(scores < 300 ? sound_game_start : sound_up);
 	Game_Wait(1500);
-	TR2_OFF;
+	Sound_Stop();
 }

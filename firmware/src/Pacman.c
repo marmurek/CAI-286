@@ -284,5 +284,5 @@ void Pacman_Game(void)
 			}
 		}
 	}
-	TR2_OFF;
+	Sound_Stop();
 }
