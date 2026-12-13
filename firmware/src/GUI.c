@@ -31,6 +31,15 @@ uint8 __code shot_mod[4][8]=
 };
 
 
+/* Ball rising from the paddle into two rows of bricks. */
+uint8 __code breakout_mod[4][8]=
+{
+	{0xFF,0xFF,0x00,0x00,0x00,0x08,0x00,0x1C},
+	{0xFF,0xFF,0x00,0x04,0x00,0x00,0x00,0x1C},
+	{0xFF,0xFB,0x04,0x00,0x00,0x00,0x00,0x1C},
+	{0xFF,0xFB,0x00,0x00,0x08,0x00,0x00,0x1C},
+};
+
 /***************************************************/
 
 
@@ -108,7 +117,10 @@ void GUI_Game_Preview(uint8 s, uint16 fps, uint8 (*mod)[8])
 	}
 	for(i=0;i<5;i++)//游戏选择画面序号显示处理
 	{
-		DispRAM[14-i] = (num[s][i]<<2);
+		if(s < 10)
+			DispRAM[14-i] = (num[s][i]<<2);
+		else
+			DispRAM[14-i] = (num[s/10][i]<<5) | (num[s%10][i]<<1);
 	}
 	DispRAM[15] = 0x00;
 	DispRAM[9]	= 0x00;
@@ -127,9 +139,11 @@ void GUI_Preview_Load(uint8 n)	//装载游戏预览动画数据
 			break;
 		case 4:	GUI_Game_Preview(n,VIEW_FPS,shot_mod);
 			break;
-		case 5:	GUI_Light_ADJ();
+		case 5:	GUI_Game_Preview(n,VIEW_FPS,breakout_mod);
 			break;
-		case 6:	GUI_Sound_SET();
+		case MENU_LIGHT:	GUI_Light_ADJ();
+			break;
+		case MENU_SOUND:	GUI_Sound_SET();
 			break;
 	}
 }
@@ -185,9 +199,9 @@ uint8 GUI_Main(void)
 		{
 			case K_NULL:	
 				break;
-			case K_UP:	if(s==5) if(duty<100) duty+=10;
+			case K_UP:	if(s==MENU_LIGHT) if(duty<100) duty+=10;
 				break;
-			case K_DOWN:if(s==5) if(duty>=10) duty-=10;	
+			case K_DOWN:if(s==MENU_LIGHT) if(duty>=10) duty-=10;	
 				break;
 			case K_LEFT:if(s>1)
 						{
@@ -195,18 +209,18 @@ uint8 GUI_Main(void)
 							GUI_ScreenTransl(s,SMOVE_SPEED);
 						}
 				break;
-			case K_RIGHT:if(s<6)
+			case K_RIGHT:if(s<MENU_SOUND)
 						 {
 							s++;
 						 	GUI_ScreenTransl(s,SMOVE_SPEED);
 						 }
 				break;
-			case K_OK:	if(s==6)
+			case K_OK:	if(s==MENU_SOUND)
 						{	
 							sound_ON = !sound_ON;
 							Play_Music(sound_up);
 						}
-						else if(s<5) return s;//返回选择游戏的序号
+						else if(s<=GAME_COUNT) return s;//返回选择游戏的序号
 				break;
 		}
 		

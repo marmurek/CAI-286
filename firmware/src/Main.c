@@ -24,6 +24,7 @@ v1.1:
 volatile uint8 __data keypad = K_NULL;	//键盘状态
 volatile uint8 __data keycont = 0;		//键盘检测消抖定时器
 volatile uint16 __data tms = 0;			//1ms T0定时器
+volatile uint16 __data clock_ms = 0;	/* free-running 1 ms clock, wraps */
 __bit key_state = 0;						//按键状态
 
 uint16 __data speeds = 0;		//游戏速度
@@ -132,6 +133,7 @@ void main(void)
 			case 2:	Snake_Game();	break;
 			case 3:	RAC_Game();		break;
 			case 4:	Shot_Game();	break;
+			case 5:	Breakout_Game();	break;
 		}
 		Play_Music(sound_game_over);
 		Flash_Screen_Clear();
@@ -152,6 +154,7 @@ void main(void)
 void T0_Timer_1ms_int(void) __interrupt(1)
 {
 	if(tms<0xfffe)	tms++;	//防止溢出
+	clock_ms++;
 	if(key_state){ if(!--keycont) key_state=0;}
 
 	if(PIN_TR2)//TR2如果打开，则开始播放音效
