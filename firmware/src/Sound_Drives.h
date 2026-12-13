@@ -44,5 +44,7 @@ void Sound_Init(void);
 void Sound_Tone(__bit ON_OFF,uint8 freq,uint8 s_tms);  //freq>367
 void Play_Music(uint8 (*sound)[2]);
 void Sound_Stop(void);
+/* Called from the Timer0 ISR every millisecond. */
+void Sound_Isr_Tick(void);
 
 #endif

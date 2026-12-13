@@ -214,27 +214,14 @@ void main(void)
 }
 
 /* Timer0 interrupt routine */
-/* Runs on register bank 0: it calls Sound_Tone(), whose code assumes bank 0. */
+/* Runs on register bank 0: it calls Sound_Isr_Tick(), whose code assumes bank 0. */
 void T0_Timer_1ms_int(void) __interrupt(1)
 {
 	if(tms<0xfffe)	tms++;	//防止溢出
 	clock_ms++;
 	if(key_state){ if(!--keycont) key_state=0;}
 
-	if(PIN_TR2)//TR2如果打开，则开始播放音效
-	{
-		if(!sound_cnt_time--)
-		{
-			TR2_OFF;
-			beep = 1;
-			/* music_p is NULL after a single Sound_Tone() without Play_Music(). */
-			if(music_p && music_p[s_p][1])
-			{
-				Sound_Tone(sound_ON,music_p[s_p][0],music_p[s_p][1]);
-				s_p++; //自动装载下一个音符，实现音效与游戏“同时”运行
-			}
-		}
-	}
+	Sound_Isr_Tick();
 	if(KEY_DOWN==0 & KEY_UP==0)	IAP_CONTR=0x60;//软件复位下载程序
 }
 

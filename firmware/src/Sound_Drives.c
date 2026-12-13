@@ -46,26 +46,65 @@ void Sound_Init(void)		//@24.000MHz
 	Sound_Freq_Init();
 }
 
+/* Loads a tone into Timer2 and sound_cnt_time; s_tms is in units of 10 ms,
+ * 0xff plays until stopped. Shifts instead of *10 keep it free of __mulint,
+ * whose parameters are static and must not be shared with the Timer0 ISR. */
+#define TONE_LOAD(freq, s_tms) do { \
+		T2L = freq_load[freq][0]; \
+		T2H = freq_load[freq][1]; \
+		sound_cnt_time = (s_tms) == 0xff ? 0xffff \
+			: ((uint16)(s_tms) << 3) + ((uint16)(s_tms) << 1); \
+		TR2_NO; \
+	} while(0)
+
+/* Main-context only. Timer0 is masked while the tone and melody state change,
+ * so a note loaded by Sound_Isr_Tick() cannot interleave with these writes. */
 void Sound_Tone(__bit ON_OFF,uint8 freq,uint8 s_tms)  //freqx>367
 {
+	__bit et;
 	if(ON_OFF)
 	{
-		T2L = freq_load[freq][0];
-		T2H = freq_load[freq][1];
-		if(s_tms == 0xff) sound_cnt_time = 0xffff;
-		else	sound_cnt_time = (uint16)s_tms*10;
-		TR2_NO;
+		et = ET0;
+		ET0 = 0;
+		TONE_LOAD(freq, s_tms);
+		ET0 = et;
 	}
 }
 
 void Play_Music(uint8 (*sound)[2])
 {
+	__bit et;
 	if(sound_ON){
+		et = ET0;
+		ET0 = 0;
 		s_p=0;
 		sound_cnt_time = 0;
 		music_p = sound;
 		TR2_NO;
+		ET0 = et;
 	}
+}
+
+/* Timer0 ISR context only: counts down the current tone and loads the next
+ * melody note. It calls no function shared with the main context, so it
+ * cannot corrupt a Sound_Tone() call that it interrupts. */
+void Sound_Isr_Tick(void)
+{
+	uint8 freq, len;
+	if(!PIN_TR2) return;
+	if(sound_cnt_time--) return;
+	TR2_OFF;
+	beep = 1;
+	/* music_p is NULL after a single Sound_Tone() without Play_Music(). */
+	if(!music_p) return;
+	len = music_p[s_p][1];
+	if(!len) return;
+	if(sound_ON)
+	{
+		freq = music_p[s_p][0];
+		TONE_LOAD(freq, len);
+	}
+	s_p++;
 }
 
 /* Stops the current tone and discards the melody, so that a later Sound_Tone()
