@@ -137,6 +137,7 @@ void main(void)
 			case 6:	Stacker_Game();	break;
 			case 7:	Flappy_Game();	break;
 			case 8:	Pong_Game();	break;
+			case 9:	Simon_Game();	break;
 		}
 		Play_Music(sound_game_over);
 		Flash_Screen_Clear();
