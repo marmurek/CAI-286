@@ -144,6 +144,7 @@ void main(void)
 			case 12:	Invaders_Game();	break;
 			case 13:	Frogger_Game();	break;
 			case 14:	Sokoban_Game();	break;
+			case 15:	Pacman_Game();	break;
 		}
 		Play_Music(sound_game_over);
 		Flash_Screen_Clear();
