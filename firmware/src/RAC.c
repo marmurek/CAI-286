@@ -92,5 +92,5 @@ void RAC_Game(void)
 		MatxDisp(DispRAM,duty);
 		SMG_Display(scores,duty);
 	}
-	TR2_OFF;
+	Sound_Stop();
 }
