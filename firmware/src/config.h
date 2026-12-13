@@ -29,6 +29,7 @@
 #include "Tron.h"
 #include "Reaction.h"
 #include "Invaders.h"
+#include "Frogger.h"
 
 /*******************PIN_CONFIG*********************/
 //无源蜂鸣器
@@ -96,7 +97,7 @@ __sbit __at(0x91) LED_R2;  /* P1.1 */
 __sbit __at(0x96) LED_R1;  /* P1.6 */
 /******************通用全局变量*******************/
 /* Menu: games 1..GAME_COUNT, then brightness and sound settings. */
-#define GAME_COUNT		12
+#define GAME_COUNT		13
 #define MENU_LIGHT		(GAME_COUNT+1)
 #define MENU_SOUND		(GAME_COUNT+2)
 

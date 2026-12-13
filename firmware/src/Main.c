@@ -142,6 +142,7 @@ void main(void)
 			case 10:	Tron_Game();	break;
 			case 11:	Reaction_Game();	break;
 			case 12:	Invaders_Game();	break;
+			case 13:	Frogger_Game();	break;
 		}
 		Play_Music(sound_game_over);
 		Flash_Screen_Clear();
