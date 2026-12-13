@@ -7,9 +7,9 @@
 
 #define BIRD_X			3
 #define PHYS_TICK_MS	25
-#define GRAVITY			2	/* 1/16 pixel per tick per tick */
-#define FLAP_SPEED		(-12)
-#define MAX_FALL		12
+#define GRAVITY			1	/* 1/16 pixel per tick per tick */
+#define FLAP_SPEED		(-9)
+#define MAX_FALL		6
 #define PIPE_COUNT		4
 #define PIPE_SPACING	6
 #define PIPE_GAP		4
