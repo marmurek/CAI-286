@@ -46,7 +46,8 @@ void Screen_Clear(void)
 void Game_Show(void)
 {
 	MatxDisp(DispRAM,duty);
-	SMG_Display(scores,duty);
+	/* Three digits: larger scores (2048) show as 999 while playing. */
+	SMG_Display(scores > 999 ? 999 : scores,duty);
 }
 
 void Game_Wait(uint16 ms)

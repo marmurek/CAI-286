@@ -20,7 +20,7 @@ extern volatile unsigned char AUXR, T2L, T2H, IAP_CONTR;
 extern volatile unsigned char KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT, KEY_OK;
 
 #define RENDER_PERIOD_US 16667u
-#define MAX_SCRIPT 256
+#define MAX_SCRIPT 1024
 
 /* Brightness reference: fraction of time a pixel is lit when the main loop
  * does nothing but scan the matrix at duty 100 (1 slot of 128). */
