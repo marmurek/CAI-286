@@ -53,7 +53,7 @@ scripts/flash.sh /dev/ttyUSB0
 
 ## Stan
 
-- Port SDCC kompiluje się (12,9 KB kodu, 571 B XRAM) i uruchamia w symulatorze ucsim.
+- 15 gier w menu (4 oryginalne + 11 nowych). Port SDCC kompiluje się (31,3 KB kodu z 60 KB, 1,1 KB XRAM) i uruchamia w symulatorze ucsim.
   **Na sprzęcie jeszcze nie testowany.**
 - Emulator odtwarza wszystkie gry i ekrany ustawień 1:1 z kodu firmware'u.
 - Widok emulatora: rysowany z prymitywów. Po zapisaniu zdjęcia płytki jako

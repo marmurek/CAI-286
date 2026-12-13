@@ -106,8 +106,15 @@ Port SDCC domyślnie używa P3.4 (`-DBEEP_P55` przełącza na P5.5).
 - **Dźwięk – zakres**: wpis `prime_freq` to częstotliwość przepełnień Timer2, a ton jest o oktawę niższy
   (pin przełącza się co przepełnienie). Najniższy możliwy wpis to FOSC/65536 ≈ 366, stąd indeksy 15–17
   (392/440/494 → G3/A3/H3) dopisane pod motyw Star Wars. Indeksy 1–7 grają C4–H4, a 8–14 C5–H5.
-- **Menu** (`GUI_Main`): pozycje 1–4 to gry, 5 jasność (UP/DOWN, krok 10%), 6 dźwięk (OK).
-  LEFT/RIGHT przewijają pozycje z animacją przesunięcia.
+- **Menu** (`GUI_Main`): pozycje 1..`GAME_COUNT` to gry, za nimi jasność (UP/DOWN, krok 10%)
+  i dźwięk (OK). LEFT/RIGHT przewijają pozycje z animacją przesunięcia, numer jest jedno- lub dwucyfrowy.
+  Gry: 1 Tetris, 2 Snake, 3 wyścigi, 4 strzelanka (oryginalne), 5 Breakout, 6 Stacker,
+  7 Flappy (tryb poziomy, konsola obrócona w lewo), 8 Pong z komputerem, 9 Simon, 10 Tron z komputerem,
+  11 Refleks, 12 Space Invaders, 13 Frogger, 14 Sokoban (10 poziomów z `tools/sokoban_levels.py`),
+  15 Pac-Man lite. 2048 i Lunar Lander były, ale zostały odrzucone po testach.
+- **Wspólne funkcje nowych gier** (`Common.c`): zegar 1 ms `clock_ms` z Timer0, czas naciśnięcia
+  `key_time` zapisywany w przerwaniach przycisków, auto-powtarzanie przytrzymanego przycisku,
+  makra trybu poziomego (`LAND_*`). Przygaszanie piksela uzyskuje się, zapalając go co n-te odświeżenie.
 - Po przegranej: melodia, animacja, wynik na matrycy i wyświetlaczu, wyjście przyciskiem UP.
 - Pamięć (Keil, model large): 9073 B kodu, 383 B XRAM. SDCC ze splashem: 12 853 B kodu, 571 B XRAM.
 
