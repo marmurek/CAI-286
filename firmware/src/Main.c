@@ -134,6 +134,7 @@ void main(void)
 			case 3:	RAC_Game();		break;
 			case 4:	Shot_Game();	break;
 			case 5:	Breakout_Game();	break;
+			case 6:	Stacker_Game();	break;
 		}
 		Play_Music(sound_game_over);
 		Flash_Screen_Clear();
