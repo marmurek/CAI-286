@@ -169,6 +169,17 @@ Logika gier pozostała bez zmian. Zmiany:
 
 Alternatywa pod Windows: STC-ISP, typ MCU STC15F2K60S2, IRC 24 MHz.
 
+Pierwsze wgranie (2026-12-13, przejściówka FT232, BSL 7.2.5S) — problemy i rozwiązania:
+
+- **Brak odpowiedzi („Waiting for MCU”)**: zamienione TX/RX. Muszą być skrzyżowane: TXD przejściówki → pin 21.
+- **„Trimming frequency: pulse timeout”**, przyczyna 1: sterownik FTDI buforuje dane przez 16 ms.
+  Przed wgrywaniem (ustawienie znika po odłączeniu przejściówki):
+  `echo 1 | sudo tee /sys/bus/usb-serial/devices/ttyUSB0/latency_timer`
+- **„pulse timeout”**, przyczyna 2: zasilanie z baterii. Podczas strojenia procesor przechodzi przez
+  częstotliwości powyżej 30 MHz, a STC15F przy zbyt niskim napięciu się resetuje. Wgrywać przy
+  zasilaniu z USB (5 V).
+- Po strojeniu zegar ma 24,029 MHz; UID układu: F408C4072113F6.
+
 ## 6. Emulator PC (`emulator/`)
 
 - Kompiluje **te same** pliki gier (`firmware/src`) gcc. Podmienione są tylko moduły sprzętowe:

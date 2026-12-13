@@ -20,8 +20,12 @@ if [[ ! -e "$ROOT/$HEX" ]]; then
     exit 1
 fi
 
+# Allocate a TTY only when there is one, so the script also runs non-interactively.
+TTY_FLAG=()
+[[ -t 0 && -t 1 ]] && TTY_FLAG=(-t)
+
 # -t 24000: trim the internal RC oscillator to 24 MHz (FOSC in config.h).
-docker run --rm -it \
+docker run --rm -i "${TTY_FLAG[@]}" \
     --device "$PORT:$PORT" \
     -v "$ROOT:/work" -w /work \
     "$IMAGE" stcgal -P stc15 -p "$PORT" -t 24000 "$@" "$HEX"
