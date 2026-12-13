@@ -30,7 +30,7 @@
 #include "Reaction.h"
 #include "Invaders.h"
 #include "Frogger.h"
-#include "Game2048.h"
+#include "Lander.h"
 
 /*******************PIN_CONFIG*********************/
 //无源蜂鸣器
