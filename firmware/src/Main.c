@@ -118,6 +118,48 @@ void ShowScore(uint score)
 //	MatxDisp(DispRAM,duty);
 }
 
+#ifdef __SDCC
+/* SDCC's crt0 copies XINIT to XISEG with MOVX @R0, using P2 as the page
+ * register. On the STC15 that access does not reach internal XRAM above
+ * 0xFF, so initialised XDATA variables (ucar, music_p, ...) would keep their
+ * random power-up values. Copy XINIT with DPTR before crt0 continues.
+ * Returning 0 keeps the rest of crt0: its own XINIT pass only writes into
+ * XSEG, which the following XRAM clear zeroes. */
+unsigned char __sdcc_external_startup(void) __naked
+{
+	__asm
+	mov	r3, #s_XINIT
+	mov	r4, #(s_XINIT >> 8)
+	mov	r5, #s_XISEG
+	mov	r6, #(s_XISEG >> 8)
+	mov	r2, #l_XINIT
+	mov	r7, #((l_XINIT + 255) >> 8)
+	mov	a, r2
+	orl	a, #(l_XINIT >> 8)
+	jz	00002$
+00001$:
+	mov	dpl, r3
+	mov	dph, r4
+	clr	a
+	movc	a, @a+dptr
+	inc	dptr
+	mov	r3, dpl
+	mov	r4, dph
+	mov	dpl, r5
+	mov	dph, r6
+	movx	@dptr, a
+	inc	dptr
+	mov	r5, dpl
+	mov	r6, dph
+	djnz	r2, 00001$
+	djnz	r7, 00001$
+00002$:
+	mov	dpl, #0x00
+	ret
+	__endasm;
+}
+#endif
+
 void main(void)
 {
 	uint8 game, record;
