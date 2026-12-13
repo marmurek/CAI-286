@@ -1,21 +1,21 @@
 #include "config.h"
 
 /* Flappy: landscape mode (console turned left). Any button flaps; gravity
- * pulls the bird down. Pipes with a 3-pixel gap scroll in from the right,
+ * pulls the bird down. Pipes with a 4-pixel gap scroll in from the right,
  * one point per pipe passed, and they speed up with the score. Touching a
  * pipe or the ground ends the game. */
 
 #define BIRD_X			3
 #define PHYS_TICK_MS	25
-#define GRAVITY			3	/* 1/16 pixel per tick per tick */
-#define FLAP_SPEED		(-14)
-#define MAX_FALL		16
+#define GRAVITY			2	/* 1/16 pixel per tick per tick */
+#define FLAP_SPEED		(-12)
+#define MAX_FALL		12
 #define PIPE_COUNT		4
-#define PIPE_SPACING	5
-#define PIPE_GAP		3
-#define SCROLL_START_MS	220
-#define SCROLL_SCORE_MS	4
-#define SCROLL_MIN_MS	90
+#define PIPE_SPACING	6
+#define PIPE_GAP		4
+#define SCROLL_START_MS	280
+#define SCROLL_SCORE_MS	3
+#define SCROLL_MIN_MS	130
 #define NO_PIPE			(-1)
 
 static int16 bird_y, bird_vy;		/* 1/16 pixel */
