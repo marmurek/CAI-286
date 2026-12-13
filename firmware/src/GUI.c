@@ -309,28 +309,46 @@ uint8 GUI_Main(void)
 		{
 			case K_NULL:	
 				break;
-			case K_UP:	if(s==MENU_LIGHT) if(duty<100) duty+=10;
+			/* Brightness steps of 10%; the pitch of the click follows the level.
+			 * The minimum is 10% so the screen can never be switched off. */
+			case K_UP:	if(s==MENU_LIGHT)
+						{
+							if(duty<100) { duty+=10; Sound_Tone(sound_ON, 4 + duty/10, 3); }
+							else Sound_Tone(sound_ON, 1, 3);
+						}
 				break;
-			case K_DOWN:if(s==MENU_LIGHT) if(duty>=10) duty-=10;	
+			case K_DOWN:if(s==MENU_LIGHT)
+						{
+							if(duty>10) { duty-=10; Sound_Tone(sound_ON, 4 + duty/10, 3); }
+							else Sound_Tone(sound_ON, 1, 3);
+						}
 				break;
 			case K_LEFT:if(s>1)
 						{
 							s--;
+							Sound_Tone(sound_ON, 10, 2);
 							GUI_ScreenTransl(s,SMOVE_SPEED);
 						}
+						else Sound_Tone(sound_ON, 1, 3);
 				break;
 			case K_RIGHT:if(s<MENU_SOUND)
 						 {
 							s++;
+							Sound_Tone(sound_ON, 10, 2);
 						 	GUI_ScreenTransl(s,SMOVE_SPEED);
 						 }
+						 else Sound_Tone(sound_ON, 1, 3);
 				break;
 			case K_OK:	if(s==MENU_SOUND)
 						{	
 							sound_ON = !sound_ON;
 							Play_Music(sound_up);
 						}
-						else if(s<=GAME_COUNT) return s;//返回选择游戏的序号
+						else if(s<=GAME_COUNT)
+						{
+							Sound_Tone(sound_ON, 14, 4);
+							return s;//返回选择游戏的序号
+						}
 				break;
 		}
 		
